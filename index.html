@@ -2343,19 +2343,9 @@ async function initDefaultData() {
       createdBy: "admin"
     });
   }
-  if (!groups.some(g => g.id === "grp_axiom_ai")) {
-    groups.splice(1, 0, {
-      id: "grp_axiom_ai",
-      type: "ai",
-      name: "Axiom AI",
-      desc: "Tanya apa saja...",
-      icon: "🤖",
-      iconBg: "#2d5a88",
-      locked: false,
-      pinned: true,
-      createdBy: "system"
-    });
-  }
+  // Catatan: room Axiom AI TIDAK lagi dibuat di sini sebagai satu room global.
+  // Setiap pengguna mendapat room Axiom AI privat miliknya sendiri lewat
+  // ensureUserAiRoom(username), dipanggil saat login/register/restore sesi.
   localStorage.setItem(KEYS.GROUPS, JSON.stringify(groups));
   rtdbSet("groups", groups);
 
@@ -2374,22 +2364,6 @@ async function initDefaultData() {
         isAnnouncement: true,
         replyTo: null,
         reactions: { "🔥": ["admin"], "👍": ["admin"] },
-        at: new Date().toISOString()
-      }
-    ];
-  }
-  if (!msgs["grp_axiom_ai"] || (msgs["grp_axiom_ai"].length === 1 && msgs["grp_axiom_ai"][0].id === "m_ai_1")) {
-    msgs["grp_axiom_ai"] = [
-      {
-        id: "m_ai_1",
-        sender: "axiom_ai",
-        senderName: "Axiom AI",
-        text: "Maaf ya, fitur AI-nya belum dihidupkan sama admin nih. Coba hubungi admin dulu biar diaktifkan ya!",
-        code: "",
-        codeLang: "",
-        isAi: true,
-        replyTo: null,
-        reactions: {},
         at: new Date().toISOString()
       }
     ];
@@ -2488,6 +2462,7 @@ $("#form-reg").addEventListener("submit", async e => {
 });
 
 function enterApp(user) {
+  ensureUserAiRoom(user.username);
   $("#auth-screen").hidden = true;
   $("#app-shell").hidden = false;
   syncUserUI(user);
@@ -3052,6 +3027,53 @@ let activeRoomId = "grp_info_update";
 let replyingTo = null;
 const chatCodeStore = new Map();
 
+function myAiRoomId(username) {
+  return "grp_axiom_ai_" + username;
+}
+
+// Membuat (jika belum ada) room Axiom AI PRIVAT milik satu pengguna saja.
+// Dipanggil tiap kali pengguna masuk (login/register/restore sesi) supaya
+// setiap akun punya riwayat chat AI sendiri, bukan satu room yang dibagi
+// ke semua orang lewat sinkronisasi Firebase.
+function ensureUserAiRoom(username) {
+  if (!username) return;
+  const aiId = myAiRoomId(username);
+  const groups = getGroups();
+  if (!groups.some(g => g.id === aiId)) {
+    groups.splice(1, 0, {
+      id: aiId,
+      type: "ai",
+      name: "Axiom AI",
+      desc: "Tanya apa saja...",
+      icon: "🤖",
+      iconBg: "#2d5a88",
+      locked: false,
+      pinned: true,
+      participants: [username],
+      createdBy: "system"
+    });
+    saveGroups(groups);
+  }
+  const msgsMap = getMessagesMap();
+  if (!msgsMap[aiId]) {
+    msgsMap[aiId] = [
+      {
+        id: "m_ai_1_" + username,
+        sender: "axiom_ai",
+        senderName: "Axiom AI",
+        text: "Halo! Ini chat AI privatmu sendiri — tidak terlihat oleh pengguna lain. Tanya apa saja ya 👋",
+        code: "",
+        codeLang: "",
+        isAi: true,
+        replyTo: null,
+        reactions: {},
+        at: new Date().toISOString()
+      }
+    ];
+    saveMessagesMap(msgsMap);
+  }
+}
+
 function getGroups() {
   try { return JSON.parse(localStorage.getItem(KEYS.GROUPS)) || []; } catch { return []; }
 }
@@ -3076,7 +3098,7 @@ function renderChatCards() {
   const users = getUsers();
 
   const visibleRooms = groups.filter(g => {
-    if (g.type === "dm") {
+    if (g.type === "dm" || g.type === "ai") {
       return Array.isArray(g.participants) && g.participants.includes(me.username);
     }
     return true;
@@ -3426,7 +3448,7 @@ function renderMessages() {
     quotaBadge.hidden = true;
   }
 
-  const isProtected = room.locked || room.id === "grp_info_update" || room.id === "grp_axiom_ai";
+  const isProtected = room.locked || room.id === "grp_info_update" || room.type === "ai";
   const canDeleteRoom = !isProtected && (user.role === "admin" || room.createdBy === user.username);
   $("#btn-delete-room").hidden = !canDeleteRoom;
 
@@ -3843,7 +3865,7 @@ $("#btn-room-clear-msgs")?.addEventListener("click", () => {
 $("#btn-delete-room").addEventListener("click", () => {
   const groups = getGroups();
   const room = groups.find(g => g.id === activeRoomId);
-  if (!room || room.locked || room.id === "grp_info_update" || room.id === "grp_axiom_ai") {
+  if (!room || room.locked || room.id === "grp_info_update" || room.type === "ai") {
     showToast("Saluran sistem ini permanen dan tidak dapat dihapus.");
     return;
   }
@@ -3879,7 +3901,8 @@ async function resolveDomainRecon(rawInput) {
     throw new Error("Format domain atau URL tidak valid (contoh: example.com atau https://google.com).");
   }
 
-  const [resA, resAAAA, resNS] = await Promise.all(https://dns.google/resolve?name=${encodeURIComponent(host)}&type=A`).then(r => r.json()).catch(() => null),
+  const [resA, resAAAA, resNS] = await Promise.all([
+    fetch(`https://dns.google/resolve?name=${encodeURIComponent(host)}&type=A`).then(r => r.json()).catch(() => null),
     fetch(`https://dns.google/resolve?name=${encodeURIComponent(host)}&type=AAAA`).then(r => r.json()).catch(() => null),
     fetch(`https://dns.google/resolve?name=${encodeURIComponent(host)}&type=NS`).then(r => r.json()).catch(() => null)
   ]);
@@ -4741,19 +4764,34 @@ function renderAdminDashboard() {
       </div>`;
   }).join("");
 
-  $("#admin-group-list").innerHTML = groups.map(g => `
+  const aiRooms = groups.filter(g => g.type === "ai");
+  const otherGroups = groups.filter(g => g.type !== "ai");
+  const aiMsgTotal = aiRooms.reduce((sum, g) => sum + ((msgsMap[g.id] || []).length), 0);
+
+  const otherRowsHtml = otherGroups.map(g => `
     <div class="row">
       <div class="row-main">
         <b>${g.locked ? "🔒 " : ""}${esc(g.name)}</b>
         <small>${esc(g.desc)}</small>
       </div>
       <div>
-        ${(g.id === "grp_info_update" || g.id === "grp_axiom_ai")
+        ${g.id === "grp_info_update"
           ? `<span class="tag lock">PERMANEN</span>`
           : `<button class="warn-btn small" data-adm-del-grp="${esc(g.id)}">Hapus</button>`}
       </div>
     </div>
   `).join("");
+
+  const aiSummaryHtml = aiRooms.length ? `
+    <div class="row">
+      <div class="row-main">
+        <b>🤖 Axiom AI <span class="tiny">(privat per pengguna)</span></b>
+        <small>${aiRooms.length} akun punya room AI sendiri · ${aiMsgTotal} total pesan</small>
+      </div>
+      <div><span class="tag lock">PERMANEN</span></div>
+    </div>` : "";
+
+  $("#admin-group-list").innerHTML = aiSummaryHtml + otherRowsHtml;
 }
 
 $("#btn-change-owner-pass")?.addEventListener("click", async () => {
@@ -4938,7 +4976,8 @@ $("#admin-group-list").addEventListener("click", e => {
   const btn = e.target.closest("[data-adm-del-grp]");
   if (!btn) return;
   const gid = btn.dataset.admDelGrp;
-  if (gid === "grp_info_update" || gid === "grp_axiom_ai") return;
+  const targetGroup = getGroups().find(g => g.id === gid);
+  if (gid === "grp_info_update" || (targetGroup && targetGroup.type === "ai")) return;
   saveGroups(getGroups().filter(g => g.id !== gid));
   const msgsMap = getMessagesMap();
   delete msgsMap[gid];
@@ -5271,7 +5310,7 @@ const LESSONS = [
   ["Akses penyimpanan HP", "Perintah ini memunculkan izin baca-tulis di Android dan membuat folder `~/storage` agar berkas bisa bertukar dengan penyimpanan internal.", "termux-setup-storage"],
   ["Navigasi folder dan berkas", "Gunakan `ls` untuk melihat isi folder, `cd` untuk berpindah, `pwd` untuk tahu posisi sekarang, dan `cat` untuk membaca berkas.", "pwd && ls -la"],
   ["Menjalankan skrip shell", "Simpan perintah ke berkas `halo.sh`, beri izin eksekusi dengan `chmod +x`, lalu jalankan dengan `./halo.sh`.", 'printf \'#!/data/data/com.termux/files/usr/bin/sh\necho "Halo Termux"\n\' > halo.sh && chmod +x halo.sh && ./halo.sh'],
-  https://github.com/octocat/Hello-World.git && cd Hello-World"]
+  ["Mengunduh proyek dari GitHub", "Perintah ini membuat salinan (clone) sebuah proyek open-source ke penyimpanan Termux-mu lalu langsung berpindah ke folder proyek tersebut.", "git clone https://github.com/octocat/Hello-World.git && cd Hello-World"]
 ];
 
 function loadDone() {
@@ -5360,7 +5399,8 @@ $("#note-list").addEventListener("click", e => {
 /* =========================================================
    16. GUDANG APLIKASI
    ========================================================= */
-const DEFAULT_APKS = https://github.com/termux/termux-app/releases" },
+const DEFAULT_APKS = [
+  { name: "Termux", pub: "Termux · GitHub", cat: "Terminal", ver: "Terbaru", url: "https://github.com/termux/termux-app/releases" },
   { name: "Termux:API", pub: "Termux · GitHub", cat: "Utility", ver: "0.51+", url: "https://github.com/termux/termux-api/releases" },
   { name: "F-Droid", pub: "F-Droid.org", cat: "Store", ver: "Stabil", url: "https://f-droid.org/" },
   { name: "Acode", pub: "Foxdebug", cat: "Editor", ver: "Web/GitHub", url: "https://acode.app/" },

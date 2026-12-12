@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>AXIOMA — by Alpinn-Dev · Dashboard · Recon · Terminal · AI</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#2f6b4f">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AXIOMA">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
   :root {
@@ -823,6 +830,7 @@
           <span class="user-dot" id="header-avatar-char">A</span>
           <span id="header-username">user</span>
         </button>
+        <button class="settings-quick-btn" id="header-notif-btn" title="Notifikasi chat">🔔</button>
         <button class="settings-quick-btn" id="header-3d-btn" title="Pengaturan 3D">•••</button>
       </div>
     </div>
@@ -2098,7 +2106,9 @@ function attachRealtimeListeners() {
   rtdb.ref("axioma_v1/messages").on("value", snap => {
     const val = snap.val();
     if (val && typeof val === "object") {
+      const oldMap = getMessagesMap();
       localStorage.setItem(KEYS.MESSAGES, JSON.stringify(val));
+      notifyNewMessages(oldMap, val);
       if (!$("#chats-room-view").hidden) renderMessages();
       renderChatCards();
     }
@@ -2211,7 +2221,8 @@ const KEYS = {
   APKS: "axioma_apks_v1",
   SETTINGS_3D: "axioma_settings_3d_v1",
   OFFICIALS: "axioma_official_socials_v1",
-  GIVEAWAYS: "axioma_giveaways_v1"
+  GIVEAWAYS: "axioma_giveaways_v1",
+  NOTIF_ENABLED: "axioma_notif_enabled_v1"
 };
 
 async function initDefaultData() {
@@ -2465,6 +2476,7 @@ function enterApp(user) {
   ensureUserAiRoom(user.username);
   $("#auth-screen").hidden = true;
   $("#app-shell").hidden = false;
+  updateNotifBtnUI();
   syncUserUI(user);
   markUserOnline(user.username);
   renderOfficialLinks();
@@ -2822,6 +2834,55 @@ $$("#drawer-nav-list button").forEach(b => {
   b.addEventListener("click", () => openTab(b.dataset.tab));
 });
 
+function updateNotifBtnUI() {
+  const btn = $("#header-notif-btn");
+  if (!btn) return;
+  if (!("Notification" in window)) {
+    btn.textContent = "🔕";
+    btn.title = "Notifikasi tidak didukung di peramban ini";
+    return;
+  }
+  if (Notification.permission === "denied") {
+    btn.textContent = "🔕";
+    btn.title = "Notifikasi diblokir — aktifkan lewat pengaturan situs di peramban";
+    return;
+  }
+  if (Notification.permission !== "granted") {
+    btn.textContent = "🔔";
+    btn.title = "Klik untuk mengaktifkan notifikasi chat";
+    return;
+  }
+  const on = localStorage.getItem(KEYS.NOTIF_ENABLED) !== "0";
+  btn.textContent = on ? "🔔" : "🔕";
+  btn.title = on ? "Notifikasi chat aktif — klik untuk matikan" : "Notifikasi chat mati — klik untuk aktifkan";
+}
+
+$("#header-notif-btn")?.addEventListener("click", async () => {
+  if (!("Notification" in window)) {
+    showToast("Peramban ini tidak mendukung notifikasi.");
+    return;
+  }
+  if (Notification.permission === "denied") {
+    showToast("Notifikasi diblokir di peramban. Aktifkan lewat pengaturan situs ya.");
+    updateNotifBtnUI();
+    return;
+  }
+  if (Notification.permission !== "granted") {
+    const perm = await Notification.requestPermission();
+    if (perm === "granted") {
+      localStorage.setItem(KEYS.NOTIF_ENABLED, "1");
+      showToast("Notifikasi chat diaktifkan! Kamu akan diberi tahu kalau ada yang chat.");
+    } else {
+      showToast("Izin notifikasi tidak diberikan.");
+    }
+  } else {
+    const on = localStorage.getItem(KEYS.NOTIF_ENABLED) !== "0";
+    localStorage.setItem(KEYS.NOTIF_ENABLED, on ? "0" : "1");
+    showToast(on ? "Notifikasi chat dimatikan." : "Notifikasi chat diaktifkan.");
+  }
+  updateNotifBtnUI();
+});
+
 $("#header-user-pill").addEventListener("click", () => open3DSettingsModal());
 $("#header-3d-btn").addEventListener("click", () => open3DSettingsModal());
 $("#drawer-edit-3d").addEventListener("click", () => {
@@ -3087,6 +3148,62 @@ function getMessagesMap() {
 function saveMessagesMap(map) {
   localStorage.setItem(KEYS.MESSAGES, JSON.stringify(map));
   rtdbSet("messages", map);
+}
+
+// Apakah `username` berhak melihat room ini (dipakai juga untuk notifikasi,
+// supaya tidak ada notifikasi bocor untuk DM/Axiom AI milik orang lain).
+function canUserSeeRoom(room, username) {
+  if (!room) return false;
+  if (room.type === "dm" || room.type === "ai") {
+    return Array.isArray(room.participants) && room.participants.includes(username);
+  }
+  return true;
+}
+
+let notifListenerPrimed = false;
+
+// Bandingkan daftar pesan lama vs baru dari Firebase, lalu tampilkan
+// notifikasi browser untuk pesan baru yang bukan dari diri sendiri,
+// di room yang memang boleh dilihat pengguna ini, dan sedang TIDAK
+// dibuka di layar saat ini.
+function notifyNewMessages(oldMap, newMap) {
+  if (!notifListenerPrimed) { notifListenerPrimed = true; return; }
+  const me = getCurrentUser();
+  if (!me) return;
+  if (!("Notification" in window) || Notification.permission !== "granted") return;
+  if (localStorage.getItem(KEYS.NOTIF_ENABLED) === "0") return;
+
+  const groups = getGroups();
+  const roomViewOpen = !$("#chats-room-view").hidden;
+
+  Object.keys(newMap).forEach(roomId => {
+    const room = groups.find(g => g.id === roomId);
+    if (!canUserSeeRoom(room, me.username)) return;
+
+    const oldList = oldMap[roomId] || [];
+    const newList = newMap[roomId] || [];
+    if (newList.length <= oldList.length) return;
+
+    const added = newList.slice(oldList.length);
+    added.forEach(m => {
+      if (!m || m.sender === me.username) return;
+      if (roomViewOpen && activeRoomId === roomId) return;
+
+      const title = room ? room.name : "Pesan baru";
+      const bodyText = m.text || (m.attachment ? "Mengirim lampiran" : "Pesan baru");
+      try {
+        const n = new Notification(title, {
+          body: `${m.senderName || m.sender}: ${bodyText}`,
+          tag: roomId
+        });
+        n.onclick = () => {
+          window.focus();
+          openTab("chat");
+          openChatRoom(roomId);
+        };
+      } catch {}
+    });
+  });
 }
 
 function renderChatCards() {
@@ -5461,6 +5578,12 @@ async function copyText(text) {
   await initDefaultData();
   runIntro();
 })();
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
 </script>
 </body>
 </html>

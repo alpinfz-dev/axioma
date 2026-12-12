@@ -636,11 +636,11 @@
     position: fixed; bottom: 18px; right: 18px; z-index: 999;
     background: var(--ink); color: var(--paper); border: 2px solid var(--ink);
     border-radius: 10px; padding: 10px 14px; font-size: 13px; font-weight: 600;
-    box-shadow: 4px 4px 0 var(--green);
-    transform: translateY(120%); opacity: 0; transition: all 0.25s ease;
-  }
-  #toast.show { transform: translateY(0); opacity: 1; }
-</style>
+  <!-- Toast & Modal Z-Index Safety -->
+  <style>
+    #auth-screen, #auth-screen * { pointer-events: auto; touch-action: manipulation; }
+    .auth-tabs button { cursor: pointer; position: relative; z-index: 2; }
+  </style>
 </head>
 <body>
 
@@ -667,9 +667,9 @@
       <span class="tag">VERCEL READY</span>
     </div>
 
-    <div class="auth-tabs">
-      <button id="auth-tab-login" class="on" type="button">Masuk</button>
-      <button id="auth-tab-reg" type="button">Daftar Baru</button>
+    <div class="auth-tabs" role="tablist">
+      <button id="auth-tab-login" class="on" type="button" role="tab" aria-selected="true">Masuk</button>
+      <button id="auth-tab-reg" type="button" role="tab" aria-selected="false">Daftar Baru</button>
     </div>
 
     <!-- Form Login -->
@@ -2987,22 +2987,128 @@ function renderMessageContentWithFences(rawText, msgId) {
   return html || `<div class="msg-body">${esc(str)}</div>`;
 }
 
+/* =========================================================
+   AUTH TAB SWITCHER (MOBILE TOUCH + CLICK SAFE)
+   ========================================================= */
+function switchAuthMode(mode) {
+  const isRegister = mode === "register";
+  const loginTab = $("#auth-tab-login");
+  const regTab = $("#auth-tab-reg");
+  const loginForm = $("#form-login");
+  const regForm = $("#form-reg");
+
+  if (loginTab && regTab) {
+    loginTab.classList.toggle("on", !isRegister);
+    regTab.classList.toggle("on", isRegister);
+    loginTab.setAttribute("aria-selected", String(!isRegister));
+    regTab.setAttribute("aria-selected", String(isRegister));
+  }
+  if (loginForm && regForm) {
+    loginForm.hidden = isRegister;
+    regForm.hidden = !isRegister;
+  }
+  const loginErr = $("#login-err");
+  const regErr = $("#reg-err");
+  if (loginErr) loginErr.textContent = "";
+  if (regErr) regErr.textContent = "";
+}
+
+function bindAuthTabs() {
+  const loginBtn = $("#auth-tab-login");
+  const regBtn = $("#auth-tab-reg");
+  [
+    { el: loginBtn, mode: "login" },
+    { el: regBtn, mode: "register" }
+  ].forEach(({ el, mode }) => {
+    if (!el || el.dataset.boundAuthTab) return;
+    el.dataset.boundAuthTab = "1";
+    const handler = e => {
+      e.preventDefault();
+      e.stopPropagation();
+      switchAuthMode(mode);
+    };
+    el.addEventListener("click", handler);
+    el.addEventListener("pointerup", handler);
+  });
+}
+
+bindAuthTabs();
+document.addEventListener("DOMContentLoaded", bindAuthTabs);
+
+function getOfficialLinks() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(KEYS.OFFICIALS)) || {};
+    return {
+      ig: sanitizeOfficialUrl(parsed.ig, "https://instagram.com/axioma.official"),
+      tg: sanitizeOfficialUrl(parsed.tg, "https://t.me/axioma_official"),
+      wa: sanitizeOfficialUrl(parsed.wa, "https://wa.me/6281234567890")
+    };
+  } catch {
+    return {
+      ig: "https://instagram.com/axioma.official",
+      tg: "https://t.me/axioma_official",
+      wa: "https://wa.me/6281234567890"
+    };
+  }
+}
+
+function sanitizeOfficialUrl(raw, fallbackUrl) {
+  const trimmed = String(raw || "").trim();
+  if (!trimmed) return fallbackUrl;
+  let candidate = trimmed;
+  if (!/^https?:\/\//i.test(candidate)) {
+    if (/^@?[a-zA-Z0-9_]{3,}$/.test(candidate) && fallbackUrl.includes("t.me")) {
+      candidate = `https://t.me/${candidate.replace(/^@/, "")}`;
+    } else {
+      candidate = `https://${candidate.replace(/^\/+/, "")}`;
+    }
+  }
+  try {
+    const parsed = new URL(candidate);
+    if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+      return parsed.toString();
+    }
+  } catch {}
+  return fallbackUrl;
+}
+
+function renderOfficialLinks() {
+  const off = getOfficialLinks();
+  const el = $("#dash-official-links");
+  if (!el) return;
+  el.innerHTML = "";
+
+  const items = [
+    { key: "ig", label: "📸 Instagram Official", href: off.ig },
+    { key: "tg", label: "✈️ Telegram Official", href: off.tg },
+    { key: "wa", label: "💬 WhatsApp Official", href: off.wa }
+  ];
+
+  items.forEach(item => {
+    const a = document.createElement("a");
+    a.className = "official-link";
+    a.dataset.officialKey = item.key;
+    a.href = item.href;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.textContent = item.label;
+    el.appendChild(a);
+  });
+}
+
 function renderMessages() {
   const user = getCurrentUser();
-  const groups = getGroups();
-  const room = groups.find(g => g.id === activeRoomId) || groups[0];
-  if (!room) return;
-  activeRoomId = room.id;
-  chatCodeStore.clear();
+  const room = getGroups().find(g => g.id === activeRoomId);
+  if (!user || !room) return;
 
   let displayTitle = room.name;
   let displayDesc = room.desc;
   if (room.type === "dm" && Array.isArray(room.participants)) {
-    const otherUname = room.participants.find(p => p !== user.username);
+    const otherUname = room.participants.find(p => p !== user.username) || room.subUsername;
     const otherUser = getUsers().find(u => u.username === otherUname);
     if (otherUser) {
       displayTitle = otherUser.name;
-      displayDesc = `@${otherUser.username} · ${otherUser.bio || "Teman Komunitas"}`;
+      displayDesc = `@${otherUser.username} · ${otherUser.bio || "Online"}`;
     }
   }
 
@@ -4095,12 +4201,16 @@ $("#btn-save-official")?.addEventListener("click", () => {
     showToast("Akses ditolak: Pengaturan Official Account khusus Owner.");
     return;
   }
-  const ig = $("#off-ig-url").value.trim() || "#";
-  const tg = $("#off-tg-url").value.trim() || "#";
-  const wa = $("#off-wa-url").value.trim() || "#";
-  localStorage.setItem(KEYS.OFFICIALS, JSON.stringify({ ig, tg, wa }));
+  const ig = sanitizeOfficialUrl($("#off-ig-url").value, "https://instagram.com/axioma.official");
+  const tg = sanitizeOfficialUrl($("#off-tg-url").value, "https://t.me/axioma_official");
+  const wa = sanitizeOfficialUrl($("#off-wa-url").value, "https://wa.me/6281234567890");
+  const payload = { ig, tg, wa };
+  localStorage.setItem(KEYS.OFFICIALS, JSON.stringify(payload));
+  $("#off-ig-url").value = ig;
+  $("#off-tg-url").value = tg;
+  $("#off-wa-url").value = wa;
   renderOfficialLinks();
-  showToast("Official Account (IG, Telegram, WhatsApp) berhasil disimpan!");
+  showToast(`Official Account tersimpan! Telegram: ${tg}`);
 });
 $("#admin-user-list").addEventListener("change", e => {
   const sel = e.target.closest("[data-set-role]");

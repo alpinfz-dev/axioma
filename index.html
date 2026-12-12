@@ -9,6 +9,7 @@
       --bg: #f6f2e9;
       --surface: #ffffff;
       --surface-2: #fff8e7;
+      --chat-bg: #efe8d8;
       --ink: #111111;
       --accent: #146c43;
       --accent-soft: #d1f2e0;
@@ -17,8 +18,23 @@
       --vip: #7a2e0e;
       --vip-soft: #fef0c7;
       --shadow: 4px 4px 0px #111111;
-      --shadow-sm: 2px 2px 0px #111111;
+      --shadow-sm: 2.5px 2.5px 0px #111111;
       --border: 2.5px solid #111111;
+    }
+
+    body.mode-3d {
+      --bg: #18221e;
+      --surface: #22302a;
+      --surface-2: #2b3d35;
+      --chat-bg: #1b2823;
+      --ink: #f4f7f5;
+      --accent: #229963;
+      --accent-soft: #1b4d36;
+      --warn: #f97066;
+      --warn-soft: #4a1d1a;
+      --shadow: 5px 5px 0px #090d0b;
+      --shadow-sm: 3px 3px 0px #090d0b;
+      --border: 2.5px solid #090d0b;
     }
 
     * {
@@ -32,37 +48,41 @@
       background: var(--bg);
       color: var(--ink);
       min-height: 100vh;
-      padding: 14px;
+      padding: 12px;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .app-shell {
-      max-width: 680px;
+    .app-wrap {
+      max-width: 720px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
 
-    .neo-card {
+    .neo-box {
       background: var(--surface);
       border: var(--border);
       box-shadow: var(--shadow);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 14px;
     }
 
     .neo-btn {
       background: var(--surface);
       color: var(--ink);
-      border: 2px solid #111111;
+      border: 2px solid var(--ink);
       box-shadow: var(--shadow-sm);
-      border-radius: 8px;
+      border-radius: 9px;
       padding: 8px 12px;
       font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 800;
       cursor: pointer;
-      transition: transform 0.08s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
 
     .neo-btn:active {
@@ -70,106 +90,199 @@
       box-shadow: none;
     }
 
-    .neo-btn.primary {
+    .neo-btn.green {
       background: var(--accent);
       color: #ffffff;
     }
 
-    .neo-btn.danger {
+    .neo-btn.red {
       background: var(--warn);
       color: #ffffff;
     }
 
-    .neo-btn.warn-soft {
-      background: var(--warn-soft);
-      color: var(--warn);
+    .neo-btn.amber {
+      background: #f59e0b;
+      color: #111111;
     }
 
+    .neo-btn.pill {
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11px;
+    }
+
+    /* Top Header */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .brand-title {
+    .hamburger-btn {
+      width: 42px;
+      height: 42px;
+      font-size: 18px;
+    }
+
+    .brand-center {
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    .brand-name {
       font-size: 20px;
       font-weight: 900;
-      letter-spacing: 0.5px;
-      line-height: 1.1;
-      text-align: center;
+      letter-spacing: 0.6px;
     }
 
-    .brand-sub {
+    .brand-by {
       font-size: 11px;
-      text-align: center;
-      opacity: 0.8;
+      opacity: 0.78;
     }
 
-    .user-chip {
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .profile-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      border: 2px solid #111111;
+      border: 2px solid var(--ink);
+      box-shadow: var(--shadow-sm);
+      background: var(--surface-2);
       border-radius: 999px;
       padding: 4px 10px 4px 5px;
-      background: var(--surface-2);
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
+      cursor: pointer;
     }
 
-    .user-avatar {
+    .avatar-circle {
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      border: 2px solid #111111;
+      border: 2px solid var(--ink);
       background: var(--accent-soft);
+      color: var(--ink);
       display: grid;
       place-items: center;
       font-size: 12px;
       font-weight: 900;
     }
 
-    .nav-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .nav-tabs button.active {
-      background: #111111;
+    .dots-btn {
+      width: 38px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--accent);
       color: #ffffff;
+      border: 2px solid var(--ink);
+      box-shadow: var(--shadow-sm);
+      font-weight: 900;
+      cursor: pointer;
     }
 
-    .view-panel {
+    /* Drawer Menu Garis Tiga */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      z-index: 80;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: min(300px, 86vw);
+      height: 100vh;
+      background: var(--surface);
+      border-right: var(--border);
+      box-shadow: 6px 0 0 var(--ink);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transform: translateX(-105%);
+      transition: transform 0.2s ease;
+      z-index: 90;
+      overflow-y: auto;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-item {
+      width: 100%;
+      justify-content: flex-start;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+
+    .drawer-item.active {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    /* Section Visibility */
+    .page-section {
       display: none;
     }
 
-    .view-panel.active {
+    .page-section.active {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
 
-    .ai-header {
+    /* Axiom AI Card */
+    .ai-top {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
       padding-bottom: 10px;
-      border-bottom: 2px solid #111111;
+      border-bottom: 2px solid var(--ink);
     }
 
-    .badges {
+    .ai-left-group {
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .back-square {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 2px solid var(--ink);
+      box-shadow: var(--shadow-sm);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .badge-row {
+      display: flex;
       align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
     .badge {
-      border: 2px solid #111111;
+      border: 2px solid var(--ink);
       border-radius: 999px;
       padding: 3px 9px;
       font-size: 11px;
@@ -177,9 +290,9 @@
       background: var(--surface-2);
     }
 
-    .badge.ok {
-      background: var(--accent-soft);
-      color: var(--accent);
+    .badge.quota {
+      background: #dbeafe;
+      color: #1e3a8a;
     }
 
     .badge.no-key {
@@ -187,109 +300,173 @@
       color: var(--warn);
     }
 
-    .badge.role-admin {
-      background: #d8e8ff;
-      color: #123b7a;
+    .badge.key-ok {
+      background: var(--accent-soft);
+      color: var(--accent);
     }
 
-    .badge.role-vip {
-      background: var(--vip-soft);
-      color: var(--vip);
+    .badge.btn-3d {
+      background: #f59e0b;
+      color: #111111;
+      cursor: pointer;
     }
 
-    .badge.role-member {
-      background: #e6f4ea;
-      color: #135e29;
+    .sub-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 8px 0;
     }
 
-    .chat-box {
-      background: #efe9dc;
-      border: 2px solid #111111;
-      border-radius: 8px;
+    .chat-area {
+      background: var(--chat-bg);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
       padding: 12px;
-      min-height: 260px;
-      max-height: 420px;
+      min-height: 290px;
+      max-height: 450px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .msg {
+    .bubble {
       background: var(--surface);
-      border: 2px solid #111111;
+      border: 2px solid var(--ink);
       box-shadow: var(--shadow-sm);
-      border-radius: 8px;
-      padding: 10px;
+      border-radius: 10px;
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
 
-    .msg.user-msg {
-      background: #e9f5ee;
-      margin-left: 18px;
+    .bubble.me {
+      margin-left: 22px;
+      background: var(--surface-2);
     }
 
-    .msg.ai-msg {
-      background: #ffffff;
-      margin-right: 12px;
+    .bubble.ai {
+      margin-right: 14px;
     }
 
-    .msg-meta {
+    .bubble-head {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       font-size: 11px;
-      font-weight: 700;
-      opacity: 0.85;
+      font-weight: 800;
     }
 
-    .msg-body {
+    .bubble-text {
       font-size: 13px;
       line-height: 1.45;
       white-space: pre-wrap;
       word-break: break-word;
     }
 
-    .chat-form {
+    .reply-quote {
+      border-left: 3px solid var(--accent);
+      background: rgba(0, 0, 0, 0.05);
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      opacity: 0.9;
+    }
+
+    .bubble-footer {
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .reactions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .react-btn {
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 2px 7px;
+      font-size: 11px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .reply-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
       gap: 8px;
+      background: var(--surface-2);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .reply-banner.show {
+      display: flex;
+    }
+
+    .composer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
     }
 
     .input, textarea, select {
       width: 100%;
-      border: 2px solid #111111;
-      border-radius: 8px;
+      border: 2px solid var(--ink);
+      border-radius: 9px;
       padding: 9px 11px;
       font-family: inherit;
       font-size: 13px;
-      background: #ffffff;
-      color: #111111;
+      background: var(--surface);
+      color: var(--ink);
     }
 
-    .field-group {
+    .field {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       margin-bottom: 10px;
     }
 
-    .field-group label {
+    .field label {
       font-size: 12px;
       font-weight: 800;
     }
 
-    .user-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    .section-title {
+      font-size: 16px;
+      font-weight: 900;
+      margin-bottom: 4px;
     }
 
-    .user-item {
-      border: 2px solid #111111;
+    .muted {
+      font-size: 12px;
+      opacity: 0.78;
+    }
+
+    .user-card {
+      border: 2px solid var(--ink);
       box-shadow: var(--shadow-sm);
-      border-radius: 8px;
-      padding: 10px;
+      border-radius: 10px;
+      padding: 10px 12px;
       background: var(--surface);
       display: flex;
       justify-content: space-between;
@@ -298,25 +475,42 @@
       flex-wrap: wrap;
     }
 
-    .user-item-actions {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-      flex-wrap: wrap;
+    .role-pill {
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .role-ADMIN {
+      background: #dbeafe;
+      color: #1e3a8a;
+    }
+
+    .role-VIP {
+      background: var(--vip-soft);
+      color: var(--vip);
+    }
+
+    .role-MEMBER {
+      background: var(--accent-soft);
+      color: var(--accent);
     }
 
     .toast {
       position: fixed;
-      bottom: 16px;
+      bottom: 18px;
       left: 50%;
       transform: translateX(-50%);
       background: #111111;
       color: #ffffff;
+      border: 2px solid #ffffff;
       padding: 10px 16px;
       border-radius: 999px;
       font-size: 12px;
-      font-weight: 700;
-      z-index: 999;
+      font-weight: 800;
+      z-index: 120;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease;
@@ -325,516 +519,680 @@
     .toast.show {
       opacity: 1;
     }
-
-    .muted {
-      font-size: 12px;
-      opacity: 0.78;
-    }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="neo-card topbar">
-      <button class="neo-btn" id="btnToggleAuth" type="button">Akun</button>
-      <div>
-        <div class="brand-title">AXIOMA</div>
-        <div class="brand-sub">by Alpinn-Dev</div>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawerMenu">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+      <strong style="font-size:15px;">MENU AXIOMA</strong>
+      <button class="neo-btn pill" id="btnCloseDrawer" type="button">✕</button>
+    </div>
+    <button class="neo-btn drawer-item active" data-nav="ai" type="button">🤖 Axiom AI</button>
+    <button class="neo-btn drawer-item" data-nav="account" type="button">👤 Akun &amp; Daftar</button>
+    <button class="neo-btn drawer-item" data-nav="admin" type="button">🛠️ Admin Dashboard</button>
+    <button class="neo-btn drawer-item" data-nav="settings" type="button">🎨 Pengaturan 3D &amp; Profil</button>
+    <hr style="border:0; border-top:2px solid var(--ink); margin:4px 0;" />
+    <div class="muted" id="drawerSyncInfo">Firebase RTDB: axioma-app-4333d</div>
+  </aside>
+
+  <div class="app-wrap">
+    <!-- HEADER UTAMA -->
+    <header class="neo-box topbar">
+      <button class="neo-btn hamburger-btn" id="btnOpenDrawer" type="button" title="Menu">☰</button>
+      <div class="brand-center">
+        <div class="brand-name">AXIOMA</div>
+        <div class="brand-by">by Alpinn-Dev</div>
       </div>
-      <div class="user-chip" id="currentUserChip">
-        <span class="user-avatar" id="currentUserAvatar">G</span>
-        <span id="currentUserLabel">Guest</span>
+      <div class="topbar-right">
+        <button class="profile-pill" id="btnHeaderProfile" type="button">
+          <span class="avatar-circle" id="headerAvatar">A</span>
+          <span id="headerUsername">alpinfz</span>
+        </button>
+        <button class="dots-btn" id="btnQuickAdmin" type="button" title="Admin Dashboard">•••</button>
       </div>
     </header>
 
-    <nav class="nav-tabs">
-      <button class="neo-btn active" data-tab="ai" type="button">Axiom AI</button>
-      <button class="neo-btn" data-tab="account" type="button">Akun / Daftar</button>
-      <button class="neo-btn" data-tab="admin" type="button">Admin &amp; Role</button>
-    </nav>
-
-    <!-- TAB 1: AXIOM AI -->
-    <section class="neo-card view-panel active" id="panel-ai">
-      <div class="ai-header">
-        <div>
-          <div style="font-size: 16px; font-weight: 900;">Axiom AI</div>
-          <div class="muted">Tanya apa saja...</div>
+    <!-- HALAMAN 1: AXIOM AI -->
+    <section class="neo-box page-section active" id="section-ai">
+      <div class="ai-top">
+        <div class="ai-left-group">
+          <button class="back-square" id="btnResetView" type="button" title="Reset Tampilan">←</button>
+          <div>
+            <div style="font-size:16px; font-weight:900;">Axiom AI</div>
+            <div class="muted">Tanya apa saja...</div>
+          </div>
         </div>
-        <div class="badges">
-          <span class="badge" id="quotaBadge">AI: 10/10</span>
-          <span class="badge no-key" id="apiStatusBadge">NO API KEY</span>
-          <span class="badge ok" id="syncStatusBadge">SYNC: INIT</span>
+        <div class="badge-row">
+          <span class="badge quota" id="aiQuotaBadge">AI: 15/15</span>
+          <span class="badge no-key" id="aiKeyBadge">NO API KEY</span>
+          <button class="badge btn-3d" id="btnToggle3DInline" type="button">3D</button>
         </div>
       </div>
 
-      <div class="chat-box" id="chatBox"></div>
+      <div class="sub-bar">
+        <button class="neo-btn pill" id="btnClearChat" type="button">Hapus</button>
+        <span class="muted" id="axcBalanceLabel">Saldo: 100 AXC</span>
+      </div>
 
-      <form class="chat-form" id="chatForm">
-        <input class="input" id="chatInput" type="text" placeholder="Tulis pesan untuk Axiom AI..." autocomplete="off" required />
-        <button class="neo-btn primary" type="submit">Kirim</button>
+      <div class="chat-area" id="chatArea"></div>
+
+      <div class="reply-banner" id="replyBanner">
+        <span id="replyBannerText">Membalas pesan...</span>
+        <button class="neo-btn pill" id="btnCancelReply" type="button">Batal</button>
+      </div>
+
+      <form class="composer" id="chatForm">
+        <input class="input" id="chatInput" type="text" placeholder="Tulis pesan..." autocomplete="off" required />
+        <button class="neo-btn" id="btnInsertCodeBlock" type="button" title="Format Kode">{}</button>
+        <button class="neo-btn green" type="submit">Kirim</button>
       </form>
     </section>
 
-    <!-- TAB 2: LOGIN & DAFTAR AKUN -->
-    <section class="neo-card view-panel" id="panel-account">
-      <div style="font-size: 16px; font-weight: 900; margin-bottom: 4px;">Masuk atau Daftar Akun</div>
-      <div class="muted" style="margin-bottom: 12px;">
-        Akun yang didaftarkan otomatis tersinkron ke Firebase Realtime Database sehingga muncul di Manajemen Pengguna &amp; Role.
+    <!-- HALAMAN 2: AKUN & DAFTAR -->
+    <section class="neo-box page-section" id="section-account">
+      <div class="section-title">Akun &amp; Pendaftaran</div>
+      <div class="muted" style="margin-bottom:10px;">
+        Setiap akun yang didaftarkan otomatis tersinkron ke Firebase Realtime Database dan muncul di Manajemen Pengguna &amp; Role.
       </div>
 
       <form id="authForm">
-        <div class="field-group">
-          <label for="authUsername">Username</label>
-          <input class="input" id="authUsername" type="text" placeholder="contoh: hamz1 atau alpinfz" required />
+        <div class="field">
+          <label for="inputUsername">Username</label>
+          <input class="input" id="inputUsername" type="text" placeholder="contoh: alpinfz atau hamz1" required />
         </div>
-        <div class="field-group">
-          <label for="authBio">Bio / Catatan Singkat</label>
-          <input class="input" id="authBio" type="text" placeholder="contoh: Member AXIOMA" />
+        <div class="field">
+          <label for="inputBio">Bio Singkat</label>
+          <input class="input" id="inputBio" type="text" placeholder="contoh: Member AXIOMA" />
         </div>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <button class="neo-btn primary" type="submit">Simpan &amp; Masuk Akun</button>
-          <button class="neo-btn" id="btnLogout" type="button">Keluar (Guest)</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="neo-btn green" type="submit">Simpan &amp; Masuk Akun</button>
+          <button class="neo-btn" id="btnGuestMode" type="button">Mode Guest</button>
         </div>
       </form>
     </section>
 
-    <!-- TAB 3: ADMIN & MANAJEMEN PENGGUNA -->
-    <section class="neo-card view-panel" id="panel-admin">
-      <div style="font-size: 16px; font-weight: 900;">Konfigurasi Token / API Key AI</div>
-      <div class="muted" style="margin-bottom: 8px;">
-        Simpan Gemini API Key ke Firebase agar semua akun (termasuk Member) bisa menggunakan Axiom AI tanpa menyetel ulang API Key di HP masing-masing.
-      </div>
-      <form id="apiConfigForm" style="margin-bottom: 16px;">
-        <div class="field-group">
-          <label for="geminiApiKeyInput">Gemini API Key</label>
-          <input class="input" id="geminiApiKeyInput" type="password" placeholder="AIzaSy..." />
+    <!-- HALAMAN 3: ADMIN DASHBOARD -->
+    <section class="page-section" id="section-admin">
+      <!-- Konfigurasi Token / API Key -->
+      <div class="neo-box">
+        <div class="section-title">Konfigurasi Token AI Studio</div>
+        <div class="muted" style="margin-bottom:8px;">
+          Simpan API Key ke Firebase agar semua akun (termasuk Member) bisa menggunakan Axiom AI tanpa menyetel ulang API Key di HP masing-masing.
         </div>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <button class="neo-btn primary" type="submit">Simpan &amp; Aktifkan AI</button>
-          <button class="neo-btn warn-soft" id="btnClearApiKey" type="button">Hapus API Key</button>
-        </div>
-      </form>
-
-      <hr style="border: 0; border-top: 2px solid #111111; margin: 12px 0;" />
-
-      <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;">
-        <div>
-          <div style="font-size: 16px; font-weight: 900;">Manajemen Pengguna &amp; Role</div>
-          <div class="muted">Member · VIP · Admin (Real-time Firebase)</div>
-        </div>
-        <span class="badge" id="userCountBadge">0 User</span>
+        <form id="apiKeyForm">
+          <div class="field">
+            <label for="inputApiKey">Gemini API Key</label>
+            <input class="input" id="inputApiKey" type="password" placeholder="AIzaSy..." />
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="neo-btn green" type="submit">Simpan &amp; Aktifkan AI</button>
+            <button class="neo-btn red" id="btnRemoveApiKey" type="button">Hapus API Key</button>
+          </div>
+        </form>
       </div>
 
-      <div class="user-list" id="userListContainer">
-        <div class="muted">Memuat daftar pengguna dari Firebase...</div>
+      <!-- Broadcast Resmi -->
+      <div class="neo-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+          <div class="section-title" style="margin:0;">📢 Broadcast Resmi ke "AXIOMA Dev Updates"</div>
+          <span class="badge">SALURAN PERMANEN</span>
+        </div>
+        <form id="broadcastForm">
+          <div class="field">
+            <textarea class="input" id="broadcastText" rows="2" placeholder="Tulis siaran broadcast atau info pembaruan sistem..."></textarea>
+          </div>
+          <div class="field">
+            <input class="input" id="broadcastCmd" type="text" placeholder="Perintah/kode tambahan (opsional)" />
+          </div>
+          <button class="neo-btn amber" type="submit">Kirim Broadcast</button>
+        </form>
+      </div>
+
+      <!-- Manajemen Pengguna & Role -->
+      <div class="neo-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+          <div>
+            <div class="section-title" style="margin:0;">👥 Manajemen Pengguna &amp; Role</div>
+            <div class="muted">Member · VIP · Admin (Sinkron Real-time)</div>
+          </div>
+          <span class="badge" id="totalUsersBadge">0 Akun</span>
+        </div>
+        <div id="adminUsersList" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </div>
+
+      <!-- Moderasi Grup Obrolan -->
+      <div class="neo-box">
+        <div class="section-title">💬 Moderasi Grup Obrolan</div>
+        <div class="muted" style="margin-bottom:8px;">AXIOMA Dev Updates terlindungi</div>
+        <button class="neo-btn" id="btnBonusPoints" type="button">Kirim +50 Poin AXC ke Akun Aktif</button>
+      </div>
+    </section>
+
+    <!-- HALAMAN 4: PENGATURAN 3D & PROFIL -->
+    <section class="neo-box page-section" id="section-settings">
+      <div class="section-title">Pengaturan Background 3D &amp; Profil 3D</div>
+      <div class="muted" style="margin-bottom:10px;">
+        Atur mode tampilan 3D dan gaya kartu profil kamu.
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+        <button class="neo-btn green" id="btnSave3DSettings" type="button">Simpan Pengaturan 3D</button>
+        <button class="neo-btn" id="btnToggleThemeMode" type="button">Toggle Mode 3D Gelap/Terang</button>
       </div>
     </section>
   </div>
 
-  <div class="toast" id="toastBox"></div>
+  <div class="toast" id="toastEl"></div>
 
   <script type="module" src="./js/firebase-init.js"></script>
   <script type="module" src="./js/auth-sync.js"></script>
 
   <script>
-    const STORAGE_KEYS = {
-      CURRENT_USER: "axioma_current_user_v1",
-      LOCAL_USERS: "axioma_local_users_v1",
-      API_KEY: "axioma_gemini_api_key_v1",
-      MESSAGES: "axioma_ai_messages_v1"
+    const KEYS = {
+      USER: "axioma_user_v2",
+      USERS: "axioma_users_v2",
+      API_KEY: "axioma_apikey_v2",
+      MSGS: "axioma_msgs_v2",
+      MODE_3D: "axioma_3d_v2"
     };
 
-    const state = {
-      currentUser: null,
+    const appState = {
+      user: { username: "alpinfz", bio: "Owner & Founder AXIOMA", role: "ADMIN", axc: 1050 },
       users: [],
       apiKey: "",
+      is3D: false,
+      replyTo: null,
       messages: []
     };
 
-    function showToast(text) {
-      const el = document.getElementById("toastBox");
-      el.textContent = text;
+    function toast(msg) {
+      const el = document.getElementById("toastEl");
+      el.textContent = msg;
       el.classList.add("show");
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove("show"), 2400);
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => el.classList.remove("show"), 2300);
     }
 
-    function normalizeRole(role) {
-      const r = String(role || "MEMBER").toUpperCase();
-      return ["ADMIN", "VIP", "MEMBER"].includes(r) ? r : "MEMBER";
+    function nowTime() {
+      return new Date().toTimeString().slice(0, 5);
     }
 
-    function loadInitialLocalState() {
-      try {
-        const savedUser = JSON.parse(localStorage.getItem(STORAGE_KEYS.CURRENT_USER) || "null");
-        if (savedUser && savedUser.username) state.currentUser = savedUser;
-      } catch (_) {}
-
-      try {
-        const localUsers = JSON.parse(localStorage.getItem(STORAGE_KEYS.LOCAL_USERS) || "[]");
-        if (Array.isArray(localUsers)) state.users = localUsers;
-      } catch (_) {}
-
-      state.apiKey = localStorage.getItem(STORAGE_KEYS.API_KEY) || "";
-
-      try {
-        const msgs = JSON.parse(localStorage.getItem(STORAGE_KEYS.MESSAGES) || "null");
-        if (Array.isArray(msgs) && msgs.length > 0) {
-          state.messages = msgs;
-        } else {
-          state.messages = [
-            {
-              sender: "Axiom AI",
-              role: "AI",
-              time: formatNow(),
-              text: "Halo! Selamat datang di Axiom AI. Silakan kirim pertanyaanmu."
-            }
-          ];
-        }
-      } catch (_) {
-        state.messages = [];
-      }
+    function normRole(r) {
+      const u = String(r || "MEMBER").toUpperCase();
+      return ["ADMIN", "VIP", "MEMBER"].includes(u) ? u : "MEMBER";
     }
 
-    function formatNow() {
-      const d = new Date();
-      return d.toTimeString().slice(0, 5);
-    }
-
-    function saveLocal() {
-      try {
-        localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(state.currentUser));
-        localStorage.setItem(STORAGE_KEYS.LOCAL_USERS, JSON.stringify(state.users));
-        if (state.apiKey) {
-          localStorage.setItem(STORAGE_KEYS.API_KEY, state.apiKey);
-        } else {
-          localStorage.removeItem(STORAGE_KEYS.API_KEY);
-        }
-        localStorage.setItem(STORAGE_KEYS.MESSAGES, JSON.stringify(state.messages));
-      } catch (_) {}
-    }
-
-    function getUserRole() {
-      return normalizeRole(state.currentUser && state.currentUser.role);
-    }
-
-    function getMaxQuota() {
-      const role = getUserRole();
-      if (role === "ADMIN") return 999;
-      if (role === "VIP") return 50;
-      return 15;
-    }
-
-    function renderHeaderAndBadges() {
-      const avatarEl = document.getElementById("currentUserAvatar");
-      const labelEl = document.getElementById("currentUserLabel");
-      const apiBadge = document.getElementById("apiStatusBadge");
-      const quotaBadge = document.getElementById("quotaBadge");
-
-      if (state.currentUser && state.currentUser.username) {
-        const name = state.currentUser.username;
-        avatarEl.textContent = name.charAt(0).toUpperCase();
-        labelEl.textContent = `${name} (${getUserRole()})`;
-      } else {
-        avatarEl.textContent = "G";
-        labelEl.textContent = "Guest";
-      }
-
-      const hasKey = Boolean(state.apiKey && state.apiKey.trim().length > 10);
-      if (hasKey) {
-        apiBadge.textContent = "API KEY AKTIF";
-        apiBadge.className = "badge ok";
-      } else {
-        apiBadge.textContent = "NO API KEY";
-        apiBadge.className = "badge no-key";
-      }
-
-      const maxQuota = getMaxQuota();
-      const used = state.messages.filter((m) => m.role === "USER").length;
-      const remaining = Math.max(0, maxQuota - used);
-      quotaBadge.textContent = `AI: ${remaining}/${maxQuota}`;
-    }
-
-    function renderMessages() {
-      const box = document.getElementById("chatBox");
-      box.innerHTML = "";
-      state.messages.forEach((m) => {
-        const card = document.createElement("div");
-        card.className = `msg ${m.role === "USER" ? "user-msg" : "ai-msg"}`;
-
-        const meta = document.createElement("div");
-        meta.className = "msg-meta";
-        meta.innerHTML = `<span>${escapeHtml(m.sender)}</span><span>${escapeHtml(m.time || "")}</span>`;
-
-        const body = document.createElement("div");
-        body.className = "msg-body";
-        body.textContent = m.text;
-
-        card.appendChild(meta);
-        card.appendChild(body);
-        box.appendChild(card);
-      });
-      box.scrollTop = box.scrollHeight;
-    }
-
-    function renderUsersList() {
-      const container = document.getElementById("userListContainer");
-      const countBadge = document.getElementById("userCountBadge");
-      countBadge.textContent = `${state.users.length} User`;
-
-      if (!state.users.length) {
-        container.innerHTML = `<div class="muted">Belum ada akun yang tersinkron di Firebase. Coba daftar akun baru di tab Akun / Daftar.</div>`;
-        return;
-      }
-
-      container.innerHTML = "";
-      state.users.forEach((u) => {
-        const role = normalizeRole(u.role);
-        const item = document.createElement("div");
-        item.className = "user-item";
-
-        const info = document.createElement("div");
-        info.innerHTML = `
-          <div style="font-weight: 900; font-size: 14px;">${escapeHtml(u.username)}</div>
-          <div class="muted">${escapeHtml(u.bio || "Member AXIOMA")} · ${Number(u.axc || 100)} AXC</div>
-        `;
-
-        const actions = document.createElement("div");
-        actions.className = "user-item-actions";
-
-        const badge = document.createElement("span");
-        badge.className = `badge role-${role.toLowerCase()}`;
-        badge.textContent = role;
-
-        const btnCycleRole = document.createElement("button");
-        btnCycleRole.className = "neo-btn";
-        btnCycleRole.type = "button";
-        btnCycleRole.textContent = "Ubah Role";
-        btnCycleRole.addEventListener("click", async () => {
-          const order = ["MEMBER", "VIP", "ADMIN"];
-          const nextRole = order[(order.indexOf(role) + 1) % order.length];
-          const updated = { ...u, role: nextRole };
-          await persistUser(updated);
-          showToast(`Role ${u.username} diubah menjadi ${nextRole}`);
-        });
-
-        const btnDelete = document.createElement("button");
-        btnDelete.className = "neo-btn danger";
-        btnDelete.type = "button";
-        btnDelete.textContent = "Hapus";
-        btnDelete.addEventListener("click", async () => {
-          await deleteUserAccount(u.username);
-          showToast(`Akun ${u.username} dihapus`);
-        });
-
-        actions.appendChild(badge);
-        actions.appendChild(btnCycleRole);
-        actions.appendChild(btnDelete);
-
-        item.appendChild(info);
-        item.appendChild(actions);
-        container.appendChild(item);
-      });
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
+    function esc(s) {
+      return String(s || "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
 
-    async function persistUser(userObj) {
-      const cleanUser = {
-        username: String(userObj.username || "").trim(),
-        bio: String(userObj.bio || "Member AXIOMA").trim(),
-        role: normalizeRole(userObj.role),
-        axc: typeof userObj.axc === "number" ? userObj.axc : 100
-      };
-      if (!cleanUser.username) return;
+    function loadState() {
+      try {
+        const u = JSON.parse(localStorage.getItem(KEYS.USER) || "null");
+        if (u && u.username) appState.user = { ...appState.user, ...u };
+      } catch (_) {}
 
-      const idx = state.users.findIndex(
-        (x) => String(x.username || "").toLowerCase() === cleanUser.username.toLowerCase()
-      );
-      if (idx >= 0) {
-        state.users[idx] = { ...state.users[idx], ...cleanUser };
+      try {
+        const list = JSON.parse(localStorage.getItem(KEYS.USERS) || "[]");
+        if (Array.isArray(list)) appState.users = list;
+      } catch (_) {}
+
+      appState.apiKey = localStorage.getItem(KEYS.API_KEY) || "";
+      appState.is3D = localStorage.getItem(KEYS.MODE_3D) === "1";
+      document.body.classList.toggle("mode-3d", appState.is3D);
+
+      try {
+        const msgs = JSON.parse(localStorage.getItem(KEYS.MSGS) || "null");
+        if (Array.isArray(msgs) && msgs.length) {
+          appState.messages = msgs;
+        } else {
+          appState.messages = [
+            {
+              id: "welcome-1",
+              sender: "Axiom AI",
+              kind: "ai",
+              time: nowTime(),
+              text: "Halo! Selamat datang kembali di AXIOMA. Silakan kirim pesan atau atur API Key di Admin Dashboard.",
+              reactions: { "👍": 0, "🔥": 0, "🚀": 0, "❤️": 0 }
+            }
+          ];
+        }
+      } catch (_) {
+        appState.messages = [];
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(KEYS.USER, JSON.stringify(appState.user));
+        localStorage.setItem(KEYS.USERS, JSON.stringify(appState.users));
+        localStorage.setItem(KEYS.API_KEY, appState.apiKey || "");
+        localStorage.setItem(KEYS.MSGS, JSON.stringify(appState.messages));
+        localStorage.setItem(KEYS.MODE_3D, appState.is3D ? "1" : "0");
+      } catch (_) {}
+    }
+
+    function navigateTo(sectionName) {
+      document.querySelectorAll(".page-section").forEach((sec) => {
+        sec.classList.toggle("active", sec.id === `section-${sectionName}`);
+      });
+      document.querySelectorAll(".drawer-item").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.nav === sectionName);
+      });
+      closeDrawer();
+    }
+
+    function openDrawer() {
+      document.getElementById("drawerMenu").classList.add("open");
+      document.getElementById("drawerBackdrop").classList.add("open");
+    }
+
+    function closeDrawer() {
+      document.getElementById("drawerMenu").classList.remove("open");
+      document.getElementById("drawerBackdrop").classList.remove("open");
+    }
+
+    function renderAll() {
+      const name = appState.user.username || "Guest";
+      const role = normRole(appState.user.role);
+      document.getElementById("headerAvatar").textContent = name.charAt(0).toUpperCase();
+      document.getElementById("headerUsername").textContent = name;
+      document.getElementById("axcBalanceLabel").textContent = `Saldo: ${Number(appState.user.axc || 0)} AXC`;
+
+      const keyBadge = document.getElementById("aiKeyBadge");
+      if (appState.apiKey && appState.apiKey.trim().length > 10) {
+        keyBadge.textContent = "API KEY AKTIF";
+        keyBadge.className = "badge key-ok";
       } else {
-        state.users.push(cleanUser);
+        keyBadge.textContent = "NO API KEY";
+        keyBadge.className = "badge no-key";
       }
 
-      if (
-        state.currentUser &&
-        String(state.currentUser.username || "").toLowerCase() === cleanUser.username.toLowerCase()
-      ) {
-        state.currentUser = { ...state.currentUser, ...cleanUser };
-      }
+      const maxQ = role === "ADMIN" ? 999 : role === "VIP" ? 50 : 15;
+      const usedQ = appState.messages.filter((m) => m.kind === "user").length;
+      document.getElementById("aiQuotaBadge").textContent = `AI: ${Math.max(0, maxQ - usedQ)}/${maxQ}`;
 
-      saveLocal();
-      renderHeaderAndBadges();
-      renderUsersList();
-
-      if (window.AXIOMA_AUTH_SYNC && typeof window.AXIOMA_AUTH_SYNC.syncUserToFirebase === "function") {
-        try {
-          await window.AXIOMA_AUTH_SYNC.syncUserToFirebase(cleanUser);
-        } catch (err) {
-          console.error("Sync user error:", err);
-        }
-      }
+      renderMessages();
+      renderUsers();
     }
 
-    async function deleteUserAccount(username) {
-      state.users = state.users.filter(
-        (x) => String(x.username || "").toLowerCase() !== String(username || "").toLowerCase()
+    function renderMessages() {
+      const area = document.getElementById("chatArea");
+      area.innerHTML = "";
+
+      appState.messages.forEach((m) => {
+        const card = document.createElement("div");
+        card.className = `bubble ${m.kind === "user" ? "me" : "ai"}`;
+
+        const head = document.createElement("div");
+        head.className = "bubble-head";
+        head.innerHTML = `<span>${esc(m.sender)}</span><span>${esc(m.time || nowTime())}</span>`;
+        card.appendChild(head);
+
+        if (m.replyToText) {
+          const rq = document.createElement("div");
+          rq.className = "reply-quote";
+          rq.textContent = `↩ ${m.replyToSender || "Pesan"}: ${m.replyToText}`;
+          card.appendChild(rq);
+        }
+
+        const body = document.createElement("div");
+        body.className = "bubble-text";
+        body.textContent = m.text;
+        card.appendChild(body);
+
+        const footer = document.createElement("div");
+        footer.className = "bubble-footer";
+
+        const reacts = document.createElement("div");
+        reacts.className = "reactions";
+        const emojis = ["👍", "🔥", "🚀", "❤️"];
+        emojis.forEach((emo) => {
+          const count = (m.reactions && m.reactions[emo]) || 0;
+          const btn = document.createElement("button");
+          btn.className = "react-btn";
+          btn.type = "button";
+          btn.textContent = count > 0 ? `${emo} ${count}` : emo;
+          btn.addEventListener("click", () => {
+            m.reactions = m.reactions || {};
+            m.reactions[emo] = count + 1;
+            saveState();
+            renderMessages();
+          });
+          reacts.appendChild(btn);
+        });
+
+        const rightActions = document.createElement("div");
+        rightActions.style.display = "flex";
+        rightActions.style.gap = "5px";
+
+        const btnReply = document.createElement("button");
+        btnReply.className = "react-btn";
+        btnReply.type = "button";
+        btnReply.textContent = "↩ Balas";
+        btnReply.addEventListener("click", () => {
+          appState.replyTo = m;
+          document.getElementById("replyBannerText").textContent = `Membalas ${m.sender}: "${m.text.slice(0, 45)}"`;
+          document.getElementById("replyBanner").classList.add("show");
+          document.getElementById("chatInput").focus();
+        });
+
+        const btnDel = document.createElement("button");
+        btnDel.className = "react-btn";
+        btnDel.type = "button";
+        btnDel.textContent = "Hapus";
+        btnDel.addEventListener("click", () => {
+          appState.messages = appState.messages.filter((x) => x.id !== m.id);
+          saveState();
+          renderMessages();
+        });
+
+        rightActions.appendChild(btnReply);
+        rightActions.appendChild(btnDel);
+
+        footer.appendChild(reacts);
+        footer.appendChild(rightActions);
+        card.appendChild(footer);
+
+        area.appendChild(card);
+      });
+
+      area.scrollTop = area.scrollHeight;
+    }
+
+    function renderUsers() {
+      const listEl = document.getElementById("adminUsersList");
+      const badgeEl = document.getElementById("totalUsersBadge");
+      badgeEl.textContent = `${appState.users.length} Akun`;
+
+      if (!appState.users.length) {
+        listEl.innerHTML = `<div class="muted">Belum ada akun tersinkron di Firebase. Daftar akun di menu Akun &amp; Daftar.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = "";
+      appState.users.forEach((u) => {
+        const role = normRole(u.role);
+        const row = document.createElement("div");
+        row.className = "user-card";
+
+        row.innerHTML = `
+          <div>
+            <div style="font-weight:900; font-size:13px;">${esc(u.username)}</div>
+            <div class="muted">${esc(u.bio || "Member AXIOMA")} · ${Number(u.axc || 100)} AXC</div>
+          </div>
+        `;
+
+        const ctrl = document.createElement("div");
+        ctrl.style.display = "flex";
+        ctrl.style.alignItems = "center";
+        ctrl.style.gap = "6px";
+        ctrl.style.flexWrap = "wrap";
+
+        const pill = document.createElement("span");
+        pill.className = `role-pill role-${role}`;
+        pill.textContent = role;
+
+        const btnRole = document.createElement("button");
+        btnRole.className = "neo-btn pill";
+        btnRole.type = "button";
+        btnRole.textContent = "Ubah Role";
+        btnRole.addEventListener("click", async () => {
+          const order = ["MEMBER", "VIP", "ADMIN"];
+          const next = order[(order.indexOf(role) + 1) % order.length];
+          await upsertUser({ ...u, role: next });
+          toast(`Role ${u.username} -> ${next}`);
+        });
+
+        const btnDel = document.createElement("button");
+        btnDel.className = "neo-btn red pill";
+        btnDel.type = "button";
+        btnDel.textContent = "Hapus";
+        btnDel.addEventListener("click", async () => {
+          appState.users = appState.users.filter(
+            (x) => String(x.username || "").toLowerCase() !== String(u.username || "").toLowerCase()
+          );
+          saveState();
+          renderUsers();
+          if (window.AXIOMA_AUTH_SYNC && window.AXIOMA_AUTH_SYNC.removeUserFromFirebase) {
+            try { await window.AXIOMA_AUTH_SYNC.removeUserFromFirebase(u.username); } catch (_) {}
+          }
+          toast(`Akun ${u.username} dihapus`);
+        });
+
+        ctrl.appendChild(pill);
+        ctrl.appendChild(btnRole);
+        ctrl.appendChild(btnDel);
+        row.appendChild(ctrl);
+        listEl.appendChild(row);
+      });
+    }
+
+    async function upsertUser(userData) {
+      const clean = {
+        username: String(userData.username || "").trim(),
+        bio: String(userData.bio || "Member AXIOMA").trim(),
+        role: normRole(userData.role),
+        axc: typeof userData.axc === "number" ? userData.axc : 100
+      };
+      if (!clean.username) return;
+
+      const idx = appState.users.findIndex(
+        (x) => String(x.username || "").toLowerCase() === clean.username.toLowerCase()
       );
-      saveLocal();
-      renderUsersList();
+      if (idx >= 0) appState.users[idx] = { ...appState.users[idx], ...clean };
+      else appState.users.push(clean);
 
-      if (window.AXIOMA_AUTH_SYNC && typeof window.AXIOMA_AUTH_SYNC.removeUserFromFirebase === "function") {
+      if (String(appState.user.username || "").toLowerCase() === clean.username.toLowerCase()) {
+        appState.user = { ...appState.user, ...clean };
+      }
+
+      saveState();
+      renderAll();
+
+      if (window.AXIOMA_AUTH_SYNC && window.AXIOMA_AUTH_SYNC.syncUserToFirebase) {
         try {
-          await window.AXIOMA_AUTH_SYNC.removeUserFromFirebase(username);
-        } catch (err) {
-          console.error("Delete user error:", err);
+          await window.AXIOMA_AUTH_SYNC.syncUserToFirebase(clean);
+        } catch (e) {
+          console.error(e);
         }
       }
     }
 
-    async function syncApiKeyToFirebase(keyValue) {
-      const trimmed = String(keyValue || "").trim();
-      state.apiKey = trimmed;
-      saveLocal();
-      renderHeaderAndBadges();
+    async function setSharedApiKey(val) {
+      appState.apiKey = String(val || "").trim();
+      saveState();
+      renderAll();
 
       const fb = window.AXIOMA_FIREBASE;
       if (fb) {
         try {
-          await fb.set(fb.ref(fb.db, "axioma/config/geminiApiKey"), trimmed);
-        } catch (err) {
-          console.error("Gagal simpan API Key ke Firebase:", err);
+          await fb.set(fb.ref(fb.db, "axioma/config/geminiApiKey"), appState.apiKey);
+        } catch (e) {
+          console.error(e);
         }
       }
     }
 
-    function connectFirebaseListeners() {
-      const syncBadge = document.getElementById("syncStatusBadge");
-      const tryAttach = () => {
+    function initFirebaseSync() {
+      const attach = () => {
         const fb = window.AXIOMA_FIREBASE;
-        const authSync = window.AXIOMA_AUTH_SYNC;
-        if (!fb || !authSync) return false;
+        const sync = window.AXIOMA_AUTH_SYNC;
+        if (!fb || !sync) return false;
 
-        syncBadge.textContent = "SYNC: LIVE";
-        syncBadge.className = "badge ok";
+        document.getElementById("drawerSyncInfo").textContent = "Firebase RTDB: Terhubung (LIVE)";
 
-        authSync.subscribeUsersFromFirebase((cloudUsers) => {
-          if (Array.isArray(cloudUsers) && cloudUsers.length > 0) {
-            state.users = cloudUsers;
-            if (state.currentUser && state.currentUser.username) {
-              const match = cloudUsers.find(
-                (u) => String(u.username || "").toLowerCase() === String(state.currentUser.username).toLowerCase()
-              );
-              if (match) {
-                state.currentUser = { ...state.currentUser, ...match };
-              }
-            }
-            saveLocal();
-            renderHeaderAndBadges();
-            renderUsersList();
+        sync.subscribeUsersFromFirebase((list) => {
+          if (Array.isArray(list) && list.length) {
+            appState.users = list;
+            const me = list.find(
+              (u) => String(u.username || "").toLowerCase() === String(appState.user.username || "").toLowerCase()
+            );
+            if (me) appState.user = { ...appState.user, ...me };
+            saveState();
+            renderAll();
           }
         });
 
         fb.onValue(fb.ref(fb.db, "axioma/config/geminiApiKey"), (snap) => {
           const remoteKey = snap.val();
           if (typeof remoteKey === "string") {
-            state.apiKey = remoteKey.trim();
-            const inputEl = document.getElementById("geminiApiKeyInput");
-            if (inputEl && !inputEl.value && state.apiKey) {
-              inputEl.value = state.apiKey;
-            }
-            saveLocal();
-            renderHeaderAndBadges();
+            appState.apiKey = remoteKey.trim();
+            const inp = document.getElementById("inputApiKey");
+            if (inp && !inp.value && appState.apiKey) inp.value = appState.apiKey;
+            saveState();
+            renderAll();
           }
         });
 
         return true;
       };
 
-      if (!tryAttach()) {
-        const interval = setInterval(() => {
-          if (tryAttach()) clearInterval(interval);
+      if (!attach()) {
+        const t = setInterval(() => {
+          if (attach()) clearInterval(t);
         }, 300);
-        setTimeout(() => {
-          clearInterval(interval);
-          if (syncBadge.textContent === "SYNC: INIT") {
-            syncBadge.textContent = "SYNC: LOCAL";
-            syncBadge.className = "badge no-key";
-          }
-        }, 7000);
+        setTimeout(() => clearInterval(t), 8000);
       }
     }
 
-    async function askAxiomAI(promptText) {
-      const key = String(state.apiKey || "").trim();
+    async function callGemini(prompt) {
+      const key = (appState.apiKey || "").trim();
       if (!key) {
-        return "Layanan Axiom AI sedang menunggu API Key Gemini dari Admin. Jika kamu Admin, buka tab Admin & Role lalu simpan Gemini API Key terlebih dahulu.";
+        return "Layanan Axiom AI sedang menunggu API Key Gemini dari Admin. Jika kamu Admin, buka Admin Dashboard -> Konfigurasi Token AI Studio.";
       }
-
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`;
-      const res = await fetch(endpoint, {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`;
+      const res = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: promptText }] }]
-        })
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
       });
-
-      const data = await res.json();
+      const json = await res.json();
       if (!res.ok) {
-        const msg = (data && data.error && data.error.message) || "Gagal menghubungi Gemini API.";
-        return `Terjadi kendala saat memanggil Gemini AI: ${msg}`;
+        return `Error Gemini API: ${(json && json.error && json.error.message) || res.status}`;
       }
-
-      const reply =
-        data &&
-        data.candidates &&
-        data.candidates[0] &&
-        data.candidates[0].content &&
-        data.candidates[0].content.parts &&
-        data.candidates[0].content.parts[0] &&
-        data.candidates[0].content.parts[0].text;
-
-      return reply || "Axiom AI tidak mengembalikan teks balasan.";
+      return (
+        json &&
+        json.candidates &&
+        json.candidates[0] &&
+        json.candidates[0].content &&
+        json.candidates[0].content.parts &&
+        json.candidates[0].content.parts[0] &&
+        json.candidates[0].content.parts[0].text
+      ) || "Tidak ada balasan.";
     }
 
-    function setupNavigation() {
-      const tabButtons = document.querySelectorAll(".nav-tabs button[data-tab]");
-      const panels = document.querySelectorAll(".view-panel");
+    function bindEvents() {
+      document.getElementById("btnOpenDrawer").addEventListener("click", openDrawer);
+      document.getElementById("btnCloseDrawer").addEventListener("click", closeDrawer);
+      document.getElementById("drawerBackdrop").addEventListener("click", closeDrawer);
+      document.getElementById("btnHeaderProfile").addEventListener("click", () => navigateTo("account"));
+      document.getElementById("btnQuickAdmin").addEventListener("click", () => navigateTo("admin"));
+      document.getElementById("btnResetView").addEventListener("click", () => navigateTo("ai"));
 
-      const switchTab = (tabName) => {
-        tabButtons.forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
-        panels.forEach((p) => p.classList.toggle("active", p.id === `panel-${tabName}`));
+      document.querySelectorAll(".drawer-item").forEach((btn) => {
+        btn.addEventListener("click", () => navigateTo(btn.dataset.nav));
+      });
+
+      const toggle3D = () => {
+        appState.is3D = !appState.is3D;
+        document.body.classList.toggle("mode-3d", appState.is3D);
+        saveState();
+        toast(appState.is3D ? "Mode 3D diaktifkan!" : "Mode 3D dimatikan");
       };
 
-      tabButtons.forEach((btn) => {
-        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      document.getElementById("btnToggle3DInline").addEventListener("click", toggle3D);
+      document.getElementById("btnToggleThemeMode").addEventListener("click", toggle3D);
+      document.getElementById("btnSave3DSettings").addEventListener("click", () => {
+        saveState();
+        toast("Pengaturan Background 3D & Profil 3D disimpan!");
       });
 
-      document.getElementById("btnToggleAuth").addEventListener("click", () => {
-        switchTab("account");
+      document.getElementById("btnClearChat").addEventListener("click", () => {
+        appState.messages = [];
+        saveState();
+        renderMessages();
+        toast("Riwayat chat dihapus");
       });
-    }
 
-    function setupForms() {
+      document.getElementById("btnCancelReply").addEventListener("click", () => {
+        appState.replyTo = null;
+        document.getElementById("replyBanner").classList.remove("show");
+      });
+
+      document.getElementById("btnInsertCodeBlock").addEventListener("click", () => {
+        const inp = document.getElementById("chatInput");
+        inp.value = `${inp.value} \`\`\``.trim();
+        inp.focus();
+      });
+
+      document.getElementById("chatForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const inp = document.getElementById("chatInput");
+        const text = inp.value.trim();
+        if (!text) return;
+
+        const replyObj = appState.replyTo;
+        appState.replyTo = null;
+        document.getElementById("replyBanner").classList.remove("show");
+
+        appState.messages.push({
+          id: "u-" + Date.now(),
+          sender: appState.user.username || "Guest",
+          kind: "user",
+          time: nowTime(),
+          text,
+          replyToSender: replyObj ? replyObj.sender : "",
+          replyToText: replyObj ? replyObj.text : "",
+          reactions: { "👍": 0, "🔥": 0, "🚀": 0, "❤️": 0 }
+        });
+
+        appState.user.axc = Number(appState.user.axc || 0) + 10;
+        inp.value = "";
+        saveState();
+        renderAll();
+
+        const tempId = "ai-temp-" + Date.now();
+        appState.messages.push({
+          id: tempId,
+          sender: "Axiom AI",
+          kind: "ai",
+          time: nowTime(),
+          text: "Sedang berpikir...",
+          reactions: { "👍": 0, "🔥": 0, "🚀": 0, "❤️": 0 }
+        });
+        renderMessages();
+
+        const replyText = await callGemini(text);
+        appState.messages = appState.messages.filter((m) => m.id !== tempId);
+        appState.messages.push({
+          id: "ai-" + Date.now(),
+          sender: "Axiom AI",
+          kind: "ai",
+          time: nowTime(),
+          text: replyText,
+          reactions: { "👍": 0, "🔥": 0, "🚀": 0, "❤️": 0 }
+        });
+        saveState();
+        renderMessages();
+      });
+
       document.getElementById("authForm").addEventListener("submit", async (e) => {
         e.preventDefault();
-        const username = document.getElementById("authUsername").value.trim();
-        const bio = document.getElementById("authBio").value.trim() || "Member AXIOMA";
+        const username = document.getElementById("inputUsername").value.trim();
+        const bio = document.getElementById("inputBio").value.trim() || "Member AXIOMA";
         if (!username) return;
 
-        const existing = state.users.find(
-          (u) => String(u.username || "").toLowerCase() === username.toLowerCase()
+        const existing = appState.users.find(
+          (x) => String(x.username || "").toLowerCase() === username.toLowerCase()
         );
         const role = existing
-          ? normalizeRole(existing.role)
-          : username.toLowerCase() === "alpinfz" || username.toLowerCase() === "admin"
+          ? normRole(existing.role)
+          : ["alpinfz", "admin"].includes(username.toLowerCase())
           ? "ADMIN"
           : "MEMBER";
 
@@ -842,82 +1200,65 @@
           username,
           bio,
           role,
-          axc: existing && typeof existing.axc === "number" ? existing.axc + 25 : 125
+          axc: existing && typeof existing.axc === "number" ? existing.axc + 50 : 150
         };
-
-        state.currentUser = userObj;
-        await persistUser(userObj);
-        showToast(`Akun ${username} tersimpan & tersinkron (${role})`);
+        appState.user = userObj;
+        await upsertUser(userObj);
+        toast(`Selamat! Akun ${username} aktif (+50 Poin AXC)`);
       });
 
-      document.getElementById("btnLogout").addEventListener("click", () => {
-        state.currentUser = null;
-        saveLocal();
-        renderHeaderAndBadges();
-        showToast("Keluar ke mode Guest");
+      document.getElementById("btnGuestMode").addEventListener("click", () => {
+        appState.user = { username: "Guest", bio: "Pengunjung", role: "MEMBER", axc: 0 };
+        saveState();
+        renderAll();
+        toast("Masuk ke mode Guest");
       });
 
-      document.getElementById("apiConfigForm").addEventListener("submit", async (e) => {
+      document.getElementById("apiKeyForm").addEventListener("submit", async (e) => {
         e.preventDefault();
-        const val = document.getElementById("geminiApiKeyInput").value.trim();
-        await syncApiKeyToFirebase(val);
-        showToast(val ? "Gemini API Key disimpan & diaktifkan!" : "API Key kosong");
+        const val = document.getElementById("inputApiKey").value.trim();
+        await setSharedApiKey(val);
+        toast(val ? "Gemini API Key tersimpan & aktif!" : "API Key kosong");
       });
 
-      document.getElementById("btnClearApiKey").addEventListener("click", async () => {
-        document.getElementById("geminiApiKeyInput").value = "";
-        await syncApiKeyToFirebase("");
-        showToast("API Key dihapus");
+      document.getElementById("btnRemoveApiKey").addEventListener("click", async () => {
+        document.getElementById("inputApiKey").value = "";
+        await setSharedApiKey("");
+        toast("API Key dihapus");
       });
 
-      document.getElementById("chatForm").addEventListener("submit", async (e) => {
+      document.getElementById("broadcastForm").addEventListener("submit", (e) => {
         e.preventDefault();
-        const input = document.getElementById("chatInput");
-        const text = input.value.trim();
-        if (!text) return;
-
-        const senderName = (state.currentUser && state.currentUser.username) || "Guest";
-        state.messages.push({
-          sender: senderName,
-          role: "USER",
-          time: formatNow(),
-          text
+        const txt = document.getElementById("broadcastText").value.trim();
+        const cmd = document.getElementById("broadcastCmd").value.trim();
+        if (!txt) return toast("Tulis isi broadcast dulu");
+        appState.messages.push({
+          id: "bc-" + Date.now(),
+          sender: "📢 AXIOMA Dev Updates",
+          kind: "ai",
+          time: nowTime(),
+          text: cmd ? `${txt}\n\nCmd: ${cmd}` : txt,
+          reactions: { "👍": 0, "🔥": 0, "🚀": 0, "❤️": 0 }
         });
-        input.value = "";
-        saveLocal();
+        document.getElementById("broadcastText").value = "";
+        document.getElementById("broadcastCmd").value = "";
+        saveState();
         renderMessages();
-        renderHeaderAndBadges();
+        navigateTo("ai");
+        toast("Broadcast terkirim ke Axiom AI");
+      });
 
-        const thinkingMsg = {
-          sender: "Axiom AI",
-          role: "AI_TEMP",
-          time: formatNow(),
-          text: "Sedang memproses..."
-        };
-        state.messages.push(thinkingMsg);
-        renderMessages();
-
-        const aiReply = await askAxiomAI(text);
-        state.messages = state.messages.filter((m) => m.role !== "AI_TEMP");
-        state.messages.push({
-          sender: "Axiom AI",
-          role: "AI",
-          time: formatNow(),
-          text: aiReply
-        });
-
-        saveLocal();
-        renderMessages();
+      document.getElementById("btnBonusPoints").addEventListener("click", async () => {
+        appState.user.axc = Number(appState.user.axc || 0) + 50;
+        await upsertUser(appState.user);
+        toast("Selamat! Anda memperoleh 50 Poin AXIOMA!");
       });
     }
 
-    loadInitialLocalState();
-    setupNavigation();
-    setupForms();
-    renderHeaderAndBadges();
-    renderMessages();
-    renderUsersList();
-    connectFirebaseListeners();
+    loadState();
+    bindEvents();
+    renderAll();
+    initFirebaseSync();
   </script>
 </body>
 </html>

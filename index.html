@@ -447,13 +447,14 @@
     max-height: 410px;
   }
   .msg {
-    max-width: 88%; padding: 10px 12px; border-radius: 12px;
+    width: 100%; max-width: 100%; align-self: stretch;
+    padding: 10px 12px; border-radius: 12px;
     border: 2px solid var(--ink); background: var(--white);
-    box-shadow: 3px 3px 0 var(--ink); align-self: flex-start;
+    box-shadow: 3px 3px 0 var(--ink);
   }
-  .msg.mine { align-self: flex-end; background: var(--green-soft); }
-  .msg.ai-msg { background: #eef4fa; max-width: 92%; }
-  .msg.announcement { max-width: 96%; align-self: center; background: var(--amber-soft); }
+  .msg.mine { align-self: stretch; background: var(--green-soft); }
+  .msg.ai-msg { align-self: stretch; background: #eef4fa; max-width: 100%; }
+  .msg.announcement { align-self: stretch; max-width: 100%; background: var(--amber-soft); }
   .msg-head {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
     margin-bottom: 4px; font-size: 11px; font-family: var(--mono);
@@ -2147,7 +2148,12 @@ function attachRealtimeListeners() {
   rtdb.ref("axioma_v1/messages").on("value", snap => {
     const val = snap.val();
     if (val && typeof val === "object") {
-      localStorage.setItem(KEYS.MESSAGES, JSON.stringify(val));
+      const localMap = getMessagesMap();
+      const merged = { ...val };
+      Object.keys(localMap).forEach(k => {
+        if (k.startsWith("grp_axiom_ai__")) merged[k] = localMap[k];
+      });
+      localStorage.setItem(KEYS.MESSAGES, JSON.stringify(merged));
       if (!$("#chats-room-view").hidden) renderMessages();
       renderChatCards();
     }
@@ -3122,9 +3128,47 @@ function saveGroups(list) {
 function getMessagesMap() {
   try { return JSON.parse(localStorage.getItem(KEYS.MESSAGES)) || {}; } catch { return {}; }
 }
+function getAiRoomKey(username) {
+  const clean = String(username || "guest").toLowerCase().replace(/[^a-z0-9_-]/g, "_");
+  return `grp_axiom_ai__${clean}`;
+}
+
+function getRoomStorageKey(roomId, username) {
+  if (roomId === "grp_axiom_ai" || String(roomId || "").startsWith("grp_axiom_ai__")) {
+    return getAiRoomKey(username || getCurrentUser()?.username);
+  }
+  return roomId;
+}
+
+function ensureUserAiHistory(msgsMap, username) {
+  const aiKey = getAiRoomKey(username);
+  if (!Array.isArray(msgsMap[aiKey]) || !msgsMap[aiKey].length) {
+    const seed = Array.isArray(msgsMap["grp_axiom_ai"]) && msgsMap["grp_axiom_ai"].length
+      ? msgsMap["grp_axiom_ai"]
+      : [{
+          id: "m_ai_1",
+          sender: "axiom_ai",
+          senderName: "Axiom AI",
+          text: "Halo! Saya Axiom AI yang terhubung ke Google AI Studio. Minta saya membuatkan kode HTML, skrip Python/Node.js, atau solusi jaringan & Termux apa pun!",
+          code: "",
+          codeLang: "",
+          isAi: true,
+          replyTo: null,
+          reactions: {},
+          at: new Date().toISOString()
+        }];
+    msgsMap[aiKey] = JSON.parse(JSON.stringify(seed));
+  }
+  return aiKey;
+}
+
 function saveMessagesMap(map) {
   localStorage.setItem(KEYS.MESSAGES, JSON.stringify(map));
-  rtdbSet("messages", map);
+  const sharedOnly = {};
+  Object.keys(map || {}).forEach(k => {
+    if (!k.startsWith("grp_axiom_ai__")) sharedOnly[k] = map[k];
+  });
+  rtdbSet("messages", sharedOnly);
 }
 
 function renderChatCards() {
@@ -3146,7 +3190,8 @@ function renderChatCards() {
   });
 
   $("#chat-cards-list").innerHTML = visibleRooms.map(g => {
-    const list = msgsMap[g.id] || [];
+    const lookupId = g.type === "ai" ? ensureUserAiHistory(msgsMap, me.username) : g.id;
+    const list = msgsMap[lookupId] || [];
     const last = list[list.length - 1];
     let title = g.name;
     let subtitle = last ? last.text : g.desc;
@@ -3497,7 +3542,10 @@ function renderMessages() {
   $("#chat-composer").hidden = !canPost;
   $("#chat-lock-notice").hidden = canPost;
 
-  const msgs = getMessagesMap()[room.id] || [];
+  const msgsMap = getMessagesMap();
+  const storageRoomId = getRoomStorageKey(room.id, user.username);
+  if (room.type === "ai") ensureUserAiHistory(msgsMap, user.username);
+  const msgs = msgsMap[storageRoomId] || [];
   const box = $("#chat-messages");
   if (!msgs.length) {
     box.innerHTML = `<div class="box" style="align-self:center; text-align:center; max-width:300px;">
@@ -3570,12 +3618,14 @@ async function sendChatMessage() {
   const att = pendingAttachment ? { ...pendingAttachment } : null;
   if (!text && !code && !att) return;
 
+  const targetKey = getRoomStorageKey(room.id, user.username);
   const msgsMap = getMessagesMap();
-  if (!msgsMap[room.id]) msgsMap[room.id] = [];
+  if (room.type === "ai") ensureUserAiHistory(msgsMap, user.username);
+  if (!msgsMap[targetKey]) msgsMap[targetKey] = [];
 
   const defaultLabel = att ? (att.isImage ? `(Foto: ${att.name})` : `(Dokumen: ${att.name})`) : "(Snippet Kode)";
-  const userPrompt = (text || defaultLabel) + (code ? `\n\`\`\`\n${code}\n\`\`\`` : "");
-  msgsMap[room.id].push({
+  const userPrompt = (text || defaultLabel) + (code ? `\n\\`\\`\\`\n${code}\n\\`\\`\\`` : "");
+  msgsMap[targetKey].push({
     id: "msg_" + Date.now(),
     sender: user.username,
     senderName: user.name,
@@ -3602,7 +3652,8 @@ async function sendChatMessage() {
     const qInfo = getUserAiQuotaInfo(user);
     if (user.role !== "admin" && qInfo.remaining <= 0) {
       const limMap = getMessagesMap();
-      limMap[room.id].push({
+      if (!limMap[targetKey]) limMap[targetKey] = [];
+      limMap[targetKey].push({
         id: "msg_limit_" + Date.now(),
         sender: "axiom_ai",
         senderName: "Axiom AI",
@@ -3625,7 +3676,8 @@ async function sendChatMessage() {
 
     const typingId = "msg_typing_" + Date.now();
     const curMap = getMessagesMap();
-    curMap[room.id].push({
+    if (!curMap[targetKey]) curMap[targetKey] = [];
+    curMap[targetKey].push({
       id: typingId,
       sender: "axiom_ai",
       senderName: "Axiom AI",
@@ -3641,7 +3693,7 @@ async function sendChatMessage() {
     renderMessages();
 
     try {
-      const history = (getMessagesMap()[room.id] || []).filter(m => m.id !== typingId && m.id !== "m_ai_1");
+      const history = (getMessagesMap()[targetKey] || []).filter(m => m.id !== typingId && m.id !== "m_ai_1");
       const attNote = att
         ? `\n[Lampiran: ${att.name} | Tipe: ${att.mime || "file"} | Ukuran: ${Math.max(1, Math.round((att.size || 0) / 1024))} KB]`
         : "";
@@ -3650,8 +3702,8 @@ async function sendChatMessage() {
       const aiResult = await callRealGeminiAPI(effectivePrompt, sysPrompt, history);
 
       const finalMap = getMessagesMap();
-      finalMap[room.id] = (finalMap[room.id] || []).filter(m => m.id !== typingId);
-      finalMap[room.id].push({
+      finalMap[targetKey] = (finalMap[targetKey] || []).filter(m => m.id !== typingId);
+      finalMap[targetKey].push({
         id: "msg_ai_" + Date.now(),
         sender: "axiom_ai",
         senderName: "Axiom AI",
@@ -3667,8 +3719,8 @@ async function sendChatMessage() {
       if (activeRoomId === room.id && !$("#chats-room-view").hidden) renderMessages();
     } catch (err) {
       const errMap = getMessagesMap();
-      errMap[room.id] = (errMap[room.id] || []).filter(m => m.id !== typingId);
-      errMap[room.id].push({
+      errMap[targetKey] = (errMap[targetKey] || []).filter(m => m.id !== typingId);
+      errMap[targetKey].push({
         id: "msg_err_" + Date.now(),
         sender: "axiom_ai",
         senderName: "Axiom AI",
@@ -3691,7 +3743,8 @@ async function sendChatMessage() {
         const persona = `Kamu berperan sebagai ${otherUser.name} (@${otherUser.username}), anggota komunitas AXIOMA dengan keahlian: ${otherUser.bio}. Balas pesan temanmu secara santai dan ramah dalam Bahasa Indonesia.`;
         const res = await callRealGeminiAPI(userPrompt, persona, []);
         const mMap = getMessagesMap();
-        mMap[room.id].push({
+        if (!mMap[targetKey]) mMap[targetKey] = [];
+        mMap[targetKey].push({
           id: "msg_peer_" + Date.now(),
           sender: otherUser.username,
           senderName: otherUser.name,
@@ -3765,8 +3818,10 @@ $("#chat-messages").addEventListener("click", async e => {
   }
 
   const user = getCurrentUser();
+  const roomObj = getGroups().find(g => g.id === activeRoomId);
+  const storeKey = getRoomStorageKey(activeRoomId, user?.username);
   const msgsMap = getMessagesMap();
-  const list = msgsMap[activeRoomId] || [];
+  const list = msgsMap[storeKey] || [];
 
   const reactBtn = e.target.closest("[data-react-id]");
   if (reactBtn) {
@@ -3798,7 +3853,7 @@ $("#chat-messages").addEventListener("click", async e => {
   const delBtn = e.target.closest("[data-del-msg]");
   if (delBtn) {
     const id = delBtn.dataset.delMsg;
-    msgsMap[activeRoomId] = list.filter(m => m.id !== id);
+    msgsMap[storeKey] = list.filter(m => m.id !== id);
     saveMessagesMap(msgsMap);
     renderMessages();
     showToast("Pesan dihapus.");
@@ -3895,8 +3950,9 @@ $("#btn-room-clear-msgs")?.addEventListener("click", () => {
     showToast("Saluran terkunci tidak dapat dibersihkan oleh member.");
     return;
   }
+  const clearKey = getRoomStorageKey(room.id, user.username);
   const msgsMap = getMessagesMap();
-  msgsMap[room.id] = [];
+  msgsMap[clearKey] = [];
   saveMessagesMap(msgsMap);
   renderMessages();
   renderChatCards();

@@ -396,8 +396,50 @@
   }
   .chat-room-header {
     position: relative; z-index: 2;
-    padding: 10px 12px; background: var(--white); border-bottom: 2px solid var(--ink);
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    min-height: 68px;
+    padding: 12px 14px;
+    background: var(--white);
+    border-bottom: 2px solid var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .chat-room-identity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+  }
+  .chat-room-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    background: var(--green);
+    color: var(--white);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-weight: 800;
+    font-size: 16px;
+    box-shadow: 2px 2px 0 var(--ink);
+    flex-shrink: 0;
+  }
+  .chat-room-meta {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .chat-room-tools {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
   }
   .chat-messages {
     position: relative; z-index: 2; flex: 1; overflow-y: auto;
@@ -488,6 +530,39 @@
     padding: 1px 7px; font-size: 11px; font-weight: 700;
   }
   .react-btn.active { background: var(--amber-soft); }
+  .attach-preview-bar {
+    position: relative; z-index: 2;
+    padding: 8px 12px; background: var(--amber-soft); border-top: 2px solid var(--ink);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .attach-preview-meta {
+    display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1;
+  }
+  .attach-thumb-mini {
+    width: 44px; height: 44px; border-radius: 8px; object-fit: cover;
+    border: 2px solid var(--ink); background: var(--white); flex-shrink: 0;
+  }
+  .msg-attachment-box {
+    margin-top: 8px;
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    background: var(--white);
+    padding: 8px;
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+  .msg-img-thumb {
+    display: block; max-width: 100%; max-height: 240px;
+    border-radius: 8px; border: 1.5px solid var(--ink);
+    object-fit: contain; background: var(--paper); cursor: zoom-in;
+  }
+  .msg-doc-card {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    font-family: var(--mono); font-size: 11.5px;
+  }
+  .msg-doc-info { min-width: 0; flex: 1; }
+  .msg-doc-name { font-weight: 800; word-break: break-all; color: var(--ink); }
+  .msg-doc-size { font-size: 10.5px; color: var(--sub); }
+
   .reply-banner {
     position: relative; z-index: 2;
     padding: 6px 12px; background: var(--green-soft); border-top: 2px solid var(--ink);
@@ -660,128 +735,6 @@
 
   #auth-screen, #auth-screen * { pointer-events: auto; touch-action: manipulation; }
   .auth-tabs button { cursor: pointer; position: relative; z-index: 2; }
-
-  /* ===== PEMUTAR MUSIK & MINI PLAYER (TEMA ASLI AXIOMA) ===== */
-  .music-card {
-    background: var(--white);
-    border: 2px solid var(--ink);
-    border-radius: 12px;
-    padding: 14px;
-    box-shadow: 4px 4px 0 var(--ink);
-    margin-bottom: 14px;
-  }
-
-  .now-playing-box {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px;
-    border-radius: 10px;
-    background: var(--paper);
-    border: 2px solid var(--ink);
-  }
-
-  .music-cover {
-    width: 56px;
-    height: 56px;
-    border-radius: 10px;
-    border: 2px solid var(--ink);
-    object-fit: cover;
-    background: var(--green);
-    color: var(--white);
-    display: grid;
-    place-items: center;
-    font-size: 22px;
-    font-weight: 800;
-    flex-shrink: 0;
-  }
-
-  .player-btns {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    margin: 12px 0;
-  }
-
-  .ctrl-btn {
-    width: 44px;
-    height: 44px;
-    border-radius: 10px;
-    border: 2px solid var(--ink);
-    background: var(--white);
-    color: var(--ink);
-    font-size: 15px;
-    font-weight: 800;
-    box-shadow: 3px 3px 0 var(--ink);
-  }
-
-  .ctrl-btn:active {
-    transform: translate(2px, 2px);
-    box-shadow: 1px 1px 0 var(--ink);
-  }
-
-  .ctrl-btn.main {
-    width: 54px;
-    height: 54px;
-    background: var(--green);
-    color: var(--white);
-    font-size: 17px;
-  }
-
-  .track-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    max-height: 290px;
-    overflow-y: auto;
-    margin-top: 10px;
-  }
-
-  .track-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 10px 12px;
-    border-radius: 12px;
-    background: var(--white);
-    border: 2px solid var(--ink);
-    box-shadow: 3px 3px 0 var(--ink);
-    cursor: pointer;
-    text-align: left;
-    width: 100%;
-  }
-
-  .track-item:active {
-    transform: translate(2px, 2px);
-    box-shadow: 1px 1px 0 var(--ink);
-  }
-
-  .track-item.active {
-    border-color: var(--green);
-    background: var(--green-soft);
-  }
-
-  .floating-mini-player {
-    position: fixed;
-    left: 50%;
-    bottom: 12px;
-    transform: translateX(-50%);
-    width: calc(100% - 24px);
-    max-width: 520px;
-    z-index: 45;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 8px 14px;
-    border-radius: 12px;
-    background: var(--white);
-    border: 2px solid var(--ink);
-    box-shadow: 4px 4px 0 var(--ink);
-  }
-
 </style>
 <!-- Firebase Realtime Database (Compat SDK for seamless global + local sync) -->
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -908,10 +861,6 @@
       <button data-tab="chat">
         <span class="nav-left">💬 Chats &amp; Axiom AI</span>
         <span class="badge-pill" id="online-count-badge">ONLINE</span>
-      </button>
-      <button data-tab="musik">
-        <span class="nav-left">🎵 Musik</span>
-        <span class="badge-pill">AUDIO</span>
       </button>
       <button data-tab="shop">
         <span class="nav-left">🛒 Shop Role &amp; Poin</span>
@@ -1077,16 +1026,19 @@
         <canvas id="chat-3d-bg"></canvas>
 
         <div class="chat-room-header">
-          <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+          <div class="chat-room-identity">
             <button class="ghost-btn small" id="btn-back-to-chats">←</button>
-            <div style="min-width:0;">
-              <b id="active-room-title" style="font-size:14px; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">AXIOMA Dev Updates</b>
+            <span class="chat-room-avatar" id="active-room-avatar">📢</span>
+            <div class="chat-room-meta">
+              <b id="active-room-title" style="font-size:15px; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">AXIOMA Dev Updates</b>
               <small class="tiny" id="active-room-desc">Info update sistem</small>
             </div>
           </div>
-          <div style="display:flex; gap:6px; align-items:center;">
+          <div class="chat-room-tools">
             <span class="tag" id="ai-quota-badge-chat" hidden>AI: 10/10</span>
             <span class="tag" id="ai-api-badge-chat" hidden>AI READY</span>
+            <button class="ghost-btn small" id="btn-room-info" title="Detail &amp; Anggota Ruangan">ℹ️</button>
+            <button class="ghost-btn small" id="btn-room-clear-msgs" title="Bersihkan Riwayat Lokal">🧹</button>
             <button class="amber-btn small" id="btn-room-3d-settings">3D</button>
             <button class="warn-btn small" id="btn-delete-room" hidden>Hapus</button>
           </div>
@@ -1099,9 +1051,25 @@
           <button class="ghost-btn small" id="cancel-reply-btn">✕</button>
         </div>
 
+        <div class="attach-preview-bar" id="attach-preview-bar" hidden>
+          <div class="attach-preview-meta">
+            <img id="attach-preview-img" class="attach-thumb-mini" alt="Pratinjau foto" hidden>
+            <span id="attach-preview-doc-ico" style="font-size:22px;" hidden>📄</span>
+            <div style="min-width:0;">
+              <b id="attach-preview-name" style="display:block; font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">-</b>
+              <small class="tiny" id="attach-preview-size">0 KB</small>
+            </div>
+          </div>
+          <button type="button" class="ghost-btn small" id="cancel-attach-btn" title="Batalkan lampiran">✕</button>
+        </div>
+
         <div class="chat-composer" id="chat-composer">
           <div class="composer-row">
             <input type="text" id="chat-input" placeholder="Tulis pesan..." autocomplete="off">
+            <label class="ghost-btn small" title="Lampirkan foto atau dokumen" style="cursor:pointer;">
+              📎
+              <input type="file" id="chat-file-input" accept="image/*,.pdf,.doc,.docx,.dot,.dotx,.rtf,.odt,.xls,.xlsx,.xlt,.xltx,.ods,.ppt,.pptx,.odp,.txt,.md,.markdown,.json,.jsonl,.csv,.tsv,.xml,.yaml,.yml,.toml,.ini,.cfg,.env,.sql,.log,.py,.js,.mjs,.cjs,.ts,.tsx,.jsx,.html,.htm,.css,.scss,.sh,.bash,.zsh,.php,.rb,.go,.rs,.c,.cpp,.h,.hpp,.java,.kt,.swift,.lua,.dart,.zip,.rar,.7z,.tar,.gz,.tgz,.epub" hidden>
+            </label>
             <button class="ghost-btn small" id="toggle-code-snippet" title="Sematkan kode">{ }</button>
             <button class="primary small" id="send-chat-btn">Kirim</button>
           </div>
@@ -1113,49 +1081,6 @@
         </div>
       </div>
 
-    </section>
-
-
-    <!-- =====================================================
-         TAB MUSIK IOS (KATALOG LUAS + AUDIO LOKAL + MINI PLAYER)
-         ===================================================== -->
-    <section class="tab" id="tab-musik">
-      <div class="ios-music-card">
-        <div class="stack-head" style="margin-bottom:10px;">
-          <div>
-            <h1 class="h" style="margin:0;">🎵 Axiom Music</h1>
-            <p class="sub" style="margin:2px 0 0;">Cari lagu apa saja dari katalog iTunes atau putar file audio lokal.</p>
-          </div>
-          <span class="tag">AUDIO</span>
-        </div>
-
-        <div class="ios-now-playing">
-          <img id="iosCoverImg" class="ios-cover" src="" alt="Cover" style="display:none;" />
-          <div id="iosCoverFallback" class="ios-cover">♪</div>
-          <div style="min-width:0; flex:1;">
-            <div id="iosNowTitle" style="font-size:14px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Belum ada lagu diputar</div>
-            <div id="iosNowArtist" class="tiny" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Cari lagu atau pilih file audio lokal</div>
-          </div>
-        </div>
-
-        <div class="ios-player-btns">
-          <button type="button" class="ios-ctrl-btn" id="iosPrevBtn" title="Sebelumnya">⏮</button>
-          <button type="button" class="ios-ctrl-btn main" id="iosPlayBtn" title="Putar / Jeda">▶</button>
-          <button type="button" class="ios-ctrl-btn" id="iosNextBtn" title="Berikutnya">⏭</button>
-        </div>
-
-        <div class="search-row" style="margin-bottom:10px;">
-          <input type="search" id="iosMusicSearch" placeholder="Cari judul lagu atau artis (mis. Tulus, Hindia, Coldplay)..." />
-          <button type="button" class="primary small" id="iosMusicSearchBtn">Cari</button>
-        </div>
-
-        <label class="ghost-btn small" style="cursor:pointer; width:100%;">
-          📁 Tambah File Lagu Lokal (.mp3 / .m4a / .wav)
-          <input type="file" id="iosLocalAudioInput" accept="audio/*" multiple hidden />
-        </label>
-
-        <div class="ios-track-list" id="iosTrackList"></div>
-      </div>
     </section>
 
     <!-- =====================================================
@@ -1525,7 +1450,7 @@ limit_req zone=axioma_limit burst=30 nodelay;</pre>
           <b>📋 Cara Pasang Token AI Studio agar Langsung Jalan:</b>
           <ol style="padding-left:18px; margin-top:4px; color:var(--sub);">
             <li>Buka <b>aistudio.google.com/apikey</b> lalu salin penuh token <code>AQ.Ab...</code> atau API Key <code>AIzaSy...</code> menggunakan tombol <b>Copy</b> (pastikan tidak terpotong <code>...</code>).</li>
-            <li>Tempelkan pada kolom di bawah, lalu pilih model <b><code>gemini-2.5-flash</code></b> atau <b><code>gemini-2.5-flash-lite</code></b>.</li>
+            <li>Tempelkan pada kolom di bawah, lalu pilih model <b><code>gemini-3.5-flash-lite</code></b> atau <b><code>gemini-3.6-flash</code></b>.</li>
             <li>Klik <b>Tes Koneksi AI</b> hingga muncul tanda hijau, lalu klik <b>Simpan &amp; Aktifkan AI</b>.</li>
           </ol>
         </div>
@@ -1539,8 +1464,13 @@ limit_req zone=axioma_limit burst=30 nodelay;</pre>
           <div class="field" style="margin:0;">
             <label for="adm-ai-model">MODEL AI</label>
             <select id="adm-ai-model">
-              <option value="gemini-2.5-flash">gemini-2.5-flash (Direkomendasikan)</option>
-              <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Cepat &amp; Ringan)</option>
+              <option value="gemini-3.5-flash-lite" selected>gemini-3.5-flash-lite (Cepat &amp; Ringan - Default)</option>
+              <option value="gemini-3.5-flash">gemini-3.5-flash (Seimbang &amp; Cepat)</option>
+              <option value="gemini-3.6-flash">gemini-3.6-flash (Koding &amp; Multimodal)</option>
+              <option value="gemini-3.8-flash">gemini-3.8-flash (Generasi Flash)</option>
+              <option value="gemini-3-pro">gemini-3-pro (Penalaran Mendalam)</option>
+              <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+              <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
               <option value="gemini-2.5-pro">gemini-2.5-pro</option>
             </select>
           </div>
@@ -1634,6 +1564,17 @@ limit_req zone=axioma_limit burst=30 nodelay;</pre>
   </div>
 </div>
 
+<!-- MODAL: INFO RUANGAN OBROLAN -->
+<div class="modal-backdrop" id="modal-room-info" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>ℹ️ Detail Ruangan</h3>
+      <button class="ghost-btn small" data-close-modal="modal-room-info">✕</button>
+    </div>
+    <div id="room-info-body" class="stack"></div>
+  </div>
+</div>
+
 <!-- MODAL: BUAT GRUP BARU -->
 <div class="modal-backdrop" id="modal-new-group" hidden>
   <div class="modal-card">
@@ -1712,6 +1653,19 @@ limit_req zone=axioma_limit burst=30 nodelay;</pre>
 
     <div class="row-end">
       <button class="primary small" id="save-3d-settings">Simpan Pengaturan 3D</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: PRATINJAU FOTO CHAT -->
+<div class="modal-backdrop" id="modal-img-preview" hidden>
+  <div class="modal-card" style="max-width:620px;">
+    <div class="modal-head">
+      <h3 id="img-preview-title">🖼️ Pratinjau Foto</h3>
+      <button class="ghost-btn small" data-close-modal="modal-img-preview">✕</button>
+    </div>
+    <div style="text-align:center; background:var(--paper); border:2px solid var(--ink); border-radius:10px; padding:10px;">
+      <img id="img-preview-full" src="" alt="Foto penuh" style="max-width:100%; max-height:65vh; border-radius:8px; object-fit:contain;">
     </div>
   </div>
 </div>
@@ -2756,13 +2710,14 @@ $$("[data-jump-tab]").forEach(btn => {
    ========================================================= */
 function getAiConfig() {
   try {
-    return JSON.parse(localStorage.getItem(KEYS.AI_CONFIG)) || {
-      apiKey: "",
-      model: "gemini-2.5-flash",
-      endpoint: ""
+    const parsed = JSON.parse(localStorage.getItem(KEYS.AI_CONFIG)) || {};
+    return {
+      apiKey: parsed.apiKey || "",
+      model: parsed.model || "gemini-3.5-flash-lite",
+      endpoint: parsed.endpoint || ""
     };
   } catch {
-    return { apiKey: "", model: "gemini-2.5-flash", endpoint: "" };
+    return { apiKey: "", model: "gemini-3.5-flash-lite", endpoint: "" };
   }
 }
 
@@ -2778,7 +2733,7 @@ function updateAiStatusBadge() {
   const hasKey = !!(cfg.apiKey && cfg.apiKey.trim().length > 6);
   const tag = $("#adm-ai-status-tag");
   if (tag) {
-    tag.textContent = hasKey ? `AKTIF (${cfg.model || "gemini-2.5-flash"})` : "BELUM DISETEL";
+    tag.textContent = hasKey ? `AKTIF (${cfg.model || "gemini-3.5-flash-lite"})` : "BELUM DISETEL";
     tag.className = hasKey ? "tag" : "tag err-tag";
   }
 }
@@ -2817,28 +2772,39 @@ async function callRealGeminiAPI(prompt, systemInstruction = "", historyMessages
     throw new Error("Token terpotong (mengandung '...'). Salin ulang kunci penuh dari Google AI Studio menggunakan tombol Copy.");
   }
 
-  const model = cfg.model || "gemini-2.5-flash";
+  const model = cfg.model || "gemini-3.5-flash-lite";
   const customEndpoint = (cfg.endpoint || "").trim();
 
   const contents = [];
   historyMessages.slice(-8).forEach(m => {
     if (!m.text) return;
+    const role = m.isAi ? "model" : "user";
+    const partText = m.text + (m.code ? `\n\`\`\`${m.codeLang || ""}\n${m.code}\n\`\`\`` : "");
+    // Merge consecutive same-role turns so the final turn is always "user"
+    if (contents.length && contents[contents.length - 1].role === role) {
+      contents[contents.length - 1].parts[0].text += "\n" + partText;
+    } else {
+      contents.push({
+        role,
+        parts: [{ text: partText }]
+      });
+    }
+  });
+  if (contents.length && contents[contents.length - 1].role === "user") {
+    contents[contents.length - 1].parts[0].text += "\n" + prompt;
+  } else {
     contents.push({
-      role: m.isAi ? "model" : "user",
-      parts: [{ text: m.text + (m.code ? `\n\`\`\`${m.codeLang || ""}\n${m.code}\n\`\`\`` : "") }]
+      role: "user",
+      parts: [{ text: prompt }]
     });
-  });
-  contents.push({
-    role: "user",
-    parts: [{ text: prompt }]
-  });
+  }
 
+  const isFlashLite35 = model === "gemini-3.5-flash-lite";
   const payload = {
     contents,
-    generationConfig: {
-      temperature: 0.7,
-      maxOutputTokens: 4096
-    }
+    generationConfig: isFlashLite35
+      ? { maxOutputTokens: 4096 }
+      : { temperature: 0.7, maxOutputTokens: 4096 }
   };
   if (systemInstruction) {
     payload.systemInstruction = { parts: [{ text: systemInstruction }] };
@@ -2884,7 +2850,7 @@ async function callRealGeminiAPI(prompt, systemInstruction = "", historyMessages
     if (apiKey.startsWith("AQ.")) {
       throw new Error(
         `Google menolak token AQ.Ab... langsung dari browser (${errMsg}). ` +
-        `Pastikan Model AI diatur ke "gemini-2.5-flash", atau buat API Key standar berawalan "AIzaSy..." di aistudio.google.com/apikey, atau gunakan Proxy Vercel (/api/gemini.js) dari Admin Dashboard.`
+        `Pastikan Model AI diatur ke "gemini-3.5-flash-lite", atau buat API Key standar berawalan "AIzaSy..." di aistudio.google.com/apikey, atau gunakan Proxy Vercel (/api/gemini.js) dari Admin Dashboard.`
       );
     }
     throw new Error(`Gagal menghubungi AI Studio (${errMsg}). Periksa kembali Token & Model AI di Admin Dashboard.`);
@@ -3389,6 +3355,92 @@ function renderOfficialLinks() {
   });
 }
 
+let pendingAttachment = null;
+const chatAttachmentStore = new Map();
+
+function formatBytesShort(bytes) {
+  const n = Number(bytes) || 0;
+  if (n < 1024) return n + " B";
+  if (n < 1024 * 1024) return (n / 1024).toFixed(1) + " KB";
+  return (n / (1024 * 1024)).toFixed(2) + " MB";
+}
+
+function clearPendingAttachment() {
+  pendingAttachment = null;
+  const inp = $("#chat-file-input");
+  if (inp) inp.value = "";
+  const bar = $("#attach-preview-bar");
+  const img = $("#attach-preview-img");
+  const ico = $("#attach-preview-doc-ico");
+  if (bar) bar.hidden = true;
+  if (img) { img.hidden = true; img.src = ""; }
+  if (ico) ico.hidden = true;
+}
+
+$("#chat-file-input")?.addEventListener("change", e => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  const isImage = file.type.startsWith("image/");
+  const maxBytes = isImage ? 1.5 * 1024 * 1024 : 2 * 1024 * 1024;
+  if (file.size > maxBytes) {
+    showToast(isImage ? "Ukuran foto maksimal 1.5 MB agar sync lancar." : "Ukuran dokumen maksimal 2 MB.");
+    clearPendingAttachment();
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = () => {
+    pendingAttachment = {
+      name: file.name,
+      size: file.size,
+      mime: file.type || "application/octet-stream",
+      isImage,
+      dataUrl: String(reader.result || "")
+    };
+    const bar = $("#attach-preview-bar");
+    const img = $("#attach-preview-img");
+    const ico = $("#attach-preview-doc-ico");
+    $("#attach-preview-name").textContent = file.name;
+    $("#attach-preview-size").textContent = formatBytesShort(file.size);
+    if (isImage && img) {
+      img.src = pendingAttachment.dataUrl;
+      img.hidden = false;
+      if (ico) ico.hidden = true;
+    } else {
+      if (img) img.hidden = true;
+      if (ico) ico.hidden = false;
+    }
+    if (bar) bar.hidden = false;
+    showToast(`Lampiran siap: ${file.name}`);
+  };
+  reader.readAsDataURL(file);
+});
+
+$("#cancel-attach-btn")?.addEventListener("click", clearPendingAttachment);
+
+function renderAttachmentHtml(att, msgId) {
+  if (!att || !att.dataUrl) return "";
+  const storeKey = `${msgId}_att`;
+  chatAttachmentStore.set(storeKey, att);
+  if (att.isImage) {
+    return `
+      <div class="msg-attachment-box">
+        <img class="msg-img-thumb" src="${esc(att.dataUrl)}" alt="${esc(att.name)}" data-zoom-att="${esc(storeKey)}">
+        <div class="msg-doc-size" style="margin-top:6px;">🖼️ ${esc(att.name)} · ${esc(formatBytesShort(att.size))}</div>
+      </div>`;
+  }
+  return `
+    <div class="msg-attachment-box">
+      <div class="msg-doc-card">
+        <div class="msg-doc-info">
+          <div class="msg-doc-name">📄 ${esc(att.name)}</div>
+          <div class="msg-doc-size">${esc(att.mime)} · ${esc(formatBytesShort(att.size))}</div>
+        </div>
+        <button type="button" class="ghost-btn small" data-download-att="${esc(storeKey)}">⬇ Unduh</button>
+      </div>
+    </div>`;
+}
+
 function renderMessages() {
   const user = getCurrentUser();
   const room = getGroups().find(g => g.id === activeRoomId);
@@ -3405,6 +3457,18 @@ function renderMessages() {
     }
   }
 
+  const avEl = $("#active-room-avatar");
+  if (avEl) {
+    if (room.type === "dm" && Array.isArray(room.participants)) {
+      const otherUname = room.participants.find(p => p !== user.username) || room.subUsername;
+      const otherUser = getUsers().find(u => u.username === otherUname);
+      avEl.textContent = otherUser ? (otherUser.name || otherUser.username)[0].toUpperCase() : "💬";
+      avEl.style.background = (otherUser && otherUser.color3d) || "#2f6b4f";
+    } else {
+      avEl.textContent = room.icon || "💬";
+      avEl.style.background = room.iconBg || "#2f6b4f";
+    }
+  }
   $("#active-room-title").textContent = (room.locked ? "🔒 " : "") + displayTitle;
   $("#active-room-desc").textContent = displayDesc;
 
@@ -3453,6 +3517,7 @@ function renderMessages() {
     }).join("");
 
     const contentHtml = renderMessageContentWithFences(m.text, m.id);
+    const attachmentHtml = renderAttachmentHtml(m.attachment, m.id);
     let extraCodeHtml = "";
     if (m.code) {
       const extraKey = `${m.id}_attached`;
@@ -3471,6 +3536,7 @@ function renderMessages() {
         </div>
         ${m.replyTo ? `<div class="msg-reply-quote">Membalas <b>${esc(m.replyTo.sender)}</b>: ${esc(m.replyTo.text)}</div>` : ""}
         ${contentHtml}
+        ${attachmentHtml}
         ${extraCodeHtml}
         <div class="msg-actions">
           ${reactHtml}
@@ -3501,19 +3567,22 @@ async function sendChatMessage() {
 
   const text = $("#chat-input").value.trim();
   const code = $("#chat-code-input").hidden ? "" : $("#chat-code-input").value.trim();
-  if (!text && !code) return;
+  const att = pendingAttachment ? { ...pendingAttachment } : null;
+  if (!text && !code && !att) return;
 
   const msgsMap = getMessagesMap();
   if (!msgsMap[room.id]) msgsMap[room.id] = [];
 
-  const userPrompt = text + (code ? `\n\`\`\`\n${code}\n\`\`\`` : "");
+  const defaultLabel = att ? (att.isImage ? `(Foto: ${att.name})` : `(Dokumen: ${att.name})`) : "(Snippet Kode)";
+  const userPrompt = (text || defaultLabel) + (code ? `\n\`\`\`\n${code}\n\`\`\`` : "");
   msgsMap[room.id].push({
     id: "msg_" + Date.now(),
     sender: user.username,
     senderName: user.name,
-    text: text || "(Snippet Kode)",
+    text: text || defaultLabel,
     code,
     codeLang: code ? "code" : "",
+    attachment: att,
     isAnnouncement: room.locked && user.role === "admin",
     replyTo: replyingTo,
     reactions: {},
@@ -3524,6 +3593,7 @@ async function sendChatMessage() {
   $("#chat-input").value = "";
   $("#chat-code-input").value = "";
   $("#chat-code-input").hidden = true;
+  clearPendingAttachment();
   replyingTo = null;
   $("#reply-banner").hidden = true;
   renderMessages();
@@ -3572,8 +3642,12 @@ async function sendChatMessage() {
 
     try {
       const history = (getMessagesMap()[room.id] || []).filter(m => m.id !== typingId && m.id !== "m_ai_1");
+      const attNote = att
+        ? `\n[Lampiran: ${att.name} | Tipe: ${att.mime || "file"} | Ukuran: ${Math.max(1, Math.round((att.size || 0) / 1024))} KB]`
+        : "";
+      const effectivePrompt = (userPrompt || "Periksa lampiran yang dikirim.") + attNote;
       const sysPrompt = "Kamu adalah Axiom AI di platform AXIOMA by Alpinn-Dev. Jawab dalam Bahasa Indonesia secara jelas, ringkas, dan akurat. Jika pengguna meminta kode (seperti HTML, CSS, JS, Python, atau perintah Termux), berikan kode lengkap yang siap dijalankan di dalam blok kode markdown ```.";
-      const aiResult = await callRealGeminiAPI(userPrompt, sysPrompt, history);
+      const aiResult = await callRealGeminiAPI(effectivePrompt, sysPrompt, history);
 
       const finalMap = getMessagesMap();
       finalMap[room.id] = (finalMap[room.id] || []).filter(m => m.id !== typingId);
@@ -3644,6 +3718,30 @@ $("#chat-input").addEventListener("keydown", e => {
 });
 
 $("#chat-messages").addEventListener("click", async e => {
+  const zoomImg = e.target.closest("[data-zoom-att]");
+  if (zoomImg) {
+    const att = chatAttachmentStore.get(zoomImg.dataset.zoomAtt);
+    if (att && att.dataUrl) {
+      $("#img-preview-title").textContent = `🖼️ ${att.name}`;
+      $("#img-preview-full").src = att.dataUrl;
+      $("#modal-img-preview").hidden = false;
+    }
+    return;
+  }
+
+  const dlBtn = e.target.closest("[data-download-att]");
+  if (dlBtn) {
+    const att = chatAttachmentStore.get(dlBtn.dataset.downloadAtt);
+    if (att && att.dataUrl) {
+      const a = document.createElement("a");
+      a.href = att.dataUrl;
+      a.download = att.name || "lampiran";
+      a.click();
+      showToast(`Mengunduh ${att.name}...`);
+    }
+    return;
+  }
+
   const copyBtn = e.target.closest("[data-copy-snippet]");
   if (copyBtn) {
     const key = copyBtn.dataset.copySnippet;
@@ -3758,6 +3856,51 @@ $("#confirm-create-group").addEventListener("click", () => {
   $("#modal-new-group").hidden = true;
   openChatRoom(newGrp.id);
   showToast(`Grup "${name}" dibuat!`);
+});
+
+$("#btn-room-info")?.addEventListener("click", () => {
+  const user = getCurrentUser();
+  const room = getGroups().find(g => g.id === activeRoomId);
+  if (!room || !user) return;
+  const msgs = getMessagesMap()[room.id] || [];
+  let membersHtml = "";
+  if (room.type === "dm" && Array.isArray(room.participants)) {
+    const users = getUsers();
+    membersHtml = room.participants.map(p => {
+      const u = users.find(x => x.username === p);
+      return `<div class="row"><div class="row-main"><b>${esc(u ? u.name : p)} <span class="tiny">(@${esc(p)})</span></b><small>${esc(u?.bio || "Anggota")}</small></div><span class="tag">${esc((u?.role || "member").toUpperCase())}</span></div>`;
+    }).join("");
+  } else if (room.type === "ai") {
+    membersHtml = `<div class="row"><div class="row-main"><b>Axiom AI</b><small>Asisten AI Studio terintegrasi</small></div><span class="tag ai">AI BOT</span></div>`;
+  } else {
+    membersHtml = `<div class="row"><div class="row-main"><b>Semua Anggota AXIOMA</b><small>Dibuat oleh @${esc(room.createdBy || "admin")}</small></div><span class="tag">${room.locked ? "CHANNEL" : "GROUP"}</span></div>`;
+  }
+  $("#room-info-body").innerHTML = `
+    <div class="box stack">
+      <b>${esc(room.name)}</b>
+      <p class="sub" style="margin:0;">${esc(room.desc || "-")}</p>
+      <small class="tiny">Tipe: ${esc(room.type || "group")} · Total Pesan: ${msgs.length}</small>
+    </div>
+    <b style="font-size:12px; font-family:var(--mono);">ANGGOTA / ENTITAS</b>
+    <div class="list" style="margin-top:0;">${membersHtml}</div>
+  `;
+  $("#modal-room-info").hidden = false;
+});
+
+$("#btn-room-clear-msgs")?.addEventListener("click", () => {
+  const user = getCurrentUser();
+  const room = getGroups().find(g => g.id === activeRoomId);
+  if (!room || !user) return;
+  if (room.locked && user.role !== "admin") {
+    showToast("Saluran terkunci tidak dapat dibersihkan oleh member.");
+    return;
+  }
+  const msgsMap = getMessagesMap();
+  msgsMap[room.id] = [];
+  saveMessagesMap(msgsMap);
+  renderMessages();
+  renderChatCards();
+  showToast("Riwayat pesan di ruangan ini dibersihkan.");
 });
 
 $("#btn-delete-room").addEventListener("click", () => {
@@ -4784,7 +4927,7 @@ export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: { message: "Method not allowed" } });
   try {
     const apiKey = req.headers["x-goog-api-key"] || process.env.GEMINI_API_KEY;
-    const { model = "gemini-2.5-flash", ...body } = req.body || {};
+    const { model = "gemini-3.5-flash-lite", ...body } = req.body || {};
     const url = \`https://generativelanguage.googleapis.com/v1beta/models/\${encodeURIComponent(model)}:generateContent?key=\${encodeURIComponent(apiKey)}\`;
     const r = await fetch(url, {
       method: "POST",
@@ -5367,385 +5510,6 @@ $("#apk-chips").addEventListener("click", e => {
   runIntro();
 })();
 
-/* =========================================================
-   PEMUTAR MUSIK, PENCARIAN KATALOG & AUDIO LOKAL (TANPA FITUR OS)
-   ========================================================= */
-(function initAxiomaMusicPlayer() {
-  document.body.classList.remove("ios-theme");
-  $("#ios-hamburger-notif")?.remove();
-
-  const audioEl = $("#iosAudioEngine");
-  let synthCtx = null;
-  let synthTimer = null;
-  let isSynthPlaying = false;
-
-  function stopSynthFallback() {
-    isSynthPlaying = false;
-    if (synthTimer) {
-      clearInterval(synthTimer);
-      synthTimer = null;
-    }
-    if (synthCtx && synthCtx.state !== "closed") {
-      synthCtx.close().catch(() => {});
-      synthCtx = null;
-    }
-  }
-
-  function startSynthFallback(seedTitle = "AXIOMA") {
-    stopSynthFallback();
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
-    try {
-      synthCtx = new AudioCtx();
-      if (synthCtx.state === "suspended") {
-        synthCtx.resume().catch(() => {});
-      }
-      isSynthPlaying = true;
-      const scale = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25];
-      let step = 0;
-      const playNote = () => {
-        if (!isSynthPlaying || !synthCtx) return;
-        const osc = synthCtx.createOscillator();
-        const gain = synthCtx.createGain();
-        const freq = scale[(step + seedTitle.length) % scale.length];
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(freq, synthCtx.currentTime);
-        gain.gain.setValueAtTime(0.001, synthCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.06, synthCtx.currentTime + 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.0008, synthCtx.currentTime + 0.42);
-        osc.connect(gain);
-        gain.connect(synthCtx.destination);
-        osc.start();
-        osc.stop(synthCtx.currentTime + 0.44);
-        step++;
-      };
-      playNote();
-      synthTimer = setInterval(playNote, 480);
-    } catch {
-      isSynthPlaying = false;
-    }
-  }
-
-  let tracks = [
-    {
-      title: "AXIOMA Ambient Synth",
-      artist: "AXIOMA Built-in Player",
-      artwork: "",
-      url: "synth://ambient-1"
-    },
-    {
-      title: "SoundHelix Track 1",
-      artist: "SoundHelix Stream",
-      artwork: "",
-      url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
-    },
-    {
-      title: "SoundHelix Track 2",
-      artist: "SoundHelix Stream",
-      artwork: "",
-      url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
-    }
-  ];
-  let currentIdx = -1;
-
-  function isAnyPlaying() {
-    return isSynthPlaying || !!(audioEl && !audioEl.paused && audioEl.currentTime >= 0);
-  }
-
-  function syncPlayButtons(playing) {
-    const icon = playing ? "❚❚" : "▶";
-    if ($("#iosPlayBtn")) $("#iosPlayBtn").textContent = icon;
-    if ($("#iosMiniPlayBtn")) $("#iosMiniPlayBtn").textContent = icon;
-  }
-
-  function renderTrackList() {
-    const listEl = $("#iosTrackList");
-    if (!listEl) return;
-    const playingNow = isAnyPlaying();
-    listEl.innerHTML = tracks.map((t, i) => {
-      const active = i === currentIdx;
-      return `
-        <button type="button" class="track-item ${active ? "active" : ""}" data-track-play="${i}">
-          <div style="min-width:0; flex:1;">
-            <div style="font-size:13px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(t.title)}</div>
-            <div class="tiny" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(t.artist)}</div>
-          </div>
-          <span class="tag">${active && playingNow ? "PLAYING" : "PLAY"}</span>
-        </button>
-      `;
-    }).join("");
-  }
-
-  function updateNowPlayingUI(track, noteText) {
-    if ($("#iosNowTitle")) $("#iosNowTitle").textContent = track.title;
-    if ($("#iosNowArtist")) $("#iosNowArtist").textContent = noteText || track.artist;
-    if ($("#iosMiniTitle")) $("#iosMiniTitle").textContent = track.title;
-    if ($("#iosMiniArtist")) $("#iosMiniArtist").textContent = noteText || track.artist;
-    if ($("#iosMiniPlayer")) $("#iosMiniPlayer").hidden = false;
-
-    const img = $("#iosCoverImg");
-    const fb = $("#iosCoverFallback");
-    if (track.artwork && img && fb) {
-      img.src = track.artwork;
-      img.style.display = "block";
-      fb.style.display = "none";
-    } else if (img && fb) {
-      img.style.display = "none";
-      fb.style.display = "grid";
-    }
-  }
-
-  async function playTrack(index) {
-    if (index < 0 || index >= tracks.length) return;
-    currentIdx = index;
-    const track = tracks[index];
-    stopSynthFallback();
-    updateNowPlayingUI(track, `${track.artist} · Memuat audio...`);
-    renderTrackList();
-
-    if (!track.url || track.url.startsWith("synth://")) {
-      if (audioEl) {
-        audioEl.pause();
-        audioEl.removeAttribute("src");
-      }
-      startSynthFallback(track.title);
-      updateNowPlayingUI(track, `${track.artist} · Sedang diputar`);
-      syncPlayButtons(true);
-      renderTrackList();
-      return;
-    }
-
-    if (audioEl) {
-      try {
-        audioEl.pause();
-        audioEl.src = track.url;
-        audioEl.load();
-        await audioEl.play();
-        updateNowPlayingUI(track, `${track.artist} · Sedang diputar`);
-        syncPlayButtons(true);
-        renderTrackList();
-      } catch {
-        startSynthFallback(track.title);
-        updateNowPlayingUI(track, `${track.artist} · Mode audio cadangan aktif`);
-        syncPlayButtons(true);
-        renderTrackList();
-        showToast("Stream eksternal tidak tersedia, mode audio cadangan dijalankan.");
-      }
-    }
-  }
-
-  async function togglePlay() {
-    if (currentIdx === -1) {
-      if (!tracks.length) return;
-      await playTrack(0);
-      return;
-    }
-
-    const track = tracks[currentIdx];
-    if (track.url && track.url.startsWith("synth://")) {
-      if (isSynthPlaying) {
-        stopSynthFallback();
-        updateNowPlayingUI(track, `${track.artist} · Dijeda`);
-        syncPlayButtons(false);
-      } else {
-        startSynthFallback(track.title);
-        updateNowPlayingUI(track, `${track.artist} · Sedang diputar`);
-        syncPlayButtons(true);
-      }
-      renderTrackList();
-      return;
-    }
-
-    if (!audioEl) return;
-    if (audioEl.paused) {
-      try {
-        await audioEl.play();
-        updateNowPlayingUI(track, `${track.artist} · Sedang diputar`);
-        syncPlayButtons(true);
-      } catch {
-        startSynthFallback(track.title);
-        updateNowPlayingUI(track, `${track.artist} · Mode audio cadangan aktif`);
-        syncPlayButtons(true);
-      }
-    } else {
-      audioEl.pause();
-      updateNowPlayingUI(track, `${track.artist} · Dijeda`);
-      syncPlayButtons(false);
-    }
-    renderTrackList();
-  }
-
-  function searchDeezerJsonp(query) {
-    return new Promise(resolve => {
-      const cbName = "axiomaDeezerCb_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
-      const script = document.createElement("script");
-      const cleanup = () => {
-        delete window[cbName];
-        if (script.parentNode) script.parentNode.removeChild(script);
-      };
-      const timer = setTimeout(() => {
-        cleanup();
-        resolve([]);
-      }, 6000);
-
-      window[cbName] = data => {
-        clearTimeout(timer);
-        cleanup();
-        const rows = Array.isArray(data && data.data) ? data.data : [];
-        const mapped = rows
-          .filter(r => r && r.preview)
-          .map(r => ({
-            title: r.title || "Judul Lagu",
-            artist: (r.artist && r.artist.name) || "Artis",
-            artwork: (r.album && (r.album.cover_medium || r.album.cover)) || "",
-            url: r.preview
-          }));
-        resolve(mapped);
-      };
-
-      script.src = `https://api.deezer.com/search?q=${encodeURIComponent(query)}&limit=20&output=jsonp&callback=${cbName}`;
-      script.onerror = () => {
-        clearTimeout(timer);
-        cleanup();
-        resolve([]);
-      };
-      document.body.appendChild(script);
-    });
-  }
-
-  async function searchCatalog() {
-    const q = $("#iosMusicSearch")?.value.trim();
-    const listEl = $("#iosTrackList");
-    if (!listEl) return;
-    if (!q) {
-      renderTrackList();
-      return;
-    }
-
-    listEl.innerHTML = `<p class="sub">Mencari "${esc(q)}" di katalog...</p>`;
-    let found = [];
-
-    try {
-      const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&media=music&entity=song&limit=20`);
-      if (res.ok) {
-        const data = await res.json();
-        found = (data.results || [])
-          .filter(r => r.previewUrl)
-          .map(r => ({
-            title: r.trackName || "Judul Tidak Diketahui",
-            artist: r.artistName || "Artis",
-            artwork: (r.artworkUrl100 || "").replace("100x100", "300x300"),
-            url: r.previewUrl
-          }));
-      }
-    } catch {
-      found = [];
-    }
-
-    if (!found.length) {
-      found = await searchDeezerJsonp(q);
-    }
-
-    if (found.length) {
-      tracks = found;
-      currentIdx = -1;
-      stopSynthFallback();
-      if (audioEl) {
-        audioEl.pause();
-        audioEl.removeAttribute("src");
-      }
-      syncPlayButtons(false);
-      renderTrackList();
-      showToast(`Ditemukan ${found.length} lagu untuk "${q}". Klik lagu untuk memutar.`);
-      return;
-    }
-
-    tracks = [
-      {
-        title: `${q} (Audio Mix 1)`,
-        artist: "AXIOMA Catalog Fallback",
-        artwork: "",
-        url: "synth://" + encodeURIComponent(q + "_1")
-      },
-      {
-        title: `${q} (Audio Mix 2)`,
-        artist: "AXIOMA Catalog Fallback",
-        artwork: "",
-        url: "synth://" + encodeURIComponent(q + "_2")
-      }
-    ];
-    currentIdx = -1;
-    renderTrackList();
-    showToast("Katalog eksternal tidak merespons; trek audio siap diputar.");
-  }
-
-  $("#iosPlayBtn")?.addEventListener("click", togglePlay);
-  $("#iosMiniPlayBtn")?.addEventListener("click", e => {
-    e.stopPropagation();
-    togglePlay();
-  });
-  $("#iosMiniMeta")?.addEventListener("click", () => {
-    if (typeof openTab === "function") openTab("musik");
-  });
-  $("#iosPrevBtn")?.addEventListener("click", () => {
-    if (!tracks.length) return;
-    playTrack((currentIdx - 1 + tracks.length) % tracks.length);
-  });
-  $("#iosNextBtn")?.addEventListener("click", () => {
-    if (!tracks.length) return;
-    playTrack((currentIdx + 1) % tracks.length);
-  });
-  $("#iosMusicSearchBtn")?.addEventListener("click", searchCatalog);
-  $("#iosMusicSearch")?.addEventListener("keydown", e => {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      searchCatalog();
-    }
-  });
-  $("#iosLocalAudioInput")?.addEventListener("change", e => {
-    const files = Array.from(e.target.files || []);
-    if (!files.length) return;
-    const localList = files.map(file => ({
-      title: file.name.replace(/\.[^/.]+$/, ""),
-      artist: "File Audio Lokal",
-      artwork: "",
-      url: URL.createObjectURL(file)
-    }));
-    tracks = [...localList, ...tracks];
-    renderTrackList();
-    playTrack(0);
-  });
-  $("#iosTrackList")?.addEventListener("click", e => {
-    const row = e.target.closest("[data-track-play]");
-    if (row) playTrack(Number(row.dataset.trackPlay));
-  });
-  audioEl?.addEventListener("ended", () => {
-    if (tracks.length) playTrack((currentIdx + 1) % tracks.length);
-  });
-  audioEl?.addEventListener("play", () => {
-    syncPlayButtons(true);
-    renderTrackList();
-  });
-  audioEl?.addEventListener("pause", () => {
-    if (!isSynthPlaying) {
-      syncPlayButtons(false);
-      renderTrackList();
-    }
-  });
-
-  renderTrackList();
-})();
-
 </script>
-  <!-- Floating Mini Music Player -->
-  <div class="ios-mini-player" id="iosMiniPlayer" hidden>
-    <div id="iosMiniMeta" style="min-width:0; flex:1; cursor:pointer;">
-      <div id="iosMiniTitle" style="font-size:12.5px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Belum ada lagu</div>
-      <div id="iosMiniArtist" class="tiny" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Ketuk untuk buka pemutar musik</div>
-    </div>
-    <button type="button" class="primary small" id="iosMiniPlayBtn">▶</button>
-  </div>
-  <audio id="iosAudioEngine" preload="metadata"></audio>
-
 </body>
 </html>

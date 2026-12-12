@@ -3609,7 +3609,7 @@ async function sendChatMessage() {
         id: "msg_err_" + Date.now(),
         sender: "axiom_ai",
         senderName: "Axiom AI",
-        text: "Maaf ya, fitur AI-nya belum dihidupkan sama admin nih. Coba hubungi admin dulu biar diaktifkan ya!",
+        text: (err && err.message) ? err.message : "Maaf ya, fitur AI-nya belum dihidupkan sama admin nih. Coba hubungi admin dulu biar diaktifkan ya!",
         code: "",
         codeLang: "",
         isAi: true,
@@ -3876,13 +3876,12 @@ function cleanHostFromUrl(raw) {
 async function resolveDomainRecon(rawInput) {
   const host = cleanHostFromUrl(rawInput);
   if (!host || !/^[a-z0-9.-]+\.[a-z]{2,}$/.test(host)) {
-    throw new Error("Format domain atau URL tidak valid (contoh: example.com atau [https://google.com](https://google.com)).");
+    throw new Error("Format domain atau URL tidak valid (contoh: example.com atau https://google.com).");
   }
 
-  const [resA, resAAAA, resNS] = await Promise.all([
-    fetch(`[https://dns.google/resolve?name=$](https://dns.google/resolve?name=$){encodeURIComponent(host)}&type=A`).then(r => r.json()).catch(() => null),
-    fetch(`[https://dns.google/resolve?name=$](https://dns.google/resolve?name=$){encodeURIComponent(host)}&type=AAAA`).then(r => r.json()).catch(() => null),
-    fetch(`[https://dns.google/resolve?name=$](https://dns.google/resolve?name=$){encodeURIComponent(host)}&type=NS`).then(r => r.json()).catch(() => null)
+  const [resA, resAAAA, resNS] = await Promise.all(https://dns.google/resolve?name=${encodeURIComponent(host)}&type=A`).then(r => r.json()).catch(() => null),
+    fetch(`https://dns.google/resolve?name=${encodeURIComponent(host)}&type=AAAA`).then(r => r.json()).catch(() => null),
+    fetch(`https://dns.google/resolve?name=${encodeURIComponent(host)}&type=NS`).then(r => r.json()).catch(() => null)
   ]);
 
   const ipv4List = (resA?.Answer || []).filter(a => a.type === 1).map(a => ({ ip: a.data, ttl: a.TTL }));
@@ -4130,7 +4129,7 @@ Browser   : ${navigator.userAgent.slice(0, 56)}...`, "#7cd992");
     for (let i = 1; i <= 4; i++) {
       const t0 = performance.now();
       try {
-        await fetch(`[https://dns.google/resolve?name=$](https://dns.google/resolve?name=$){encodeURIComponent(host)}&type=A`, { cache: "no-store" });
+        await fetch(`https://dns.google/resolve?name=${encodeURIComponent(host)}&type=A`, { cache: "no-store" });
         const ms = (performance.now() - t0).toFixed(1);
         termPrint(`64 bytes from ${host}: icmp_seq=${i} ttl=57 time=${ms} ms`, "#7cd992");
       } catch {
@@ -4788,9 +4787,9 @@ $("#btn-save-official")?.addEventListener("click", () => {
     showToast("Akses ditolak: Pengaturan Official Account khusus Owner.");
     return;
   }
-  const ig = sanitizeOfficialUrl($("#off-ig-url").value, "[https://instagram.com/axioma.official](https://instagram.com/axioma.official)");
-  const tg = sanitizeOfficialUrl($("#off-tg-url").value, "[https://t.me/axioma_official](https://t.me/axioma_official)");
-  const wa = sanitizeOfficialUrl($("#off-wa-url").value, "[https://wa.me/6281234567890](https://wa.me/6281234567890)");
+  const ig = sanitizeOfficialUrl($("#off-ig-url").value, "https://instagram.com/axioma.official");
+  const tg = sanitizeOfficialUrl($("#off-tg-url").value, "https://t.me/axioma_official");
+  const wa = sanitizeOfficialUrl($("#off-wa-url").value, "https://wa.me/6281234567890");
   const payload = { ig, tg, wa };
   localStorage.setItem(KEYS.OFFICIALS, JSON.stringify(payload));
   rtdbSet("officials", payload);
@@ -4865,7 +4864,7 @@ export default async function handler(req, res) {
   try {
     const apiKey = req.headers["x-goog-api-key"] || process.env.GEMINI_API_KEY;
     const { model = "gemini-3.5-flash-lite", ...body } = req.body || {};
-    const url = \`[https://generativelanguage.googleapis.com/v1beta/models/](https://generativelanguage.googleapis.com/v1beta/models/)\${encodeURIComponent(model)}:generateContent?key=\${encodeURIComponent(apiKey)}\`;
+    const url = \`https://generativelanguage.googleapis.com/v1beta/models/\${encodeURIComponent(model)}:generateContent?key=\${encodeURIComponent(apiKey)}\`;
     const r = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
@@ -4973,8 +4972,8 @@ $("#btn-adm-add-apk").addEventListener("click", () => {
 /* =========================================================
    13. JELAJAH REPO GITHUB
    ========================================================= */
-const API = "[https://api.github.com](https://api.github.com)";
-const RAW = "[https://raw.githubusercontent.com](https://raw.githubusercontent.com)";
+const API = "https://api.github.com";
+const RAW = "https://raw.githubusercontent.com";
 const gh = { repo: null, path: "", pane: "install", tree: {}, readme: null, info: {} };
 
 async function ghJson(url) {
@@ -5044,7 +5043,7 @@ $("#gh-results").addEventListener("click", e => {
 async function openRepo(r) {
   gh.repo = r; gh.path = ""; gh.tree = {}; gh.readme = null; gh.info = {};
   $("#gh-title").textContent = `${r.owner}/${r.name}`;
-  $("#gh-ext").href = `[https://github.com/$](https://github.com/$){encodeURIComponent(r.owner)}/${encodeURIComponent(r.name)}`;
+  $("#gh-ext").href = `https://github.com/${encodeURIComponent(r.owner)}/${encodeURIComponent(r.name)}`;
   $("#gh-branch").value = r.branch;
   $("#gh-repo").hidden = false;
   $("#gh-viewer").hidden = true;
@@ -5272,7 +5271,7 @@ const LESSONS = [
   ["Akses penyimpanan HP", "Perintah ini memunculkan izin baca-tulis di Android dan membuat folder `~/storage` agar berkas bisa bertukar dengan penyimpanan internal.", "termux-setup-storage"],
   ["Navigasi folder dan berkas", "Gunakan `ls` untuk melihat isi folder, `cd` untuk berpindah, `pwd` untuk tahu posisi sekarang, dan `cat` untuk membaca berkas.", "pwd && ls -la"],
   ["Menjalankan skrip shell", "Simpan perintah ke berkas `halo.sh`, beri izin eksekusi dengan `chmod +x`, lalu jalankan dengan `./halo.sh`.", 'printf \'#!/data/data/com.termux/files/usr/bin/sh\necho "Halo Termux"\n\' > halo.sh && chmod +x halo.sh && ./halo.sh'],
-  ["Mengambil repo GitHub", "Gunakan `git clone` untuk menyalin proyek ke folder baru, lalu `cd` masuk ke dalamnya sebelum membaca README atau memasang dependensi.", "git clone --depth 1 [https://github.com/octocat/Hello-World.git](https://github.com/octocat/Hello-World.git) && cd Hello-World"]
+  https://github.com/octocat/Hello-World.git && cd Hello-World"]
 ];
 
 function loadDone() {
@@ -5361,12 +5360,11 @@ $("#note-list").addEventListener("click", e => {
 /* =========================================================
    16. GUDANG APLIKASI
    ========================================================= */
-const DEFAULT_APKS = [
-  { name: "Termux", pub: "Termux · GitHub", cat: "Terminal", ver: "0.118+", url: "[https://github.com/termux/termux-app/releases](https://github.com/termux/termux-app/releases)" },
-  { name: "Termux:API", pub: "Termux · GitHub", cat: "Utility", ver: "0.51+", url: "[https://github.com/termux/termux-api/releases](https://github.com/termux/termux-api/releases)" },
-  { name: "F-Droid", pub: "F-Droid.org", cat: "Store", ver: "Stabil", url: "[https://f-droid.org/](https://f-droid.org/)" },
-  { name: "Acode", pub: "Foxdebug", cat: "Editor", ver: "Web/GitHub", url: "[https://acode.app/](https://acode.app/)" },
-  { name: "Git", pub: "Proyek Git", cat: "Utility", ver: "Resmi", url: "[https://git-scm.com/](https://git-scm.com/)" }
+const DEFAULT_APKS = https://github.com/termux/termux-app/releases" },
+  { name: "Termux:API", pub: "Termux · GitHub", cat: "Utility", ver: "0.51+", url: "https://github.com/termux/termux-api/releases" },
+  { name: "F-Droid", pub: "F-Droid.org", cat: "Store", ver: "Stabil", url: "https://f-droid.org/" },
+  { name: "Acode", pub: "Foxdebug", cat: "Editor", ver: "Web/GitHub", url: "https://acode.app/" },
+  { name: "Git", pub: "Proyek Git", cat: "Utility", ver: "Resmi", url: "https://git-scm.com/" }
 ];
 
 function loadApks() {

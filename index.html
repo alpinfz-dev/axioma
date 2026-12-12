@@ -661,119 +661,34 @@
   #auth-screen, #auth-screen * { pointer-events: auto; touch-action: manipulation; }
   .auth-tabs button { cursor: pointer; position: relative; z-index: 2; }
 
-  /* ===== iOS EDITION ENHANCEMENTS FOR AXIOMA ===== */
-  :root {
-    --ios-blue: #007aff;
-    --ios-blue-soft: rgba(0, 122, 255, 0.14);
-    --ios-red: #ff3b30;
-    --ios-glass: rgba(255, 255, 255, 0.88);
-    --ios-blur: blur(18px) saturate(165%);
-  }
-
-  body.ios-theme {
-    background:
-      radial-gradient(circle at 10% 5%, rgba(0, 122, 255, 0.14), transparent 38%),
-      radial-gradient(circle at 90% 15%, rgba(47, 107, 79, 0.14), transparent 42%),
-      var(--paper);
-  }
-
-  body.ios-theme header.top {
-    background: var(--ios-glass);
-    backdrop-filter: var(--ios-blur);
-    -webkit-backdrop-filter: var(--ios-blur);
-    border-bottom: 1.5px solid rgba(28, 28, 26, 0.18);
-  }
-
-  body.ios-theme .box,
-  body.ios-theme .shop-card,
-  body.ios-theme .stat-card,
-  body.ios-theme .hero-banner,
-  body.ios-theme .quick-card,
-  body.ios-theme .chat-card-item,
-  body.ios-theme .row,
-  body.ios-theme .modal-card,
-  body.ios-theme .auth-wrap,
-  body.ios-theme .intro-card {
-    border-radius: 18px;
-    border: 1.5px solid rgba(28, 28, 26, 0.18);
-    box-shadow: 0 8px 24px rgba(28, 28, 26, 0.07);
-  }
-
-  body.ios-theme .primary,
-  body.ios-theme .ghost-btn,
-  body.ios-theme .warn-btn,
-  body.ios-theme .amber-btn,
-  body.ios-theme .menu-btn,
-  body.ios-theme .user-pill,
-  body.ios-theme .settings-quick-btn,
-  body.ios-theme .icon-square-btn,
-  body.ios-theme .chip,
-  body.ios-theme .official-link {
-    border-radius: 14px;
-    border: 1.5px solid rgba(28, 28, 26, 0.18);
-    box-shadow: 0 3px 10px rgba(28, 28, 26, 0.06);
-  }
-
-  body.ios-theme .primary {
-    background: var(--ios-blue);
-    color: #ffffff;
-  }
-
-  /* Badge Notifikasi Chat di Tombol Garis Tiga (☰) Kiri Atas */
-  #open-drawer-btn {
-    position: relative;
-  }
-
-  .ios-notif-badge {
-    position: absolute;
-    top: -6px;
-    right: -6px;
-    min-width: 20px;
-    height: 20px;
-    padding: 0 5px;
-    border-radius: 999px;
-    background: var(--ios-red);
-    color: #ffffff;
-    border: 2px solid var(--white);
-    font-family: var(--mono);
-    font-size: 10.5px;
-    font-weight: 800;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 2px 6px rgba(255, 59, 48, 0.45);
-    z-index: 5;
-  }
-
-  /* iOS Music Player Card & Floating Mini Player */
-  .ios-music-card {
-    background: var(--ios-glass);
-    backdrop-filter: var(--ios-blur);
-    -webkit-backdrop-filter: var(--ios-blur);
-    border: 1.5px solid rgba(28, 28, 26, 0.18);
-    border-radius: 22px;
-    padding: 16px;
-    box-shadow: 0 10px 28px rgba(28, 28, 26, 0.08);
+  /* ===== PEMUTAR MUSIK & MINI PLAYER (TEMA ASLI AXIOMA) ===== */
+  .music-card {
+    background: var(--white);
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+    padding: 14px;
+    box-shadow: 4px 4px 0 var(--ink);
     margin-bottom: 14px;
   }
 
-  .ios-now-playing {
+  .now-playing-box {
     display: flex;
     align-items: center;
     gap: 12px;
     padding: 12px;
-    border-radius: 16px;
+    border-radius: 10px;
     background: var(--paper);
-    border: 1.5px solid rgba(28, 28, 26, 0.12);
+    border: 2px solid var(--ink);
   }
 
-  .ios-cover {
+  .music-cover {
     width: 56px;
     height: 56px;
-    border-radius: 14px;
+    border-radius: 10px;
+    border: 2px solid var(--ink);
     object-fit: cover;
-    background: linear-gradient(135deg, #007aff, #5856d6);
-    color: #ffffff;
+    background: var(--green);
+    color: var(--white);
     display: grid;
     place-items: center;
     font-size: 22px;
@@ -781,64 +696,74 @@
     flex-shrink: 0;
   }
 
-  .ios-player-btns {
+  .player-btns {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    gap: 10px;
     margin: 12px 0;
   }
 
-  .ios-ctrl-btn {
+  .ctrl-btn {
     width: 44px;
     height: 44px;
-    border-radius: 999px;
-    border: 1.5px solid rgba(28, 28, 26, 0.18);
+    border-radius: 10px;
+    border: 2px solid var(--ink);
     background: var(--white);
     color: var(--ink);
     font-size: 15px;
-    font-weight: 700;
-    box-shadow: 0 3px 10px rgba(28, 28, 26, 0.07);
+    font-weight: 800;
+    box-shadow: 3px 3px 0 var(--ink);
   }
 
-  .ios-ctrl-btn.main {
+  .ctrl-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--ink);
+  }
+
+  .ctrl-btn.main {
     width: 54px;
     height: 54px;
-    background: var(--ios-blue);
-    color: #ffffff;
-    border-color: transparent;
+    background: var(--green);
+    color: var(--white);
     font-size: 17px;
   }
 
-  .ios-track-list {
+  .track-list {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    max-height: 270px;
+    max-height: 290px;
     overflow-y: auto;
     margin-top: 10px;
   }
 
-  .ios-track-item {
+  .track-item {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
     padding: 10px 12px;
-    border-radius: 14px;
+    border-radius: 12px;
     background: var(--white);
-    border: 1.5px solid rgba(28, 28, 26, 0.14);
+    border: 2px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
     cursor: pointer;
     text-align: left;
     width: 100%;
   }
 
-  .ios-track-item.active {
-    border-color: var(--ios-blue);
-    background: var(--ios-blue-soft);
+  .track-item:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--ink);
   }
 
-  .ios-mini-player {
+  .track-item.active {
+    border-color: var(--green);
+    background: var(--green-soft);
+  }
+
+  .floating-mini-player {
     position: fixed;
     left: 50%;
     bottom: 12px;
@@ -851,12 +776,10 @@
     justify-content: space-between;
     gap: 10px;
     padding: 8px 14px;
-    border-radius: 999px;
-    background: var(--ios-glass);
-    backdrop-filter: var(--ios-blur);
-    -webkit-backdrop-filter: var(--ios-blur);
-    border: 1.5px solid rgba(28, 28, 26, 0.2);
-    box-shadow: 0 10px 26px rgba(28, 28, 26, 0.14);
+    border-radius: 12px;
+    background: var(--white);
+    border: 2px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
   }
 
 </style>
@@ -987,7 +910,7 @@
         <span class="badge-pill" id="online-count-badge">ONLINE</span>
       </button>
       <button data-tab="musik">
-        <span class="nav-left">🎵 Musik (iOS Player)</span>
+        <span class="nav-left">🎵 Musik</span>
         <span class="badge-pill">AUDIO</span>
       </button>
       <button data-tab="shop">
@@ -1200,10 +1123,10 @@
       <div class="ios-music-card">
         <div class="stack-head" style="margin-bottom:10px;">
           <div>
-            <h1 class="h" style="margin:0;">🎵 Axiom Music (iOS)</h1>
+            <h1 class="h" style="margin:0;">🎵 Axiom Music</h1>
             <p class="sub" style="margin:2px 0 0;">Cari lagu apa saja dari katalog iTunes atau putar file audio lokal.</p>
           </div>
-          <span class="tag">iOS AUDIO</span>
+          <span class="tag">AUDIO</span>
         </div>
 
         <div class="ios-now-playing">
@@ -5445,177 +5368,119 @@ $("#apk-chips").addEventListener("click", e => {
 })();
 
 /* =========================================================
-   INTEGRASI iOS UI, GEMINI-3.5-FLASH-LITE, NOTIF GARIS TIGA & MUSIK
+   PEMUTAR MUSIK, PENCARIAN KATALOG & AUDIO LOKAL (TANPA FITUR OS)
    ========================================================= */
-(function initIosAdditions() {
-  document.body.classList.add("ios-theme");
+(function initAxiomaMusicPlayer() {
+  document.body.classList.remove("ios-theme");
+  $("#ios-hamburger-notif")?.remove();
 
-  // 1. Badge notifikasi pada tombol garis tiga (☰) pojok kiri atas
-  const menuBtn = $("#open-drawer-btn");
-  let notifBadge = $("#ios-hamburger-notif");
-  if (menuBtn && !notifBadge) {
-    notifBadge = document.createElement("span");
-    notifBadge.id = "ios-hamburger-notif";
-    notifBadge.className = "ios-notif-badge";
-    notifBadge.hidden = true;
-    notifBadge.textContent = "0";
-    menuBtn.appendChild(notifBadge);
-  }
+  const audioEl = $("#iosAudioEngine");
+  let synthCtx = null;
+  let synthTimer = null;
+  let isSynthPlaying = false;
 
-  let unreadChatNotifs = 0;
-
-  function renderNotifBadge() {
-    if (!notifBadge) return;
-    if (unreadChatNotifs > 0) {
-      notifBadge.textContent = unreadChatNotifs > 99 ? "99+" : String(unreadChatNotifs);
-      notifBadge.hidden = false;
-    } else {
-      notifBadge.hidden = true;
+  function stopSynthFallback() {
+    isSynthPlaying = false;
+    if (synthTimer) {
+      clearInterval(synthTimer);
+      synthTimer = null;
+    }
+    if (synthCtx && synthCtx.state !== "closed") {
+      synthCtx.close().catch(() => {});
+      synthCtx = null;
     }
   }
 
-  window.addIosChatNotification = function (senderName, previewText) {
-    const chatTabActive = $("#tab-chat")?.classList.contains("on");
-    const roomOpen = !$("#chats-room-view")?.hidden;
-    const drawerOpen = $("#nav-drawer")?.classList.contains("open");
-    if (!chatTabActive || !roomOpen || drawerOpen) {
-      unreadChatNotifs += 1;
-      renderNotifBadge();
-      if (previewText) {
-        showToast(`💬 Pesan baru dari ${senderName}: ${String(previewText).slice(0, 42)}`);
-      }
-    }
-  };
-
-  window.clearIosChatNotification = function () {
-    unreadChatNotifs = 0;
-    renderNotifBadge();
-  };
-
-  $$('#drawer-nav-list button[data-tab="chat"]').forEach(btn => {
-    btn.addEventListener("click", () => window.clearIosChatNotification());
-  });
-  $("#chat-cards-list")?.addEventListener("click", () => window.clearIosChatNotification());
-
-  let lastMsgSnapshot = "";
-  function computeMsgDigest() {
+  function startSynthFallback(seedTitle = "AXIOMA") {
+    stopSynthFallback();
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
     try {
-      const map = JSON.parse(localStorage.getItem(KEYS.MESSAGES)) || {};
-      const me = (typeof getCurrentUser === "function" && getCurrentUser()) ? getCurrentUser().username : "";
-      const entries = [];
-      Object.keys(map).forEach(roomId => {
-        const arr = map[roomId] || [];
-        const last = arr[arr.length - 1];
-        if (last) entries.push(`${roomId}:${last.id}:${last.sender}`);
-      });
-      return { digest: entries.join("|"), me, map };
+      synthCtx = new AudioCtx();
+      if (synthCtx.state === "suspended") {
+        synthCtx.resume().catch(() => {});
+      }
+      isSynthPlaying = true;
+      const scale = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25];
+      let step = 0;
+      const playNote = () => {
+        if (!isSynthPlaying || !synthCtx) return;
+        const osc = synthCtx.createOscillator();
+        const gain = synthCtx.createGain();
+        const freq = scale[(step + seedTitle.length) % scale.length];
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, synthCtx.currentTime);
+        gain.gain.setValueAtTime(0.001, synthCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.06, synthCtx.currentTime + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0008, synthCtx.currentTime + 0.42);
+        osc.connect(gain);
+        gain.connect(synthCtx.destination);
+        osc.start();
+        osc.stop(synthCtx.currentTime + 0.44);
+        step++;
+      };
+      playNote();
+      synthTimer = setInterval(playNote, 480);
     } catch {
-      return { digest: "", me: "", map: {} };
+      isSynthPlaying = false;
     }
   }
 
-  const initialSnap = computeMsgDigest();
-  lastMsgSnapshot = initialSnap.digest;
-
-  setInterval(() => {
-    const curSnap = computeMsgDigest();
-    if (!curSnap.digest || curSnap.digest === lastMsgSnapshot) return;
-    const prevParts = new Set(lastMsgSnapshot ? lastMsgSnapshot.split("|") : []);
-    const curParts = curSnap.digest.split("|");
-    curParts.forEach(item => {
-      if (!prevParts.has(item)) {
-        const [roomId, msgId, sender] = item.split(":");
-        if (sender && sender !== curSnap.me) {
-          const msgObj = (curSnap.map[roomId] || []).find(m => m.id === msgId);
-          window.addIosChatNotification(msgObj?.senderName || sender, msgObj?.text || "Pesan baru");
-        }
-      }
-    });
-    lastMsgSnapshot = curSnap.digest;
-  }, 1200);
-
-  // 2. Tambahkan opsi model gemini-3.5-flash-lite & jadikan default di pilihan model AI
-  const modelSelect = $("#adm-ai-model");
-  if (modelSelect) {
-    const has35Lite = Array.from(modelSelect.options).some(opt => opt.value === "gemini-3.5-flash-lite");
-    if (!has35Lite) {
-      const optLite = document.createElement("option");
-      optLite.value = "gemini-3.5-flash-lite";
-      optLite.textContent = "gemini-3.5-flash-lite (Direkomendasikan)";
-      modelSelect.insertBefore(optLite, modelSelect.firstChild);
-    }
-    const has35Flash = Array.from(modelSelect.options).some(opt => opt.value === "gemini-3.5-flash");
-    if (!has35Flash) {
-      const optFlash = document.createElement("option");
-      optFlash.value = "gemini-3.5-flash";
-      optFlash.textContent = "gemini-3.5-flash";
-      modelSelect.insertBefore(optFlash, modelSelect.options[1] || null);
-    }
-
-    const existingCfg = typeof getAiConfig === "function" ? getAiConfig() : {};
-    if (!existingCfg.model || existingCfg.model === "gemini-2.5-flash") {
-      modelSelect.value = "gemini-3.5-flash-lite";
-      if (!existingCfg.apiKey && typeof saveAiConfig === "function") {
-        saveAiConfig({
-          apiKey: existingCfg.apiKey || "",
-          model: "gemini-3.5-flash-lite",
-          endpoint: existingCfg.endpoint || ""
-        });
-      }
-    } else {
-      modelSelect.value = existingCfg.model;
-    }
-  }
-
-  // 3. Music Player Logic (iTunes Catalog + Local Audio + Mini Player)
-  const iosAudio = $("#iosAudioEngine");
-  let iosTracks = [
+  let tracks = [
     {
-      title: "Midnight Lo-Fi (Sample)",
-      artist: "AXIOMA Studio",
+      title: "AXIOMA Ambient Synth",
+      artist: "AXIOMA Built-in Player",
+      artwork: "",
+      url: "synth://ambient-1"
+    },
+    {
+      title: "SoundHelix Track 1",
+      artist: "SoundHelix Stream",
       artwork: "",
       url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
     },
     {
-      title: "Sunny Acoustic (Sample)",
-      artist: "AXIOMA Studio",
+      title: "SoundHelix Track 2",
+      artist: "SoundHelix Stream",
       artwork: "",
       url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
     }
   ];
-  let iosIdx = -1;
+  let currentIdx = -1;
 
-  function updateIosPlayState(playing) {
+  function isAnyPlaying() {
+    return isSynthPlaying || !!(audioEl && !audioEl.paused && audioEl.currentTime >= 0);
+  }
+
+  function syncPlayButtons(playing) {
     const icon = playing ? "❚❚" : "▶";
     if ($("#iosPlayBtn")) $("#iosPlayBtn").textContent = icon;
     if ($("#iosMiniPlayBtn")) $("#iosMiniPlayBtn").textContent = icon;
   }
 
-  function renderIosTracks() {
+  function renderTrackList() {
     const listEl = $("#iosTrackList");
     if (!listEl) return;
-    listEl.innerHTML = iosTracks.map((t, i) => `
-      <button type="button" class="ios-track-item ${i === iosIdx ? "active" : ""}" data-ios-play="${i}">
-        <div style="min-width:0; flex:1;">
-          <div style="font-size:13px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(t.title)}</div>
-          <div class="tiny" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(t.artist)}</div>
-        </div>
-        <span class="tag">${i === iosIdx && iosAudio && !iosAudio.paused ? "PLAYING" : "PLAY"}</span>
-      </button>
-    `).join("");
+    const playingNow = isAnyPlaying();
+    listEl.innerHTML = tracks.map((t, i) => {
+      const active = i === currentIdx;
+      return `
+        <button type="button" class="track-item ${active ? "active" : ""}" data-track-play="${i}">
+          <div style="min-width:0; flex:1;">
+            <div style="font-size:13px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(t.title)}</div>
+            <div class="tiny" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(t.artist)}</div>
+          </div>
+          <span class="tag">${active && playingNow ? "PLAYING" : "PLAY"}</span>
+        </button>
+      `;
+    }).join("");
   }
 
-  function playIosTrack(index) {
-    if (!iosAudio || index < 0 || index >= iosTracks.length) return;
-    iosIdx = index;
-    const track = iosTracks[index];
-    iosAudio.src = track.url;
-    iosAudio.play().catch(() => {});
-
+  function updateNowPlayingUI(track, noteText) {
     if ($("#iosNowTitle")) $("#iosNowTitle").textContent = track.title;
-    if ($("#iosNowArtist")) $("#iosNowArtist").textContent = track.artist;
+    if ($("#iosNowArtist")) $("#iosNowArtist").textContent = noteText || track.artist;
     if ($("#iosMiniTitle")) $("#iosMiniTitle").textContent = track.title;
-    if ($("#iosMiniArtist")) $("#iosMiniArtist").textContent = track.artist;
+    if ($("#iosMiniArtist")) $("#iosMiniArtist").textContent = noteText || track.artist;
     if ($("#iosMiniPlayer")) $("#iosMiniPlayer").hidden = false;
 
     const img = $("#iosCoverImg");
@@ -5628,74 +5493,213 @@ $("#apk-chips").addEventListener("click", e => {
       img.style.display = "none";
       fb.style.display = "grid";
     }
-
-    updateIosPlayState(true);
-    renderIosTracks();
   }
 
-  function toggleIosPlay() {
-    if (!iosAudio) return;
-    if (iosIdx === -1 && iosTracks.length) {
-      playIosTrack(0);
+  async function playTrack(index) {
+    if (index < 0 || index >= tracks.length) return;
+    currentIdx = index;
+    const track = tracks[index];
+    stopSynthFallback();
+    updateNowPlayingUI(track, `${track.artist} · Memuat audio...`);
+    renderTrackList();
+
+    if (!track.url || track.url.startsWith("synth://")) {
+      if (audioEl) {
+        audioEl.pause();
+        audioEl.removeAttribute("src");
+      }
+      startSynthFallback(track.title);
+      updateNowPlayingUI(track, `${track.artist} · Sedang diputar`);
+      syncPlayButtons(true);
+      renderTrackList();
       return;
     }
-    if (iosAudio.paused) {
-      iosAudio.play().catch(() => {});
-      updateIosPlayState(true);
-    } else {
-      iosAudio.pause();
-      updateIosPlayState(false);
+
+    if (audioEl) {
+      try {
+        audioEl.pause();
+        audioEl.src = track.url;
+        audioEl.load();
+        await audioEl.play();
+        updateNowPlayingUI(track, `${track.artist} · Sedang diputar`);
+        syncPlayButtons(true);
+        renderTrackList();
+      } catch {
+        startSynthFallback(track.title);
+        updateNowPlayingUI(track, `${track.artist} · Mode audio cadangan aktif`);
+        syncPlayButtons(true);
+        renderTrackList();
+        showToast("Stream eksternal tidak tersedia, mode audio cadangan dijalankan.");
+      }
     }
-    renderIosTracks();
   }
 
-  async function searchIosCatalog() {
+  async function togglePlay() {
+    if (currentIdx === -1) {
+      if (!tracks.length) return;
+      await playTrack(0);
+      return;
+    }
+
+    const track = tracks[currentIdx];
+    if (track.url && track.url.startsWith("synth://")) {
+      if (isSynthPlaying) {
+        stopSynthFallback();
+        updateNowPlayingUI(track, `${track.artist} · Dijeda`);
+        syncPlayButtons(false);
+      } else {
+        startSynthFallback(track.title);
+        updateNowPlayingUI(track, `${track.artist} · Sedang diputar`);
+        syncPlayButtons(true);
+      }
+      renderTrackList();
+      return;
+    }
+
+    if (!audioEl) return;
+    if (audioEl.paused) {
+      try {
+        await audioEl.play();
+        updateNowPlayingUI(track, `${track.artist} · Sedang diputar`);
+        syncPlayButtons(true);
+      } catch {
+        startSynthFallback(track.title);
+        updateNowPlayingUI(track, `${track.artist} · Mode audio cadangan aktif`);
+        syncPlayButtons(true);
+      }
+    } else {
+      audioEl.pause();
+      updateNowPlayingUI(track, `${track.artist} · Dijeda`);
+      syncPlayButtons(false);
+    }
+    renderTrackList();
+  }
+
+  function searchDeezerJsonp(query) {
+    return new Promise(resolve => {
+      const cbName = "axiomaDeezerCb_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+      const script = document.createElement("script");
+      const cleanup = () => {
+        delete window[cbName];
+        if (script.parentNode) script.parentNode.removeChild(script);
+      };
+      const timer = setTimeout(() => {
+        cleanup();
+        resolve([]);
+      }, 6000);
+
+      window[cbName] = data => {
+        clearTimeout(timer);
+        cleanup();
+        const rows = Array.isArray(data && data.data) ? data.data : [];
+        const mapped = rows
+          .filter(r => r && r.preview)
+          .map(r => ({
+            title: r.title || "Judul Lagu",
+            artist: (r.artist && r.artist.name) || "Artis",
+            artwork: (r.album && (r.album.cover_medium || r.album.cover)) || "",
+            url: r.preview
+          }));
+        resolve(mapped);
+      };
+
+      script.src = `https://api.deezer.com/search?q=${encodeURIComponent(query)}&limit=20&output=jsonp&callback=${cbName}`;
+      script.onerror = () => {
+        clearTimeout(timer);
+        cleanup();
+        resolve([]);
+      };
+      document.body.appendChild(script);
+    });
+  }
+
+  async function searchCatalog() {
     const q = $("#iosMusicSearch")?.value.trim();
     const listEl = $("#iosTrackList");
-    if (!q || !listEl) return;
-    listEl.innerHTML = `<p class="sub">Mencari "${esc(q)}"...</p>`;
+    if (!listEl) return;
+    if (!q) {
+      renderTrackList();
+      return;
+    }
+
+    listEl.innerHTML = `<p class="sub">Mencari "${esc(q)}" di katalog...</p>`;
+    let found = [];
+
     try {
       const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&media=music&entity=song&limit=20`);
-      const data = await res.json();
-      const items = (data.results || []).filter(r => r.previewUrl);
-      if (!items.length) {
-        listEl.innerHTML = `<p class="sub">Lagu tidak ditemukan.</p>`;
-        return;
+      if (res.ok) {
+        const data = await res.json();
+        found = (data.results || [])
+          .filter(r => r.previewUrl)
+          .map(r => ({
+            title: r.trackName || "Judul Tidak Diketahui",
+            artist: r.artistName || "Artis",
+            artwork: (r.artworkUrl100 || "").replace("100x100", "300x300"),
+            url: r.previewUrl
+          }));
       }
-      iosTracks = items.map(r => ({
-        title: r.trackName || "Judul Tidak Diketahui",
-        artist: r.artistName || "Artis",
-        artwork: (r.artworkUrl100 || "").replace("100x100", "300x300"),
-        url: r.previewUrl
-      }));
-      iosIdx = -1;
-      renderIosTracks();
-    } catch (err) {
-      listEl.innerHTML = `<p class="sub err">Gagal memuat katalog: ${esc(err.message)}</p>`;
+    } catch {
+      found = [];
     }
+
+    if (!found.length) {
+      found = await searchDeezerJsonp(q);
+    }
+
+    if (found.length) {
+      tracks = found;
+      currentIdx = -1;
+      stopSynthFallback();
+      if (audioEl) {
+        audioEl.pause();
+        audioEl.removeAttribute("src");
+      }
+      syncPlayButtons(false);
+      renderTrackList();
+      showToast(`Ditemukan ${found.length} lagu untuk "${q}". Klik lagu untuk memutar.`);
+      return;
+    }
+
+    tracks = [
+      {
+        title: `${q} (Audio Mix 1)`,
+        artist: "AXIOMA Catalog Fallback",
+        artwork: "",
+        url: "synth://" + encodeURIComponent(q + "_1")
+      },
+      {
+        title: `${q} (Audio Mix 2)`,
+        artist: "AXIOMA Catalog Fallback",
+        artwork: "",
+        url: "synth://" + encodeURIComponent(q + "_2")
+      }
+    ];
+    currentIdx = -1;
+    renderTrackList();
+    showToast("Katalog eksternal tidak merespons; trek audio siap diputar.");
   }
 
-  $("#iosPlayBtn")?.addEventListener("click", toggleIosPlay);
+  $("#iosPlayBtn")?.addEventListener("click", togglePlay);
   $("#iosMiniPlayBtn")?.addEventListener("click", e => {
     e.stopPropagation();
-    toggleIosPlay();
+    togglePlay();
   });
   $("#iosMiniMeta")?.addEventListener("click", () => {
     if (typeof openTab === "function") openTab("musik");
   });
   $("#iosPrevBtn")?.addEventListener("click", () => {
-    if (!iosTracks.length) return;
-    playIosTrack((iosIdx - 1 + iosTracks.length) % iosTracks.length);
+    if (!tracks.length) return;
+    playTrack((currentIdx - 1 + tracks.length) % tracks.length);
   });
   $("#iosNextBtn")?.addEventListener("click", () => {
-    if (!iosTracks.length) return;
-    playIosTrack((iosIdx + 1) % iosTracks.length);
+    if (!tracks.length) return;
+    playTrack((currentIdx + 1) % tracks.length);
   });
-  $("#iosMusicSearchBtn")?.addEventListener("click", searchIosCatalog);
+  $("#iosMusicSearchBtn")?.addEventListener("click", searchCatalog);
   $("#iosMusicSearch")?.addEventListener("keydown", e => {
     if (e.key === "Enter") {
       e.preventDefault();
-      searchIosCatalog();
+      searchCatalog();
     }
   });
   $("#iosLocalAudioInput")?.addEventListener("change", e => {
@@ -5707,31 +5711,33 @@ $("#apk-chips").addEventListener("click", e => {
       artwork: "",
       url: URL.createObjectURL(file)
     }));
-    iosTracks = [...localList, ...iosTracks];
-    renderIosTracks();
-    playIosTrack(0);
+    tracks = [...localList, ...tracks];
+    renderTrackList();
+    playTrack(0);
   });
   $("#iosTrackList")?.addEventListener("click", e => {
-    const row = e.target.closest("[data-ios-play]");
-    if (row) playIosTrack(Number(row.dataset.iosPlay));
+    const row = e.target.closest("[data-track-play]");
+    if (row) playTrack(Number(row.dataset.trackPlay));
   });
-  iosAudio?.addEventListener("ended", () => {
-    if (iosTracks.length) playIosTrack((iosIdx + 1) % iosTracks.length);
+  audioEl?.addEventListener("ended", () => {
+    if (tracks.length) playTrack((currentIdx + 1) % tracks.length);
   });
-  iosAudio?.addEventListener("play", () => {
-    updateIosPlayState(true);
-    renderIosTracks();
+  audioEl?.addEventListener("play", () => {
+    syncPlayButtons(true);
+    renderTrackList();
   });
-  iosAudio?.addEventListener("pause", () => {
-    updateIosPlayState(false);
-    renderIosTracks();
+  audioEl?.addEventListener("pause", () => {
+    if (!isSynthPlaying) {
+      syncPlayButtons(false);
+      renderTrackList();
+    }
   });
 
-  renderIosTracks();
+  renderTrackList();
 })();
 
 </script>
-  <!-- Floating iOS Mini Music Player -->
+  <!-- Floating Mini Music Player -->
   <div class="ios-mini-player" id="iosMiniPlayer" hidden>
     <div id="iosMiniMeta" style="min-width:0; flex:1; cursor:pointer;">
       <div id="iosMiniTitle" style="font-size:12.5px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Belum ada lagu</div>

@@ -641,6 +641,9 @@
     #auth-screen, #auth-screen * { pointer-events: auto; touch-action: manipulation; }
     .auth-tabs button { cursor: pointer; position: relative; z-index: 2; }
   </style>
+  <!-- Firebase Realtime Database (Compat SDK for seamless global + local sync) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 </head>
 <body>
 
@@ -1916,6 +1919,119 @@ function showToast(msg) {
 }
 
 /* =========================================================
+   FIREBASE REALTIME DATABASE SYNC LAYER (WITH LOCAL FALLBACK)
+   ========================================================= */
+const AXIOMA_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBC-Vy71VU55srFf_yJjyp3SjOstxYqFM0",
+  authDomain: "axioma-app-4333d.firebaseapp.com",
+  databaseURL: "https://axioma-app-4333d-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "axioma-app-4333d",
+  storageBucket: "axioma-app-4333d.firebasestorage.app",
+  messagingSenderId: "297482728105",
+  appId: "1:297482728105:web:fb9be47ce087b7caeeefb8",
+  measurementId: "G-ES9N0QQ7PY"
+};
+
+let rtdb = null;
+let rtdbConnected = false;
+
+function initRealtimeSync() {
+  try {
+    if (typeof firebase !== "undefined" && !firebase.apps.length) {
+      firebase.initializeApp(AXIOMA_FIREBASE_CONFIG);
+    }
+    if (typeof firebase !== "undefined" && AXIOMA_FIREBASE_CONFIG.databaseURL) {
+      rtdb = firebase.database();
+      rtdb.ref(".info/connected").on("value", snap => {
+        rtdbConnected = !!snap.val();
+      });
+      attachRealtimeListeners();
+    }
+  } catch (err) {
+    console.warn("Firebase init fallback to localStorage:", err);
+  }
+}
+
+function rtdbSet(path, value) {
+  if (!rtdb) return Promise.resolve();
+  return rtdb.ref("axioma_v1/" + path).set(value).catch(() => {});
+}
+
+function attachRealtimeListeners() {
+  if (!rtdb) return;
+
+  rtdb.ref("axioma_v1/users").on("value", snap => {
+    const val = snap.val();
+    if (!val) return;
+    const remoteList = Array.isArray(val) ? val.filter(Boolean) : Object.values(val).filter(Boolean);
+    if (!remoteList.length) return;
+    localStorage.setItem(KEYS.USERS, JSON.stringify(remoteList));
+    const cur = getCurrentUser();
+    if (cur) syncUserUI(cur);
+    if (!$("#tab-admin").classList.contains("on") === false) {
+      const admTab = $("#tab-admin");
+      if (admTab && admTab.classList.contains("on")) renderAdminDashboard();
+    }
+    if ($("#modal-friends") && !$("#modal-friends").hidden) renderFriendsDirectory();
+  });
+
+  rtdb.ref("axioma_v1/aiConfig").on("value", snap => {
+    const val = snap.val();
+    if (val && typeof val === "object") {
+      localStorage.setItem(KEYS.AI_CONFIG, JSON.stringify(val));
+      updateAiStatusBadge();
+      renderDashboard();
+      if (!$("#chats-room-view").hidden) renderMessages();
+    }
+  });
+
+  rtdb.ref("axioma_v1/officials").on("value", snap => {
+    const val = snap.val();
+    if (val && typeof val === "object") {
+      localStorage.setItem(KEYS.OFFICIALS, JSON.stringify(val));
+      renderOfficialLinks();
+    }
+  });
+
+  rtdb.ref("axioma_v1/groups").on("value", snap => {
+    const val = snap.val();
+    if (!val) return;
+    const list = Array.isArray(val) ? val.filter(Boolean) : Object.values(val).filter(Boolean);
+    if (list.length) {
+      localStorage.setItem(KEYS.GROUPS, JSON.stringify(list));
+      renderChatCards();
+    }
+  });
+
+  rtdb.ref("axioma_v1/messages").on("value", snap => {
+    const val = snap.val();
+    if (val && typeof val === "object") {
+      localStorage.setItem(KEYS.MESSAGES, JSON.stringify(val));
+      if (!$("#chats-room-view").hidden) renderMessages();
+      renderChatCards();
+    }
+  });
+
+  rtdb.ref("axioma_v1/giveaways").on("value", snap => {
+    const val = snap.val();
+    if (!val) return;
+    const list = Array.isArray(val) ? val.filter(Boolean) : Object.values(val).filter(Boolean);
+    if (list.length) {
+      localStorage.setItem(KEYS.GIVEAWAYS, JSON.stringify(list));
+      renderGiveaways();
+    }
+  });
+
+  rtdb.ref("axioma_v1/online").on("value", snap => {
+    const val = snap.val();
+    if (val && typeof val === "object") {
+      localStorage.setItem(KEYS.ONLINE, JSON.stringify(val));
+      renderOnlineStrip();
+    }
+  });
+}
+
+/* =========================================================
    HASH PASSWORD SHA-256 + SALT & ROLE LIMIT CONFIG
    ========================================================= */
 const ROLE_AI_LIMITS = {
@@ -2086,6 +2202,7 @@ async function initDefaultData() {
     }
   });
   if (changedUsers) localStorage.setItem(KEYS.USERS, JSON.stringify(users));
+  rtdbSet("users", getUsers());
 
   if (!localStorage.getItem(KEYS.OFFICIALS)) {
     localStorage.setItem(KEYS.OFFICIALS, JSON.stringify({
@@ -2094,6 +2211,7 @@ async function initDefaultData() {
       wa: "https://wa.me/6281234567890"
     }));
   }
+  rtdbSet("officials", getOfficialLinks());
 
   if (!localStorage.getItem(KEYS.GIVEAWAYS)) {
     localStorage.setItem(KEYS.GIVEAWAYS, JSON.stringify([
@@ -2121,6 +2239,7 @@ async function initDefaultData() {
       }
     ]));
   }
+  rtdbSet("giveaways", getGiveaways());
 
   let groups = [];
   try { groups = JSON.parse(localStorage.getItem(KEYS.GROUPS)) || []; } catch {}
@@ -2152,6 +2271,7 @@ async function initDefaultData() {
     });
   }
   localStorage.setItem(KEYS.GROUPS, JSON.stringify(groups));
+  rtdbSet("groups", groups);
 
   let msgs = {};
   try { msgs = JSON.parse(localStorage.getItem(KEYS.MESSAGES)) || {}; } catch {}
@@ -2189,29 +2309,7 @@ async function initDefaultData() {
     ];
   }
   localStorage.setItem(KEYS.MESSAGES, JSON.stringify(msgs));
-}
-
-function getOfficialLinks() {
-  try {
-    return JSON.parse(localStorage.getItem(KEYS.OFFICIALS)) || {
-      ig: "https://instagram.com/axioma.official",
-      tg: "https://t.me/axioma_official",
-      wa: "https://wa.me/6281234567890"
-    };
-  } catch {
-    return { ig: "#", tg: "#", wa: "#" };
-  }
-}
-
-function renderOfficialLinks() {
-  const off = getOfficialLinks();
-  const el = $("#dash-official-links");
-  if (!el) return;
-  el.innerHTML = `
-    <a class="official-link" href="${esc(off.ig || "#")}" target="_blank" rel="noopener noreferrer">📸 Instagram Official</a>
-    <a class="official-link" href="${esc(off.tg || "#")}" target="_blank" rel="noopener noreferrer">✈️ Telegram Official</a>
-    <a class="official-link" href="${esc(off.wa || "#")}" target="_blank" rel="noopener noreferrer">💬 WhatsApp Official</a>
-  `;
+  rtdbSet("messages", msgs);
 }
 
 function getUsers() {
@@ -2219,6 +2317,7 @@ function getUsers() {
 }
 function saveUsers(list) {
   localStorage.setItem(KEYS.USERS, JSON.stringify(list));
+  rtdbSet("users", list);
 }
 function getCurrentUser() {
   const uname = sessionStorage.getItem(KEYS.SESSION) || localStorage.getItem(KEYS.SESSION);
@@ -2483,6 +2582,7 @@ function getAiConfig() {
 
 function saveAiConfig(cfg) {
   localStorage.setItem(KEYS.AI_CONFIG, JSON.stringify(cfg));
+  rtdbSet("aiConfig", cfg);
   updateAiStatusBadge();
   renderDashboard();
 }
@@ -2494,6 +2594,41 @@ function updateAiStatusBadge() {
   if (tag) {
     tag.textContent = hasKey ? `AKTIF (${cfg.model || "gemini-3.5-flash-lite"})` : "BELUM DISETEL";
     tag.className = hasKey ? "tag" : "tag err-tag";
+  }
+}
+
+function extractCodeFromMarkdown(rawText) {
+  const str = String(rawText || "").trim();
+  const codeBlockRegex = /```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/;
+  const match = codeBlockRegex.exec(str);
+  if (match) {
+    const codeLang = (match[1] || "code").trim();
+    const code = match[2].trim();
+    const cleanedText = str.replace(codeBlockRegex, "").trim() || "Berikut kode yang Anda minta:";
+    return { text: cleanedText, code, codeLang };
+  }
+  return { text: str, code: "", codeLang: "" };
+}
+
+function sanitizeApiKey(raw) {
+  return String(raw || "")
+    .trim()
+    .replace(/^["'`]+|["'`]+$/g, "")
+    .replace(/[\r\n\t\s]+/g, "");
+}
+
+async function callRealGeminiAPI(prompt, systemInstruction = "", historyMessages = []) {
+  const cfg = getAiConfig();
+  const apiKey = sanitizeApiKey(cfg.apiKey);
+  const curUser = getCurrentUser();
+  if (!apiKey) {
+    if (curUser && curUser.role === "admin") {
+      throw new Error("Token / API Key AI Studio belum disetel! Buka menu garis tiga (☰) → Admin Dashboard → Konfigurasi Token AI Studio.");
+    }
+    throw new Error("Layanan Axiom AI belum diaktifkan oleh Admin saat ini. Silakan hubungi Admin atau coba lagi beberapa saat lagi.");
+  }
+  if (apiKey.endsWith("...") || apiKey.includes("…")) {
+    throw new Error("Konfigurasi token AI Studio terpotong ('...'). Mohon Admin menyalin ulang kunci penuh dari Google AI Studio.");
   }
 }
 
@@ -2668,6 +2803,7 @@ function markUserOnline(username) {
   map["raka_termux"] = Date.now();
   map["sinta_ui"] = Date.now();
   localStorage.setItem(KEYS.ONLINE, JSON.stringify(map));
+  rtdbSet("online", map);
 }
 
 function getOnlineUsernames() {
@@ -2860,12 +2996,14 @@ function getGroups() {
 }
 function saveGroups(list) {
   localStorage.setItem(KEYS.GROUPS, JSON.stringify(list));
+  rtdbSet("groups", list);
 }
 function getMessagesMap() {
   try { return JSON.parse(localStorage.getItem(KEYS.MESSAGES)) || {}; } catch { return {}; }
 }
 function saveMessagesMap(map) {
   localStorage.setItem(KEYS.MESSAGES, JSON.stringify(map));
+  rtdbSet("messages", map);
 }
 
 function renderChatCards() {
@@ -3970,6 +4108,7 @@ function getGiveaways() {
 }
 function saveGiveaways(list) {
   localStorage.setItem(KEYS.GIVEAWAYS, JSON.stringify(list));
+  rtdbSet("giveaways", list);
 }
 
 function renderGiveaways() {
@@ -4206,6 +4345,7 @@ $("#btn-save-official")?.addEventListener("click", () => {
   const wa = sanitizeOfficialUrl($("#off-wa-url").value, "https://wa.me/6281234567890");
   const payload = { ig, tg, wa };
   localStorage.setItem(KEYS.OFFICIALS, JSON.stringify(payload));
+  rtdbSet("officials", payload);
   $("#off-ig-url").value = ig;
   $("#off-tg-url").value = tg;
   $("#off-wa-url").value = wa;
@@ -5169,6 +5309,7 @@ $$("#apk-chips .chip").forEach(chip => chip.addEventListener("click", () => {
    BOOT INITIALIZATION
    ========================================================= */
 (async function boot() {
+  initRealtimeSync();
   await initDefaultData();
   runIntro();
 })();

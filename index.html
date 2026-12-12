@@ -447,14 +447,13 @@
     max-height: 410px;
   }
   .msg {
-    width: 100%; max-width: 100%; align-self: stretch;
-    padding: 10px 12px; border-radius: 12px;
+    max-width: 88%; padding: 10px 12px; border-radius: 12px;
     border: 2px solid var(--ink); background: var(--white);
-    box-shadow: 3px 3px 0 var(--ink);
+    box-shadow: 3px 3px 0 var(--ink); align-self: flex-start;
   }
-  .msg.mine { align-self: stretch; background: var(--green-soft); }
-  .msg.ai-msg { align-self: stretch; background: #eef4fa; max-width: 100%; }
-  .msg.announcement { align-self: stretch; max-width: 100%; background: var(--amber-soft); }
+  .msg.mine { align-self: flex-end; background: var(--green-soft); }
+  .msg.ai-msg { background: #eef4fa; max-width: 92%; }
+  .msg.announcement { max-width: 96%; align-self: center; background: var(--amber-soft); }
   .msg-head {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
     margin-bottom: 4px; font-size: 11px; font-family: var(--mono);
@@ -466,7 +465,6 @@
   }
   .msg-body { font-size: 13.5px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
 
-  /* Blok Kode dalam Chat dengan Header & Tombol Salin Kode */
   .code-block-box {
     margin-top: 8px;
     border: 2px solid var(--ink);
@@ -737,7 +735,6 @@
   #auth-screen, #auth-screen * { pointer-events: auto; touch-action: manipulation; }
   .auth-tabs button { cursor: pointer; position: relative; z-index: 2; }
 </style>
-<!-- Firebase Realtime Database (Compat SDK for seamless global + local sync) -->
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 </head>
@@ -771,7 +768,6 @@
       <button id="auth-tab-reg" type="button" role="tab" aria-selected="false">Daftar Baru</button>
     </div>
 
-    <!-- Form Login -->
     <form id="form-login">
       <div class="field">
         <label for="login-user">USERNAME</label>
@@ -785,7 +781,6 @@
       <button class="primary" type="submit" style="width:100%">Masuk ke Dashboard</button>
     </form>
 
-    <!-- Form Register -->
     <form id="form-reg" hidden>
       <div class="field">
         <label for="reg-name">NAMA TAMPILAN</label>
@@ -808,7 +803,6 @@
 <!-- 3. MAIN APPLICATION SHELL -->
 <div id="app-shell" hidden>
 
-  <!-- Header Terpusat -->
   <header class="top">
     <div class="top-inner">
       <div class="top-left">
@@ -834,7 +828,6 @@
     </div>
   </header>
 
-  <!-- Backdrop & Slide-out Drawer Menu -->
   <div class="drawer-backdrop" id="drawer-backdrop"></div>
   <aside class="drawer" id="nav-drawer" aria-label="Menu Utama">
     <div class="drawer-head">
@@ -910,9 +903,7 @@
 
   <main>
 
-    <!-- =====================================================
-         TAB 1: DASHBOARD UTAMA & DAILY CHECK-IN 7 HARI
-         ===================================================== -->
+    <!-- TAB 1: DASHBOARD UTAMA & DAILY CHECK-IN 7 HARI -->
     <section class="tab on" id="tab-dashboard">
       <div class="hero-banner">
         <div>
@@ -926,7 +917,6 @@
         </div>
       </div>
 
-      <!-- KARTU DAILY CHECK-IN 7 HARI -->
       <div class="box stack" style="margin-bottom:14px;">
         <div class="stack-head">
           <div>
@@ -944,10 +934,8 @@
         </div>
       </div>
 
-      <!-- RINGKASAN STATISTIK AKUN -->
       <div class="stat-grid" id="dash-stats-grid"></div>
 
-      <!-- OFFICIAL ACCOUNT RESMI AXIOMA -->
       <div class="box stack" style="margin-bottom:14px;">
         <div class="stack-head">
           <h3>📣 Official Account AXIOMA</h3>
@@ -957,7 +945,6 @@
         <div class="official-bar" id="dash-official-links"></div>
       </div>
 
-      <!-- PINTASAN CEPAT FITUR -->
       <div class="quick-grid">
         <button class="quick-card" data-jump-tab="chat">
           <b>💬 Chats &amp; Axiom AI</b>
@@ -994,12 +981,9 @@
       </div>
     </section>
 
-    <!-- =====================================================
-         TAB 2: CHATS KOMUNITAS & AXIOM AI
-         ===================================================== -->
+    <!-- TAB 2: CHATS KOMUNITAS & AXIOM AI -->
     <section class="tab" id="tab-chat">
 
-      <!-- Tampilan Daftar Obrolan -->
       <div id="chats-list-view">
         <div class="chats-topbar">
           <h1>Chats</h1>
@@ -1022,7 +1006,6 @@
         <div class="chat-cards-list" id="chat-cards-list"></div>
       </div>
 
-      <!-- Tampilan Ruang Obrolan Aktif -->
       <div id="chats-room-view" class="chat-room-view" hidden>
         <canvas id="chat-3d-bg"></canvas>
 
@@ -1084,9 +1067,7 @@
 
     </section>
 
-    <!-- =====================================================
-         TAB SHOP: TOKO ROLE VIP & POIN / KUOTA
-         ===================================================== -->
+    <!-- TAB SHOP -->
     <section class="tab" id="tab-shop">
       <div class="hero-banner" style="background:var(--amber-soft);">
         <div>
@@ -1103,9 +1084,7 @@
       <div class="shop-grid" id="shop-items-grid"></div>
     </section>
 
-    <!-- =====================================================
-         TAB GIVEAWAY: UNDIAN POIN AXC & ROLE VIP
-         ===================================================== -->
+    <!-- TAB GIVEAWAY -->
     <section class="tab" id="tab-giveaway">
       <h1 class="h">🎉 Giveaway AXIOMA</h1>
       <p class="sub">Ikuti giveaway resmi berhadiah <b>Poin AXC</b> atau <b>Role VIP</b>. Role Admin tidak masuk dalam daftar giveaway publik.</p>
@@ -1132,9 +1111,7 @@
       <div class="list" id="giveaway-list"></div>
     </section>
 
-    <!-- =====================================================
-         TAB 3: NETWORK RECON (CEK IP, PORT & INFO MITIGASI DDOS)
-         ===================================================== -->
+    <!-- TAB 3: NETWORK RECON -->
     <section class="tab" id="tab-recon">
       <h1 class="h">Network Recon — Cek IP, Port &amp; Info DDoS</h1>
       <p class="sub">Masukkan URL atau nama domain website untuk mendeteksi alamat IP (DNS-over-HTTPS), ASN/ISP, profil port layanan, serta mempelajari arsitektur perlindungan DDoS.</p>
@@ -1175,7 +1152,6 @@
         </div>
       </div>
 
-      <!-- PUSAT EDUKASI & INFORMASI MITIGASI DDOS -->
       <div class="box stack" style="margin-bottom:14px;">
         <div class="stack-head">
           <h3>🛡️ Pusat Informasi &amp; Arsitektur Mitigasi DDoS</h3>
@@ -1201,7 +1177,6 @@
           </div>
         </div>
 
-        <!-- Kalkulator Kapasitas Ketahanan Server -->
         <div style="background:var(--paper); border:2px solid var(--ink); border-radius:10px; padding:12px; margin-top:4px;">
           <b style="font-size:12.5px; font-family:var(--mono); display:block; margin-bottom:8px;">📊 SIMULATOR KALKULATOR KAPASITAS SERVER &amp; RATE LIMIT</b>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
@@ -1233,9 +1208,7 @@ limit_req zone=axioma_limit burst=30 nodelay;</pre>
       </div>
     </section>
 
-    <!-- =====================================================
-         TAB 4: WEB TERMINAL INTERAKTIF
-         ===================================================== -->
+    <!-- TAB 4: WEB TERMINAL INTERAKTIF -->
     <section class="tab" id="tab-terminal">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
         <div>
@@ -1258,9 +1231,7 @@ limit_req zone=axioma_limit burst=30 nodelay;</pre>
       </div>
     </section>
 
-    <!-- =====================================================
-         TAB 5: SECURITY ENCODER / DECODER & HASH GENERATOR
-         ===================================================== -->
+    <!-- TAB 5: SECURITY ENCODER / DECODER & HASH GENERATOR -->
     <section class="tab" id="tab-security">
       <h1 class="h">Encoder, Hash &amp; JWT Inspector</h1>
       <p class="sub">Alat bantu developer untuk konversi Base64, Hex, URL encoding, inspeksi payload JWT, dan pembuatan hash SHA-256.</p>
@@ -1302,9 +1273,7 @@ limit_req zone=axioma_limit burst=30 nodelay;</pre>
       </div>
     </section>
 
-    <!-- =====================================================
-         TAB 6: JELAJAH REPO GITHUB
-         ===================================================== -->
+    <!-- TAB 6: JELAJAH REPO GITHUB -->
     <section class="tab" id="tab-jelajah">
       <h1 class="h">Jelajah repo</h1>
       <p class="sub">Cari repositori publik di GitHub. Cara pasangnya dideteksi otomatis untuk Termux.</p>
@@ -1347,9 +1316,7 @@ limit_req zone=axioma_limit burst=30 nodelay;</pre>
       </div>
     </section>
 
-    <!-- =====================================================
-         TAB 7: BELAJAR TERMUX
-         ===================================================== -->
+    <!-- TAB 7: BELAJAR TERMUX -->
     <section class="tab" id="tab-belajar">
       <h1 class="h">Jalur Termux</h1>
       <p class="sub">Kerjakan dari atas ke bawah. Progres tersimpan di browser ini.</p>
@@ -1360,9 +1327,7 @@ limit_req zone=axioma_limit burst=30 nodelay;</pre>
       <div class="list" id="lesson-list"></div>
     </section>
 
-    <!-- =====================================================
-         TAB 8: CATATAN LOKAL
-         ===================================================== -->
+    <!-- TAB 8: CATATAN LOKAL -->
     <section class="tab" id="tab-catatan">
       <h1 class="h">Catatan</h1>
       <p class="sub">Tulis temuan atau perintah yang ingin diingat. Disimpan di browser ini.</p>
@@ -1373,9 +1338,7 @@ limit_req zone=axioma_limit burst=30 nodelay;</pre>
       <div class="list" id="note-list"></div>
     </section>
 
-    <!-- =====================================================
-         TAB 9: GUDANG APLIKASI
-         ===================================================== -->
+    <!-- TAB 9: GUDANG APLIKASI -->
     <section class="tab" id="tab-gudang">
       <h1 class="h">Gudang aplikasi</h1>
       <p class="sub">Hanya tautan ke halaman resmi. Tidak ada berkas APK yang disimpan di sini.</p>
@@ -1390,14 +1353,11 @@ limit_req zone=axioma_limit burst=30 nodelay;</pre>
       <div class="list" id="apk-list"></div>
     </section>
 
-    <!-- =====================================================
-         TAB 10: ADMIN DASHBOARD
-         ===================================================== -->
+    <!-- TAB 10: ADMIN DASHBOARD -->
     <section class="tab" id="tab-admin">
       <h1 class="h">Admin Dashboard</h1>
       <p class="sub">Panel kendali Token AI Studio, Broadcast resmi, pengaturan Official Account (khusus Owner), manajemen pengguna, dan katalog aplikasi.</p>
 
-      <!-- KEAMANAN VERCEL & IDENTITAS ROLE OWNER VS ADMIN KEDUA -->
       <div class="box stack" style="margin-bottom:14px; background:var(--amber-soft);">
         <div class="stack-head">
           <h3>🔐 Keamanan Akun di Vercel &amp; Hak Akses Owner</h3>
@@ -1412,7 +1372,6 @@ limit_req zone=axioma_limit burst=30 nodelay;</pre>
         </div>
       </div>
 
-      <!-- PENGATURAN OFFICIAL ACCOUNT (KHUSUS OWNER) -->
       <div class="box stack" style="margin-bottom:14px;">
         <div class="stack-head">
           <h3>📱 Official Account (Instagram, Telegram, WhatsApp)</h3>
@@ -1440,7 +1399,6 @@ limit_req zone=axioma_limit burst=30 nodelay;</pre>
 
       <div class="stat-grid" id="admin-stats"></div>
 
-      <!-- PANEL KONFIGURASI TOKEN / API KEY AI STUDIO -->
       <div class="box stack" style="margin-bottom:14px; background:#f8fbf8;">
         <div class="stack-head">
           <h3>🔑 Konfigurasi Token / API Key AI Studio</h3>
@@ -1489,7 +1447,6 @@ limit_req zone=axioma_limit burst=30 nodelay;</pre>
         </div>
       </div>
 
-      <!-- Broadcast ke AXIOMA Dev Updates -->
       <div class="box stack" style="margin-bottom:14px;">
         <div class="stack-head">
           <h3>📢 Broadcast Resmi ke "AXIOMA Dev Updates"</h3>
@@ -1502,7 +1459,6 @@ limit_req zone=axioma_limit burst=30 nodelay;</pre>
         </div>
       </div>
 
-      <!-- Manajemen Pengguna -->
       <div class="box stack" style="margin-bottom:14px;">
         <div class="stack-head">
           <h3>👥 Manajemen Pengguna &amp; Role</h3>
@@ -1511,7 +1467,6 @@ limit_req zone=axioma_limit burst=30 nodelay;</pre>
         <div class="list" id="admin-user-list" style="margin-top:0;"></div>
       </div>
 
-      <!-- Moderasi Grup -->
       <div class="box stack" style="margin-bottom:14px;">
         <div class="stack-head">
           <h3>💬 Moderasi Grup Obrolan</h3>
@@ -1520,7 +1475,6 @@ limit_req zone=axioma_limit burst=30 nodelay;</pre>
         <div class="list" id="admin-group-list" style="margin-top:0;"></div>
       </div>
 
-      <!-- Tambah Gudang Aplikasi -->
       <div class="box stack">
         <div class="stack-head">
           <h3>📦 Tambah Tautan ke Gudang Aplikasi</h3>
@@ -1671,7 +1625,6 @@ limit_req zone=axioma_limit burst=30 nodelay;</pre>
   </div>
 </div>
 
-<!-- TOAST NOTIFICATION -->
 <div id="toast"></div>
 
 <!-- LOGIKA DETEKSI REPO GITHUB & PARSER TERMUX -->
@@ -2062,9 +2015,6 @@ function showToast(msg) {
   el._t = setTimeout(() => el.classList.remove("show"), 2800);
 }
 
-/* =========================================================
-   FIREBASE REALTIME DATABASE SYNC LAYER (WITH LOCAL FALLBACK)
-   ========================================================= */
 const AXIOMA_FIREBASE_CONFIG = {
   apiKey: "AIzaSyBC-Vy71VU55srFf_yJjyp3SjOstxYqFM0",
   authDomain: "axioma-app-4333d.firebaseapp.com",
@@ -2148,12 +2098,7 @@ function attachRealtimeListeners() {
   rtdb.ref("axioma_v1/messages").on("value", snap => {
     const val = snap.val();
     if (val && typeof val === "object") {
-      const localMap = getMessagesMap();
-      const merged = { ...val };
-      Object.keys(localMap).forEach(k => {
-        if (k.startsWith("grp_axiom_ai__")) merged[k] = localMap[k];
-      });
-      localStorage.setItem(KEYS.MESSAGES, JSON.stringify(merged));
+      localStorage.setItem(KEYS.MESSAGES, JSON.stringify(val));
       if (!$("#chats-room-view").hidden) renderMessages();
       renderChatCards();
     }
@@ -2178,9 +2123,6 @@ function attachRealtimeListeners() {
   });
 }
 
-/* =========================================================
-   HASH PASSWORD SHA-256 + SALT & ROLE LIMIT CONFIG
-   ========================================================= */
 const ROLE_AI_LIMITS = {
   member: 10,
   vip: 60,
@@ -2255,9 +2197,6 @@ function runIntro() {
   }, 240);
 }
 
-/* =========================================================
-   2. SISTEM AUTENTIKASI & STORAGE KEYS AXIOMA
-   ========================================================= */
 const KEYS = {
   USERS: "axioma_users_v3",
   SESSION: "axioma_session_v3",
@@ -2439,13 +2378,13 @@ async function initDefaultData() {
       }
     ];
   }
-  if (!msgs["grp_axiom_ai"]) {
+  if (!msgs["grp_axiom_ai"] || (msgs["grp_axiom_ai"].length === 1 && msgs["grp_axiom_ai"][0].id === "m_ai_1")) {
     msgs["grp_axiom_ai"] = [
       {
         id: "m_ai_1",
         sender: "axiom_ai",
         senderName: "Axiom AI",
-        text: "Halo! Saya Axiom AI yang terhubung ke Google AI Studio. Minta saya membuatkan kode HTML, skrip Python/Node.js, atau solusi jaringan & Termux apa pun!",
+        text: "Maaf ya, fitur AI-nya belum dihidupkan sama admin nih. Coba hubungi admin dulu biar diaktifkan ya!",
         code: "",
         codeLang: "",
         isAi: true,
@@ -2671,7 +2610,7 @@ function renderDashboard() {
     <div class="stat-card"><small>POIN AXIOMA</small><b>${user.points || 0} AXC</b></div>
     <div class="stat-card"><small>LIMIT AI HARI INI</small><b style="font-size:17px;">${user.role === "admin" ? "UNLIMITED" : `${aiQuota.remaining}/${aiQuota.maxQuota}`}</b></div>
     <div class="stat-card"><small>KUOTA RECON</small><b>${user.role === "admin" ? "∞" : (user.reconQuota ?? 10)}</b></div>
-    <div class="stat-card"><small>STATUS AXIOM AI</small><b style="font-size:15px; color:${aiActive ? "var(--green)" : "var(--warn)"};">${aiActive ? "AKTIF" : "BELUM SET"}</b></div>
+    <div class="stat-card"><small>STATUS AXIOM AI</small><b style="font-size:15px; color:${aiActive ? "var(--green)" : "var(--warn)"};">${aiActive ? "AKTIF" : "AI BELUM AKTIF"}</b></div>
   `;
 
   $("#recon-quota-tag").textContent = `Kuota Recon: ${user.role === "admin" ? "∞" : (user.reconQuota ?? 10)}`;
@@ -2739,7 +2678,7 @@ function updateAiStatusBadge() {
   const hasKey = !!(cfg.apiKey && cfg.apiKey.trim().length > 6);
   const tag = $("#adm-ai-status-tag");
   if (tag) {
-    tag.textContent = hasKey ? `AKTIF (${cfg.model || "gemini-3.5-flash-lite"})` : "BELUM DISETEL";
+    tag.textContent = hasKey ? `AKTIF (${cfg.model || "gemini-3.5-flash-lite"})` : "AI BELUM AKTIF";
     tag.className = hasKey ? "tag" : "tag err-tag";
   }
 }
@@ -2767,12 +2706,8 @@ function sanitizeApiKey(raw) {
 async function callRealGeminiAPI(prompt, systemInstruction = "", historyMessages = []) {
   const cfg = getAiConfig();
   const apiKey = sanitizeApiKey(cfg.apiKey);
-  const curUser = getCurrentUser();
   if (!apiKey) {
-    if (curUser && curUser.role === "admin") {
-      throw new Error("Token / API Key AI Studio belum disetel! Buka menu garis tiga (☰) → Admin Dashboard → Konfigurasi Token AI Studio.");
-    }
-    throw new Error("Layanan Axiom AI belum diaktifkan oleh Admin saat ini. Silakan hubungi Admin atau coba lagi beberapa saat lagi.");
+    throw new Error("Maaf ya, fitur AI-nya belum dihidupkan sama admin nih. Coba hubungi admin dulu biar diaktifkan ya!");
   }
   if (apiKey.endsWith("...") || apiKey.includes("…")) {
     throw new Error("Token terpotong (mengandung '...'). Salin ulang kunci penuh dari Google AI Studio menggunakan tombol Copy.");
@@ -2786,7 +2721,6 @@ async function callRealGeminiAPI(prompt, systemInstruction = "", historyMessages
     if (!m.text) return;
     const role = m.isAi ? "model" : "user";
     const partText = m.text + (m.code ? `\n\`\`\`${m.codeLang || ""}\n${m.code}\n\`\`\`` : "");
-    // Merge consecutive same-role turns so the final turn is always "user"
     if (contents.length && contents[contents.length - 1].role === role) {
       contents[contents.length - 1].parts[0].text += "\n" + partText;
     } else {
@@ -2921,7 +2855,7 @@ $("#drawer-edit-3d").addEventListener("click", () => {
 });
 
 /* =========================================================
-   6. STATUS ONLINE & ADD TEMAN (BERDASARKAN NAMA / USERNAME)
+   6. STATUS ONLINE & ADD TEMAN
    ========================================================= */
 function markUserOnline(username) {
   let map = {};
@@ -3112,7 +3046,7 @@ $("#friends-directory-list").addEventListener("click", e => {
 });
 
 /* =========================================================
-   7. CHATS LIST & CONVERSATION VIEW (REAL AXIOM AI + COPY CODE)
+   7. CHATS LIST & CONVERSATION VIEW
    ========================================================= */
 let activeRoomId = "grp_info_update";
 let replyingTo = null;
@@ -3128,47 +3062,9 @@ function saveGroups(list) {
 function getMessagesMap() {
   try { return JSON.parse(localStorage.getItem(KEYS.MESSAGES)) || {}; } catch { return {}; }
 }
-function getAiRoomKey(username) {
-  const clean = String(username || "guest").toLowerCase().replace(/[^a-z0-9_-]/g, "_");
-  return `grp_axiom_ai__${clean}`;
-}
-
-function getRoomStorageKey(roomId, username) {
-  if (roomId === "grp_axiom_ai" || String(roomId || "").startsWith("grp_axiom_ai__")) {
-    return getAiRoomKey(username || getCurrentUser()?.username);
-  }
-  return roomId;
-}
-
-function ensureUserAiHistory(msgsMap, username) {
-  const aiKey = getAiRoomKey(username);
-  if (!Array.isArray(msgsMap[aiKey]) || !msgsMap[aiKey].length) {
-    const seed = Array.isArray(msgsMap["grp_axiom_ai"]) && msgsMap["grp_axiom_ai"].length
-      ? msgsMap["grp_axiom_ai"]
-      : [{
-          id: "m_ai_1",
-          sender: "axiom_ai",
-          senderName: "Axiom AI",
-          text: "Halo! Saya Axiom AI yang terhubung ke Google AI Studio. Minta saya membuatkan kode HTML, skrip Python/Node.js, atau solusi jaringan & Termux apa pun!",
-          code: "",
-          codeLang: "",
-          isAi: true,
-          replyTo: null,
-          reactions: {},
-          at: new Date().toISOString()
-        }];
-    msgsMap[aiKey] = JSON.parse(JSON.stringify(seed));
-  }
-  return aiKey;
-}
-
 function saveMessagesMap(map) {
   localStorage.setItem(KEYS.MESSAGES, JSON.stringify(map));
-  const sharedOnly = {};
-  Object.keys(map || {}).forEach(k => {
-    if (!k.startsWith("grp_axiom_ai__")) sharedOnly[k] = map[k];
-  });
-  rtdbSet("messages", sharedOnly);
+  rtdbSet("messages", map);
 }
 
 function renderChatCards() {
@@ -3190,8 +3086,7 @@ function renderChatCards() {
   });
 
   $("#chat-cards-list").innerHTML = visibleRooms.map(g => {
-    const lookupId = g.type === "ai" ? ensureUserAiHistory(msgsMap, me.username) : g.id;
-    const list = msgsMap[lookupId] || [];
+    const list = msgsMap[g.id] || [];
     const last = list[list.length - 1];
     let title = g.name;
     let subtitle = last ? last.text : g.desc;
@@ -3291,9 +3186,6 @@ function renderMessageContentWithFences(rawText, msgId) {
   return html || `<div class="msg-body">${esc(str)}</div>`;
 }
 
-/* =========================================================
-   AUTH TAB SWITCHER (MOBILE TOUCH + CLICK SAFE)
-   ========================================================= */
 function switchAuthMode(mode) {
   const isRegister = mode === "register";
   const loginTab = $("#auth-tab-login");
@@ -3524,7 +3416,7 @@ function renderMessages() {
     aiBadge.hidden = false;
     quotaBadge.hidden = false;
     const ok = !!(aiCfg.apiKey && aiCfg.apiKey.trim().length > 6);
-    aiBadge.textContent = ok ? aiCfg.model : "NO API KEY";
+    aiBadge.textContent = ok ? aiCfg.model : "AI BELUM AKTIF";
     aiBadge.className = ok ? "tag" : "tag err-tag";
     const qInfo = getUserAiQuotaInfo(user);
     quotaBadge.textContent = user.role === "admin" ? "AI: ∞" : `AI: ${qInfo.remaining}/${qInfo.maxQuota}`;
@@ -3542,10 +3434,7 @@ function renderMessages() {
   $("#chat-composer").hidden = !canPost;
   $("#chat-lock-notice").hidden = canPost;
 
-  const msgsMap = getMessagesMap();
-  const storageRoomId = getRoomStorageKey(room.id, user.username);
-  if (room.type === "ai") ensureUserAiHistory(msgsMap, user.username);
-  const msgs = msgsMap[storageRoomId] || [];
+  const msgs = getMessagesMap()[room.id] || [];
   const box = $("#chat-messages");
   if (!msgs.length) {
     box.innerHTML = `<div class="box" style="align-self:center; text-align:center; max-width:300px;">
@@ -3618,14 +3507,12 @@ async function sendChatMessage() {
   const att = pendingAttachment ? { ...pendingAttachment } : null;
   if (!text && !code && !att) return;
 
-  const targetKey = getRoomStorageKey(room.id, user.username);
   const msgsMap = getMessagesMap();
-  if (room.type === "ai") ensureUserAiHistory(msgsMap, user.username);
-  if (!msgsMap[targetKey]) msgsMap[targetKey] = [];
+  if (!msgsMap[room.id]) msgsMap[room.id] = [];
 
   const defaultLabel = att ? (att.isImage ? `(Foto: ${att.name})` : `(Dokumen: ${att.name})`) : "(Snippet Kode)";
-  const userPrompt = (text || defaultLabel) + (code ? `\n\\`\\`\\`\n${code}\n\\`\\`\\`` : "");
-  msgsMap[targetKey].push({
+  const userPrompt = (text || defaultLabel) + (code ? `\n\`\`\`\n${code}\n\`\`\`` : "");
+  msgsMap[room.id].push({
     id: "msg_" + Date.now(),
     sender: user.username,
     senderName: user.name,
@@ -3652,12 +3539,11 @@ async function sendChatMessage() {
     const qInfo = getUserAiQuotaInfo(user);
     if (user.role !== "admin" && qInfo.remaining <= 0) {
       const limMap = getMessagesMap();
-      if (!limMap[targetKey]) limMap[targetKey] = [];
-      limMap[targetKey].push({
+      limMap[room.id].push({
         id: "msg_limit_" + Date.now(),
         sender: "axiom_ai",
         senderName: "Axiom AI",
-        text: `⚠️ Limit harian Axiom AI untuk role ${user.role.toUpperCase()} (${qInfo.maxQuota} chat/hari) telah habis! Upgrade ke Role VIP di menu Shop atau klaim Daily Check-in.`,
+        text: `Maaf ya, kuota harian AI kamu (${qInfo.maxQuota} chat/hari) udah habis nih. Coba upgrade ke Role VIP di Shop atau klaim Daily Check-in ya!`,
         code: "",
         codeLang: "",
         isAi: true,
@@ -3676,8 +3562,7 @@ async function sendChatMessage() {
 
     const typingId = "msg_typing_" + Date.now();
     const curMap = getMessagesMap();
-    if (!curMap[targetKey]) curMap[targetKey] = [];
-    curMap[targetKey].push({
+    curMap[room.id].push({
       id: typingId,
       sender: "axiom_ai",
       senderName: "Axiom AI",
@@ -3693,7 +3578,7 @@ async function sendChatMessage() {
     renderMessages();
 
     try {
-      const history = (getMessagesMap()[targetKey] || []).filter(m => m.id !== typingId && m.id !== "m_ai_1");
+      const history = (getMessagesMap()[room.id] || []).filter(m => m.id !== typingId && m.id !== "m_ai_1");
       const attNote = att
         ? `\n[Lampiran: ${att.name} | Tipe: ${att.mime || "file"} | Ukuran: ${Math.max(1, Math.round((att.size || 0) / 1024))} KB]`
         : "";
@@ -3702,8 +3587,8 @@ async function sendChatMessage() {
       const aiResult = await callRealGeminiAPI(effectivePrompt, sysPrompt, history);
 
       const finalMap = getMessagesMap();
-      finalMap[targetKey] = (finalMap[targetKey] || []).filter(m => m.id !== typingId);
-      finalMap[targetKey].push({
+      finalMap[room.id] = (finalMap[room.id] || []).filter(m => m.id !== typingId);
+      finalMap[room.id].push({
         id: "msg_ai_" + Date.now(),
         sender: "axiom_ai",
         senderName: "Axiom AI",
@@ -3719,12 +3604,12 @@ async function sendChatMessage() {
       if (activeRoomId === room.id && !$("#chats-room-view").hidden) renderMessages();
     } catch (err) {
       const errMap = getMessagesMap();
-      errMap[targetKey] = (errMap[targetKey] || []).filter(m => m.id !== typingId);
-      errMap[targetKey].push({
+      errMap[room.id] = (errMap[room.id] || []).filter(m => m.id !== typingId);
+      errMap[room.id].push({
         id: "msg_err_" + Date.now(),
         sender: "axiom_ai",
         senderName: "Axiom AI",
-        text: "⚠️ " + err.message,
+        text: "Maaf ya, fitur AI-nya belum dihidupkan sama admin nih. Coba hubungi admin dulu biar diaktifkan ya!",
         code: "",
         codeLang: "",
         isAi: true,
@@ -3743,8 +3628,7 @@ async function sendChatMessage() {
         const persona = `Kamu berperan sebagai ${otherUser.name} (@${otherUser.username}), anggota komunitas AXIOMA dengan keahlian: ${otherUser.bio}. Balas pesan temanmu secara santai dan ramah dalam Bahasa Indonesia.`;
         const res = await callRealGeminiAPI(userPrompt, persona, []);
         const mMap = getMessagesMap();
-        if (!mMap[targetKey]) mMap[targetKey] = [];
-        mMap[targetKey].push({
+        mMap[room.id].push({
           id: "msg_peer_" + Date.now(),
           sender: otherUser.username,
           senderName: otherUser.name,
@@ -3818,10 +3702,8 @@ $("#chat-messages").addEventListener("click", async e => {
   }
 
   const user = getCurrentUser();
-  const roomObj = getGroups().find(g => g.id === activeRoomId);
-  const storeKey = getRoomStorageKey(activeRoomId, user?.username);
   const msgsMap = getMessagesMap();
-  const list = msgsMap[storeKey] || [];
+  const list = msgsMap[activeRoomId] || [];
 
   const reactBtn = e.target.closest("[data-react-id]");
   if (reactBtn) {
@@ -3853,7 +3735,7 @@ $("#chat-messages").addEventListener("click", async e => {
   const delBtn = e.target.closest("[data-del-msg]");
   if (delBtn) {
     const id = delBtn.dataset.delMsg;
-    msgsMap[storeKey] = list.filter(m => m.id !== id);
+    msgsMap[activeRoomId] = list.filter(m => m.id !== id);
     saveMessagesMap(msgsMap);
     renderMessages();
     showToast("Pesan dihapus.");
@@ -3950,9 +3832,8 @@ $("#btn-room-clear-msgs")?.addEventListener("click", () => {
     showToast("Saluran terkunci tidak dapat dibersihkan oleh member.");
     return;
   }
-  const clearKey = getRoomStorageKey(room.id, user.username);
   const msgsMap = getMessagesMap();
-  msgsMap[clearKey] = [];
+  msgsMap[room.id] = [];
   saveMessagesMap(msgsMap);
   renderMessages();
   renderChatCards();
@@ -3984,7 +3865,7 @@ $$("[data-close-modal]").forEach(btn => {
 });
 
 /* =========================================================
-   8. NETWORK RECON (CEK IP, PORT & EDUKASI MITIGASI DDOS)
+   8. NETWORK RECON
    ========================================================= */
 function cleanHostFromUrl(raw) {
   let s = String(raw || "").trim().toLowerCase();
@@ -3995,13 +3876,13 @@ function cleanHostFromUrl(raw) {
 async function resolveDomainRecon(rawInput) {
   const host = cleanHostFromUrl(rawInput);
   if (!host || !/^[a-z0-9.-]+\.[a-z]{2,}$/.test(host)) {
-    throw new Error("Format domain atau URL tidak valid (contoh: example.com atau https://google.com).");
+    throw new Error("Format domain atau URL tidak valid (contoh: example.com atau [https://google.com](https://google.com)).");
   }
 
   const [resA, resAAAA, resNS] = await Promise.all([
-    fetch(`https://dns.google/resolve?name=${encodeURIComponent(host)}&type=A`).then(r => r.json()).catch(() => null),
-    fetch(`https://dns.google/resolve?name=${encodeURIComponent(host)}&type=AAAA`).then(r => r.json()).catch(() => null),
-    fetch(`https://dns.google/resolve?name=${encodeURIComponent(host)}&type=NS`).then(r => r.json()).catch(() => null)
+    fetch(`[https://dns.google/resolve?name=$](https://dns.google/resolve?name=$){encodeURIComponent(host)}&type=A`).then(r => r.json()).catch(() => null),
+    fetch(`[https://dns.google/resolve?name=$](https://dns.google/resolve?name=$){encodeURIComponent(host)}&type=AAAA`).then(r => r.json()).catch(() => null),
+    fetch(`[https://dns.google/resolve?name=$](https://dns.google/resolve?name=$){encodeURIComponent(host)}&type=NS`).then(r => r.json()).catch(() => null)
   ]);
 
   const ipv4List = (resA?.Answer || []).filter(a => a.type === 1).map(a => ({ ip: a.data, ttl: a.TTL }));
@@ -4214,7 +4095,7 @@ async function runTerminalCommand(rawCmd) {
 User      : ${u.name} (@${u.username})
 Role      : ${u.role.toUpperCase()} | Poin: ${u.points || 0} AXC
 Platform  : ${navigator.platform || "Web/Mobile"}
-AI Engine : ${aiCfg.apiKey ? aiCfg.model + " (READY)" : "Belum Disetel"}
+AI Engine : ${aiCfg.apiKey ? aiCfg.model + " (READY)" : "AI BELUM AKTIF"}
 Browser   : ${navigator.userAgent.slice(0, 56)}...`, "#7cd992");
   } else if (cmd === "calc") {
     try {
@@ -4249,7 +4130,7 @@ Browser   : ${navigator.userAgent.slice(0, 56)}...`, "#7cd992");
     for (let i = 1; i <= 4; i++) {
       const t0 = performance.now();
       try {
-        await fetch(`https://dns.google/resolve?name=${encodeURIComponent(host)}&type=A`, { cache: "no-store" });
+        await fetch(`[https://dns.google/resolve?name=$](https://dns.google/resolve?name=$){encodeURIComponent(host)}&type=A`, { cache: "no-store" });
         const ms = (performance.now() - t0).toFixed(1);
         termPrint(`64 bytes from ${host}: icmp_seq=${i} ttl=57 time=${ms} ms`, "#7cd992");
       } catch {
@@ -4797,7 +4678,7 @@ $("#save-3d-settings").addEventListener("click", () => {
 });
 
 /* =========================================================
-   12. ADMIN DASHBOARD (OWNER VS ADMIN KEDUA & OFFICIAL ACCOUNT)
+   12. ADMIN DASHBOARD
    ========================================================= */
 function renderAdminDashboard() {
   const currentUser = getCurrentUser();
@@ -4827,7 +4708,7 @@ function renderAdminDashboard() {
 
   const aiCfg = getAiConfig();
   $("#adm-ai-apikey").value = aiCfg.apiKey || "";
-  $("#adm-ai-model").value = aiCfg.model || "gemini-2.5-flash";
+  $("#adm-ai-model").value = aiCfg.model || "gemini-3.5-flash-lite";
   $("#adm-ai-endpoint").value = aiCfg.endpoint || "";
   updateAiStatusBadge();
 
@@ -4907,9 +4788,9 @@ $("#btn-save-official")?.addEventListener("click", () => {
     showToast("Akses ditolak: Pengaturan Official Account khusus Owner.");
     return;
   }
-  const ig = sanitizeOfficialUrl($("#off-ig-url").value, "https://instagram.com/axioma.official");
-  const tg = sanitizeOfficialUrl($("#off-tg-url").value, "https://t.me/axioma_official");
-  const wa = sanitizeOfficialUrl($("#off-wa-url").value, "https://wa.me/6281234567890");
+  const ig = sanitizeOfficialUrl($("#off-ig-url").value, "[https://instagram.com/axioma.official](https://instagram.com/axioma.official)");
+  const tg = sanitizeOfficialUrl($("#off-tg-url").value, "[https://t.me/axioma_official](https://t.me/axioma_official)");
+  const wa = sanitizeOfficialUrl($("#off-wa-url").value, "[https://wa.me/6281234567890](https://wa.me/6281234567890)");
   const payload = { ig, tg, wa };
   localStorage.setItem(KEYS.OFFICIALS, JSON.stringify(payload));
   rtdbSet("officials", payload);
@@ -4972,7 +4853,7 @@ $("#btn-save-ai-key").addEventListener("click", () => {
   saveAiConfig({ apiKey, model, endpoint });
   $("#adm-ai-test-msg").textContent = apiKey
     ? `✅ Konfigurasi disimpan (${model}). Axiom AI siap digunakan.`
-    : "⚠️ Token / API Key dikosongkan.";
+    : "Maaf ya, fitur AI-nya belum dihidupkan sama admin nih. Coba hubungi admin dulu biar diaktifkan ya!";
   $("#adm-ai-test-msg").className = apiKey ? "status" : "status err";
   showToast("Konfigurasi AI Studio disimpan!");
 });
@@ -4984,7 +4865,7 @@ export default async function handler(req, res) {
   try {
     const apiKey = req.headers["x-goog-api-key"] || process.env.GEMINI_API_KEY;
     const { model = "gemini-3.5-flash-lite", ...body } = req.body || {};
-    const url = \`https://generativelanguage.googleapis.com/v1beta/models/\${encodeURIComponent(model)}:generateContent?key=\${encodeURIComponent(apiKey)}\`;
+    const url = \`[https://generativelanguage.googleapis.com/v1beta/models/](https://generativelanguage.googleapis.com/v1beta/models/)\${encodeURIComponent(model)}:generateContent?key=\${encodeURIComponent(apiKey)}\`;
     const r = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
@@ -5005,7 +4886,7 @@ $("#btn-test-ai-key").addEventListener("click", async () => {
   const model = $("#adm-ai-model").value;
   const endpoint = $("#adm-ai-endpoint").value.trim();
   if (!apiKey) {
-    $("#adm-ai-test-msg").textContent = "Masukkan API Key / Token terlebih dahulu sebelum tes koneksi.";
+    $("#adm-ai-test-msg").textContent = "Maaf ya, fitur AI-nya belum dihidupkan sama admin nih. Coba hubungi admin dulu biar diaktifkan ya!";
     $("#adm-ai-test-msg").className = "status err";
     return;
   }
@@ -5075,13 +4956,12 @@ $("#btn-adm-add-apk").addEventListener("click", () => {
   const url = $("#adm-apk-url").value.trim();
 
   if (!name || !url.startsWith("http")) {
-    showToast("Isi nama aplikasi dan URL resmi (https://...)");
+    showToast("Isi nama aplikasi dan URL resmi (https://...).");
     return;
   }
-  const list = getApkList();
-  list.unshift({ name, pub, cat, ver, date: new Date().toISOString().slice(0, 10), url });
-  localStorage.setItem(KEYS.APKS, JSON.stringify(list));
-
+  const apks = loadApks();
+  apks.unshift({ name, pub, cat, ver, url });
+  localStorage.setItem(KEYS.APKS, JSON.stringify(apks));
   $("#adm-apk-name").value = "";
   $("#adm-apk-pub").value = "";
   $("#adm-apk-ver").value = "";
@@ -5093,380 +4973,347 @@ $("#btn-adm-add-apk").addEventListener("click", () => {
 /* =========================================================
    13. JELAJAH REPO GITHUB
    ========================================================= */
-const GH = "https://api.github.com";
-const jelajah = { owner: "", name: "", branch: "", defaultBranch: "", path: "", root: null, seq: 0, copy: [] };
+const API = "[https://api.github.com](https://api.github.com)";
+const RAW = "[https://raw.githubusercontent.com](https://raw.githubusercontent.com)";
+const gh = { repo: null, path: "", pane: "install", tree: {}, readme: null, info: {} };
 
-function setStatus(msg, isErr) {
-  const el = $("#gh-status");
-  el.textContent = msg || "";
-  el.classList.toggle("err", !!isErr);
-}
-
-async function ghGet(url) {
+async function ghJson(url) {
   const res = await fetch(url, { headers: { Accept: "application/vnd.github+json" } });
-  if (res.status === 403 || res.status === 429) throw new Error("Batas permintaan GitHub tercapai. Coba lagi beberapa menit.");
-  if (res.status === 404) throw new Error("Tidak ditemukan di GitHub. Cek nama branch atau repo.");
-  if (!res.ok) throw new Error("Gagal memuat data (kode " + res.status + ").");
-  return res.json();
-}
-
-const encPath = p => p.split("/").filter(Boolean).map(encodeURIComponent).join("/");
-const fmtSize = n => n < 1024 ? n + " B" : (n / 1024).toFixed(1) + " KB";
-
-async function fetchRaw(owner, name, branch, path, maxChars) {
-  const url = `https://raw.githubusercontent.com/${owner}/${name}/${encPath(branch)}/${encPath(path)}`;
-  try {
-    const res = await fetch(url);
-    if (!res.ok) return null;
-    return (await res.text()).slice(0, maxChars);
-  } catch { return null; }
-}
-
-async function searchRepo() {
-  const q = $("#gh-q").value.trim();
-  if (!q) return setStatus("Tulis kata kunci dulu.", true);
-  jelajah.seq++;
-  setStatus("Mencari…");
-  $("#gh-results").hidden = false;
-  $("#gh-results").innerHTML = "";
-  $("#gh-repo").hidden = true;
-  try {
-    const data = await ghGet(`${GH}/search/repositories?q=${encodeURIComponent(q)}&per_page=12`);
-    setStatus(`${data.total_count.toLocaleString("id-ID")} hasil, menampilkan ${data.items.length}.`);
-    $("#gh-results").innerHTML = data.items.map(r => `
-      <button class="row" data-owner="${esc(r.owner.login)}" data-name="${esc(r.name)}" data-branch="${esc(r.default_branch)}">
-        <span class="row-main">
-          <b>${esc(r.full_name)}</b>
-          <small>${esc(r.description || "Tanpa deskripsi")}</small>
-        </span>
-        <span class="tag">★ ${r.stargazers_count}</span>
-      </button>`).join("");
-  } catch (e) {
-    setStatus(e.message, true);
+  let data = null;
+  try { data = await res.json(); } catch {}
+  if (!res.ok) {
+    const msg = (data && data.message) || "";
+    if (res.status === 403 && /rate limit/i.test(msg)) {
+      throw new Error("Batas permintaan GitHub tercapai. Tunggu sebentar lalu coba lagi.");
+    }
+    throw new Error(msg ? `GitHub: ${msg}` : `HTTP ${res.status}`);
   }
-}
-
-function showPane(name) {
-  $("#gh-install").hidden = name !== "install";
-  $("#gh-files").hidden = name !== "files";
-  $$("#gh-seg button").forEach(b => b.classList.toggle("on", b.dataset.pane === name));
-}
-
-function openRepo(owner, name, branch) {
-  if (!SAFE_REPO.test(owner) || !SAFE_REPO.test(name)) return setStatus("Nama repositori tidak valid.", true);
-  Object.assign(jelajah, { owner, name, branch, defaultBranch: branch, path: "" });
-  $("#gh-results").hidden = true;
-  $("#gh-title").textContent = owner + "/" + name;
-  $("#gh-ext").href = "https://github.com/" + owner + "/" + name;
-  $("#gh-branch").value = branch;
-  $("#gh-repo").hidden = false;
-  showPane("install");
-  loadRepo();
-}
-
-async function loadRepo() {
-  const seq = ++jelajah.seq;
-  jelajah.root = null;
-  jelajah.path = "";
-  $("#gh-viewer").hidden = true;
-  $("#gh-list").innerHTML = "";
-  $("#gh-install").innerHTML = `<p class="sub">Mendeteksi cara pasang…</p>`;
-  setStatus("Memuat repo…");
-  try {
-    const root = await getDir("", seq);
-    if (seq !== jelajah.seq) return;
-    renderDir("", root);
-    await detectAndRender(root, seq);
-  } catch (e) {
-    if (seq !== jelajah.seq) return;
-    $("#gh-install").innerHTML = `<div class="box"><p class="sub err">${esc(e.message)}</p></div>`;
-    setStatus(e.message, true);
-  }
-}
-
-async function getDir(path, seq) {
-  if (path === "" && jelajah.root) return jelajah.root;
-  const url = `${GH}/repos/${jelajah.owner}/${jelajah.name}/contents/${encPath(path)}?ref=${encodeURIComponent(jelajah.branch)}`;
-  const data = await ghGet(url);
-  if (!Array.isArray(data)) throw new Error("Lokasi ini bukan folder.");
-  if (path === "" && seq === jelajah.seq) jelajah.root = data;
   return data;
 }
-
-function renderDir(path, data) {
-  $("#gh-crumb").textContent = "/" + path;
-  const items = [...data].sort((a, b) =>
-    (a.type === "dir" ? 0 : 1) - (b.type === "dir" ? 0 : 1) || a.name.localeCompare(b.name));
-  let html = "";
-  if (path) {
-    const up = path.includes("/") ? path.slice(0, path.lastIndexOf("/")) : "";
-    html += `<button class="row" data-type="dir" data-path="${esc(up)}">
-      <span class="row-main"><b>..</b><small>Kembali ke folder atas</small></span></button>`;
-  }
-  html += items.map(it => `
-    <button class="row" data-type="${esc(it.type)}" data-path="${esc(it.path)}">
-      <span class="row-main"><b>${it.type === "dir" ? "[folder] " : ""}${esc(it.name)}</b></span>
-      <span class="tag">${it.type === "dir" ? "buka" : fmtSize(it.size)}</span>
-    </button>`).join("");
-  $("#gh-list").innerHTML = html || `<p class="sub">Folder kosong.</p>`;
-  setStatus(items.length + " item.");
+async function ghText(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.text();
+}
+function rawUrl(r, p) {
+  return `${RAW}/${encodeURIComponent(r.owner)}/${encodeURIComponent(r.name)}/${encodeURIComponent(r.branch)}/${p.split("/").map(encodeURIComponent).join("/")}`;
+}
+function setGhStatus(msg, err) {
+  const el = $("#gh-status");
+  el.textContent = msg || "";
+  el.className = err ? "status err" : "status";
 }
 
-async function browse(path) {
-  const seq = jelajah.seq;
-  jelajah.path = path;
-  $("#gh-viewer").hidden = true;
-  $("#gh-crumb").textContent = "/" + path;
-  $("#gh-list").innerHTML = "";
-  setStatus("Memuat folder…");
+function renderResults(items) {
+  const el = $("#gh-results");
+  if (!items.length) { el.innerHTML = ""; return; }
+  el.innerHTML = items.map(r => `
+    <button class="row" type="button" data-repo="${esc(r.full_name)}" data-branch="${esc(r.default_branch || "main")}">
+      <div class="row-main">
+        <b>${esc(r.full_name)}</b>
+        <small>${esc(r.description || "Tanpa deskripsi")}</small>
+      </div>
+      <span class="tag">${esc(r.language || "repo")}</span>
+    </button>`).join("");
+}
+
+$("#gh-go").addEventListener("click", searchRepos);
+$("#gh-q").addEventListener("keydown", e => { if (e.key === "Enter") searchRepos(); });
+
+async function searchRepos() {
+  const q = $("#gh-q").value.trim();
+  if (!q) { setGhStatus("Tulis kata kunci pencarian dulu.", true); return; }
+  $("#gh-repo").hidden = true;
+  setGhStatus("Mencari di GitHub…");
+  $("#gh-results").innerHTML = "";
   try {
-    const data = await getDir(path, seq);
-    if (seq !== jelajah.seq || path !== jelajah.path) return;
-    renderDir(path, data);
-  } catch (e) {
-    if (seq === jelajah.seq) setStatus(e.message, true);
+    const data = await ghJson(`${API}/search/repositories?q=${encodeURIComponent(q)}&per_page=15`);
+    const items = data.items || [];
+    setGhStatus(items.length ? "" : "Tidak ada repo yang cocok.");
+    renderResults(items);
+  } catch (err) { setGhStatus(err.message, true); }
+}
+
+$("#gh-results").addEventListener("click", e => {
+  const b = e.target.closest("[data-repo]");
+  if (!b) return;
+  const [owner, name] = b.dataset.repo.split("/");
+  openRepo({ owner, name, branch: b.dataset.branch || "main" });
+});
+
+async function openRepo(r) {
+  gh.repo = r; gh.path = ""; gh.tree = {}; gh.readme = null; gh.info = {};
+  $("#gh-title").textContent = `${r.owner}/${r.name}`;
+  $("#gh-ext").href = `[https://github.com/$](https://github.com/$){encodeURIComponent(r.owner)}/${encodeURIComponent(r.name)}`;
+  $("#gh-branch").value = r.branch;
+  $("#gh-repo").hidden = false;
+  $("#gh-viewer").hidden = true;
+  setPane("install");
+  setGhStatus("Memuat…");
+  try {
+    const meta = await ghJson(`${API}/repos/${encodeURIComponent(r.owner)}/${encodeURIComponent(r.name)}`);
+    r.branch = meta.default_branch || r.branch;
+    $("#gh-branch").value = r.branch;
+    await loadDir("");
+    setGhStatus("");
+  } catch (err) { setGhStatus(err.message, true); }
+}
+
+$("#gh-close").addEventListener("click", () => { $("#gh-repo").hidden = true; setGhStatus(""); });
+$("#gh-branch-go").addEventListener("click", () => {
+  const b = $("#gh-branch").value.trim();
+  if (b && gh.repo) openRepo({ ...gh.repo, branch: b });
+});
+$("#gh-branch").addEventListener("keydown", e => {
+  if (e.key === "Enter") $("#gh-branch-go").click();
+});
+
+$("#gh-seg").addEventListener("click", e => {
+  const b = e.target.closest("button[data-pane]");
+  if (!b) return;
+  setPane(b.dataset.pane);
+  if (gh.pane === "install" && gh.tree[""]) renderInstall();
+});
+
+function setPane(p) {
+  gh.pane = p;
+  $$("#gh-seg button").forEach(b => b.classList.toggle("on", b.dataset.pane === p));
+  $("#gh-install").hidden = p !== "install";
+  $("#gh-files").hidden = p !== "files";
+}
+
+async function loadDir(path) {
+  const r = gh.repo;
+  const q = path ? `?ref=${encodeURIComponent(r.branch)}` : `?ref=${encodeURIComponent(r.branch)}`;
+  const enc = path ? "/" + path.split("/").map(encodeURIComponent).join("/") : "";
+  const list = await ghJson(`${API}/repos/${encodeURIComponent(r.owner)}/${encodeURIComponent(r.name)}/contents${enc}${q}`);
+  if (!Array.isArray(list)) throw new Error("Bukan folder.");
+  list.sort((a, b) => a.type === b.type ? a.name.localeCompare(b.name) : a.type === "dir" ? -1 : 1);
+  gh.path = path;
+  gh.tree[path] = list;
+  renderDir();
+  if (path === "") {
+    loadInstallContext(list);
+    renderInstall();
   }
+}
+
+function renderDir() {
+  const parts = gh.path ? gh.path.split("/") : [];
+  $("#gh-crumb").innerHTML = `<a href="#repo" data-dir="">${esc(gh.repo.name)}</a>` +
+    parts.map((p, i) => ` / <a href="#repo" data-dir="${esc(parts.slice(0, i + 1).join("/"))}">${esc(p)}</a>`).join("");
+  const up = parts.length > 1 ? parts.slice(0, -1).join("/") : "";
+  const upRow = gh.path
+    ? `<button class="row" type="button" data-dir="${esc(up)}"><div class="row-main"><b>..</b><small>Kembali</small></div></button>`
+    : "";
+  $("#gh-list").innerHTML = upRow + gh.tree[gh.path].map(item => {
+    const isDir = item.type === "dir";
+    const attr = isDir ? `data-dir="${esc(item.path)}"` : `data-file="${esc(item.path)}"`;
+    const meta = isDir ? "folder" : item.size ? `${(item.size / 1024).toFixed(1)} KB` : "berkas";
+    return `<button class="row" type="button" ${attr}><div class="row-main"><b>${esc(item.name)}</b></div><span class="tag">${esc(meta)}</span></button>`;
+  }).join("");
+}
+
+$("#gh-crumb").addEventListener("click", onDirClick);
+$("#gh-list").addEventListener("click", onDirClick);
+async function onDirClick(e) {
+  const d = e.target.closest("[data-dir]");
+  if (d) {
+    e.preventDefault();
+    setGhStatus("Memuat…");
+    try { await loadDir(d.dataset.dir); setGhStatus(""); }
+    catch (err) { setGhStatus(err.message, true); }
+    return;
+  }
+  const f = e.target.closest("[data-file]");
+  if (f) openFile(f.dataset.file);
 }
 
 async function openFile(path) {
-  const seq = jelajah.seq;
-  setStatus("Membuka berkas…");
-  const url = `${GH}/repos/${jelajah.owner}/${jelajah.name}/contents/${encPath(path)}?ref=${encodeURIComponent(jelajah.branch)}`;
+  setGhStatus("Membaca berkas…");
   try {
-    const data = await ghGet(url);
-    if (seq !== jelajah.seq) return;
-    if (Array.isArray(data) || !data) throw new Error("Lokasi ini bukan berkas.");
-    if (data.size > 300000) throw new Error("Berkas terlalu besar untuk HP (lebih dari 300 KB).");
-    if (!data.content) throw new Error("Berkas ini tidak punya isi yang bisa dibaca.");
-    const bin = atob(data.content.replace(/\n/g, ""));
-    const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
-    const text = new TextDecoder("utf-8").decode(bytes);
-    const lines = text.split("\n");
-    $("#gh-viewer-head").textContent = path + "  ·  " + lines.length + " baris";
+    const text = await ghText(rawUrl(gh.repo, path));
+    const lines = text.replace(/\r\n?/g, "\n").split("\n");
+    $("#gh-viewer-head").textContent = `${path} · ${lines.length} baris`;
     $("#gh-code").innerHTML = lines.map((l, i) => `<span class="ln">${i + 1}</span>${esc(l)}`).join("\n");
     $("#gh-viewer").hidden = false;
-    setStatus("");
-    $("#gh-viewer").scrollIntoView({ behavior: "smooth", block: "start" });
-  } catch (e) {
-    setStatus(e.message, true);
+    setGhStatus("");
+  } catch (err) { setGhStatus(err.message, true); }
+}
+
+function cmdBox(label, text, warn) {
+  const div = document.createElement("div");
+  div.className = "cmd";
+  div.innerHTML = `<div class="cmd-head"><span>${esc(label)}</span><button class="ghost-btn small" type="button">Salin</button></div><pre class="code"></pre>`;
+  div.querySelector("pre").textContent = text;
+  if (warn) {
+    const p = document.createElement("p");
+    p.className = "tiny err";
+    p.style.marginTop = "6px";
+    p.textContent = warn;
+    div.appendChild(p);
   }
+  div.querySelector("button").addEventListener("click", async () => {
+    const ok = await copyText(text);
+    showToast(ok ? "Tersalin." : "Gagal menyalin.");
+  });
+  return div;
 }
 
-const isMarkdownName = n => /^readme(\.(md|markdown|mdown))?$/i.test(n);
+function stackCard(s, repo) {
+  const card = document.createElement("div");
+  card.className = "box stack";
+  const head = document.createElement("div");
+  head.className = "stack-head";
+  head.innerHTML = `<h3>${esc(s.label)}</h3><span class="tag">${esc(s.evidence.join(" · "))}</span>`;
+  card.appendChild(head);
 
-async function detectAndRender(root, seq) {
-  const { owner, name, branch } = jelajah;
-  const files = root.map(i => ({ name: i.name, type: i.type }));
-  const rank = n => /\.md$/i.test(n) ? 0 : /\.markdown$|\.mdown$/i.test(n) ? 1 : /^readme$/i.test(n) ? 2 : 3;
-  const readmeItem = root
-    .filter(i => i.type === "file" && /^readme(\.[a-z]+)?$/i.test(i.name))
-    .sort((a, b) => rank(a.name) - rank(b.name))[0] || null;
-  const wantPkg = root.some(i => i.type === "file" && i.name === "package.json");
-  const wantPy = root.some(i => i.type === "file" && i.name === "pyproject.toml");
-  const readable = !!readmeItem && isMarkdownName(readmeItem.name);
-
-  const [pkgText, pyText, readmeText] = await Promise.all([
-    wantPkg ? fetchRaw(owner, name, branch, "package.json", 200000) : null,
-    wantPy ? fetchRaw(owner, name, branch, "pyproject.toml", 100000) : null,
-    readable ? fetchRaw(owner, name, branch, readmeItem.path, 300000) : null
-  ]);
-  if (seq !== jelajah.seq) return;
-
-  let pkgJson = null;
-  try { pkgJson = pkgText ? JSON.parse(pkgText) : null; } catch { pkgJson = null; }
-
-  const stacks = detectStacks(files, { pkgJson, pyproject: pyText });
-  const readme = readmeText ? parseReadme(readmeText) : null;
-  $("#gh-install").innerHTML = renderInstall({ stacks, readme, readmeItem, readable, readmeFailed: readable && !readmeText });
-}
-
-function cmdBlock(label, text) {
-  const idx = jelajah.copy.push(text) - 1;
-  return `<div class="cmd">
-    <div class="cmd-head"><span>${esc(label)}</span><button class="ghost-btn small" data-copy="${idx}">Salin</button></div>
-    <pre class="code">${esc(text)}</pre>
-  </div>`;
-}
-
-function notesHtml(list) {
-  return list.length ? `<ul class="notes">${list.map(n => `<li>${noteHtml(n)}</li>`).join("")}</ul>` : "";
-}
-
-function stackCard(s, repo, primary) {
-  let body = "";
   if (s.supported) {
-    body += cmdBlock("Pasang", installScript(s, repo));
-    if (s.run.length) body += cmdBlock("Jalankan", runScript(s, repo));
+    card.appendChild(cmdBox("Pasang", installScript(s, repo)));
+    if (s.run.length) card.appendChild(cmdBox("Jalankan", runScript(s, repo)));
   }
-  return `<article class="box stack">
-    <div class="stack-head"><h3>${esc(s.label)}</h3>${primary ? '<span class="tag">paling mungkin</span>' : ""}</div>
-    <p class="sub">Terdeteksi dari ${esc(s.evidence.join(", "))}</p>
-    ${body}${notesHtml(s.notes)}
-  </article>`;
+  if (s.notes.length) {
+    const ul = document.createElement("ul");
+    ul.className = "notes";
+    s.notes.forEach(n => { const li = document.createElement("li"); li.innerHTML = noteHtml(n); ul.appendChild(li); });
+    card.appendChild(ul);
+  }
+  return card;
 }
 
-const KIND_LABEL = { termux: "untuk Termux", install: "instalasi", run: "penggunaan" };
+function readmeCard(parsed) {
+  const card = document.createElement("div");
+  card.className = "box stack";
+  const head = document.createElement("div");
+  head.className = "stack-head";
+  head.innerHTML = `<h3>Dari README</h3><span class="tag">${parsed.mentionsTermux ? "menyebut Termux" : "umum"}</span>`;
+  card.appendChild(head);
 
-function readmeCard(sec) {
-  let html = `<article class="box stack">
-    <div class="stack-head"><h3>README: ${esc(sec.title)}</h3><span class="tag">${esc(KIND_LABEL[sec.kind])}</span></div>`;
-  let adjusted = false;
-  let pipe = false;
-  for (const b of sec.blocks) {
-    const text = b.lines.join("\n");
-    const t = termuxify(text);
-    if (b.label) html += `<p class="sub sublabel">${esc(b.label)}</p>`;
-    html += cmdBlock("Dari README", text);
-    if (t.changed) { html += cmdBlock("Disesuaikan untuk Termux", t.text); adjusted = true; }
-    if (t.pipe) pipe = true;
-  }
-  const notes = [];
-  if (adjusted) notes.push("Perintah disesuaikan otomatis: `sudo` dihapus dan `apt` diganti `pkg`. Kalau paket tidak ditemukan, cari namanya dengan `pkg search nama`.");
-  if (pipe) notes.push("Ada perintah yang mengunduh lalu langsung menjalankan skrip. Baca skripnya dulu sebelum menjalankan.");
-  return html + notesHtml(notes) + `</article>`;
+  const sub = document.createElement("p");
+  sub.className = "sub";
+  sub.textContent = "Perintah di bawah diambil otomatis dari README dan disesuaikan seperlunya untuk Termux. Cek dulu sebelum dijalankan.";
+  card.appendChild(sub);
+
+  parsed.sections.forEach(sec => {
+    const secHead = document.createElement("p");
+    secHead.className = "tiny sublabel";
+    secHead.textContent = sec.title;
+    card.appendChild(secHead);
+
+    sec.blocks.forEach(b => {
+      const tx = termuxify(b.lines.join("\n"));
+      const warn = tx.pipe ? "Perintah ini menjalankan skrip dari internet lewat shell. Baca skripnya dulu sebelum dijalankan." : "";
+      card.appendChild(cmdBox(b.label ? `${b.label} (Termux)` : "Perintah (Termux)", tx.text, warn));
+    });
+  });
+  return card;
 }
 
-function renderInstall(res) {
-  jelajah.copy = [];
-  const repo = { owner: jelajah.owner, name: jelajah.name, branch: jelajah.branch };
-  const firstSupported = res.stacks.find(s => s.supported);
-  let html = "";
+function renderInstall() {
+  const root = $("#gh-install");
+  const rootList = gh.tree[""];
+  if (!rootList) return;
+  root.innerHTML = "";
 
-  if (res.stacks.length) {
-    html += res.stacks.map(s => stackCard(s, repo, s === firstSupported)).join("");
-  } else {
-    html += `<div class="box stack">
-      <p class="sub">Tidak ada berkas pemasang yang dikenali di folder utama (package.json, requirements.txt, Cargo.toml, dan sejenisnya).</p>
-    </div>`;
+  const stacks = detectStacks(rootList, gh.info);
+  const parsed = gh.readme;
+  const hasSupported = stacks.some(s => s.supported);
+
+  if (!hasSupported && !(parsed && parsed.sections.length)) {
+    const box = document.createElement("div");
+    box.className = "box stack";
+    box.innerHTML = `<h3>Cara pasang tidak terdeteksi otomatis</h3><p class="sub">Buka tab Berkas untuk melihat isi repo, atau buka README di GitHub.</p>`;
+    box.appendChild(cmdBox("Clone saja", cloneCmd(gh.repo)));
+    stacks.filter(s => !s.supported).forEach(s => {
+      const ul = document.createElement("ul");
+      ul.className = "notes";
+      s.notes.forEach(n => { const li = document.createElement("li"); li.innerHTML = noteHtml(n); ul.appendChild(li); });
+      box.appendChild(ul);
+    });
+    root.appendChild(box);
+    return;
   }
 
-  if (!firstSupported) {
-    html += `<article class="box stack">
-      <div class="stack-head"><h3>Unduh kodenya saja</h3></div>
-      ${cmdBlock("Unduh", ["cd ~", "pkg install -y git", cloneCmd(repo), "cd ~/" + shq(repo.name)].join("\n"))}
-    </article>`;
-  }
-
-  if (res.readme) {
-    if (res.readme.sections.length) html += res.readme.sections.map(readmeCard).join("");
-    else if (!res.stacks.length && !res.readme.mentionsTermux) {
-      html += `<div class="box"><p class="sub">Tidak ada bagian instalasi atau cara pakai di README. Buka tab Berkas untuk membaca README.</p></div>`;
-    }
-  } else if (res.readmeItem && !res.readable) {
-    html += `<div class="box"><p class="sub">README bernama ${esc(res.readmeItem.name)} (bukan Markdown), jadi tidak dipindai. Buka tab Berkas untuk membacanya.</p></div>`;
-  } else if (res.readmeFailed) {
-    html += `<div class="box"><p class="sub">README tidak bisa diambil saat ini. Buka tab Berkas untuk membacanya.</p></div>`;
-  } else if (!res.stacks.length) {
-    html += `<div class="box"><p class="sub">Repo ini tidak punya README.</p></div>`;
-  }
-
-  html += `<p class="tiny">Perintah dibuat otomatis dari isi repo; periksa sebelum dijalankan.</p>`;
-  return html;
+  stacks.forEach(s => root.appendChild(stackCard(s, gh.repo)));
+  if (parsed && parsed.sections.length) root.appendChild(readmeCard(parsed));
 }
 
-async function copyText(text) {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    ta.style.cssText = "position:fixed;opacity:0";
-    document.body.appendChild(ta);
-    ta.select();
-    try { return document.execCommand("copy"); }
-    catch { return false; }
-    finally { ta.remove(); }
-  }
-}
+async function loadInstallContext(rootList) {
+  const r = gh.repo;
+  const names = new Set(rootList.filter(f => f.type === "file").map(f => f.name));
+  const jobs = [];
 
-$("#gh-go").addEventListener("click", searchRepo);
-$("#gh-q").addEventListener("keydown", e => { if (e.key === "Enter") searchRepo(); });
-$("#gh-results").addEventListener("click", e => {
-  const b = e.target.closest("button[data-owner]");
-  if (b) openRepo(b.dataset.owner, b.dataset.name, b.dataset.branch);
-});
-$("#gh-close").addEventListener("click", () => {
-  jelajah.seq++;
-  $("#gh-repo").hidden = true;
-  $("#gh-results").hidden = false;
-  setStatus("");
-});
-$("#gh-branch-go").addEventListener("click", () => {
-  const b = $("#gh-branch").value.trim();
-  if (!b) return setStatus("Nama branch tidak boleh kosong.", true);
-  if (!SAFE_ARG.test(b) || b[0] === "-") return setStatus("Nama branch mengandung karakter yang tidak didukung.", true);
-  jelajah.branch = b;
-  loadRepo();
-});
-$("#gh-branch").addEventListener("keydown", e => { if (e.key === "Enter") $("#gh-branch-go").click(); });
-$("#gh-seg").addEventListener("click", e => {
-  const b = e.target.closest("button[data-pane]");
-  if (b) showPane(b.dataset.pane);
-});
-$("#gh-list").addEventListener("click", e => {
-  const b = e.target.closest("button[data-type]");
-  if (!b) return;
-  if (b.dataset.type === "dir") browse(b.dataset.path);
-  else openFile(b.dataset.path);
-});
-$("#gh-install").addEventListener("click", async e => {
-  const b = e.target.closest("button[data-copy]");
-  if (!b) return;
-  const ok = await copyText(jelajah.copy[b.dataset.copy] || "");
-  showToast(ok ? "Tersalin." : "Gagal menyalin.");
-});
+  if (names.has("package.json")) {
+    jobs.push(ghText(rawUrl(r, "package.json"))
+      .then(t => { try { gh.info.pkgJson = JSON.parse(t); } catch {} })
+      .catch(() => {}));
+  }
+  if (names.has("pyproject.toml")) {
+    jobs.push(ghText(rawUrl(r, "pyproject.toml"))
+      .then(t => { gh.info.pyproject = t; })
+      .catch(() => {}));
+  }
+  const rm = rootList.find(f => f.type === "file" && /^readme(\.[^.]+)?$/i.test(f.name));
+  if (rm) {
+    jobs.push(ghText(rawUrl(r, rm.name))
+      .then(t => { gh.readme = parseReadme(t); })
+      .catch(() => {}));
+  }
+  if (!jobs.length) return;
+  await Promise.all(jobs);
+  if (gh.repo === r && gh.pane === "install") renderInstall();
+}
 
 /* =========================================================
    14. BELAJAR TERMUX
    ========================================================= */
 const LESSONS = [
-  ["Kenalan dengan shell",
-   "Termux menjalankan shell (biasanya bash). Perintah `pwd` menunjukkan posisi folder saat ini, `ls` menampilkan isi folder, dan `cd` berpindah folder. Tekan Ctrl+C untuk menghentikan proses yang sedang berjalan."],
-  ["Perbarui paket",
-   "Jalankan `pkg update` lalu `pkg upgrade` secara berkala supaya daftar paket dan program yang terpasang tidak ketinggalan. Jawab `y` jika diminta konfirmasi."],
-  ["Pasang paket dasar",
-   "Gunakan `pkg install nama_paket` untuk memasang program, misalnya `pkg install git python nodejs`. Cari paket dengan `pkg search kata_kunci`."],
-  ["Akses penyimpanan HP",
-   "Jalankan `termux-setup-storage` lalu izinkan akses di popup Android. Setelah itu folder penyimpanan internal bisa diakses lewat `~/storage/shared`."],
-  ["Mengelola berkas",
-   "Gunakan `mkdir folder_baru` untuk membuat folder, `cp asal tujuan` menyalin, `mv asal tujuan` memindah atau mengganti nama, dan `rm -r folder` menghapus folder. Hati-hati dengan `rm -rf` karena tidak lewat tempat sampah."],
-  ["Menjalankan skrip & proyek",
-   "Untuk proyek Python, biasakan memakai lingkungan virtual (`python -m venv .venv` lalu `source .venv/bin/activate`) sebelum `pip install`. Untuk proyek Node.js, masuk ke folder proyek lalu jalankan `npm install`."]
+  ["Pasang paket dasar", "Perbarui daftar paket lalu pasang git, curl, dan nano. Jalankan `pkg update -y` sebelum memasang paket baru agar tidak gagal mengunduh.", "pkg update -y && pkg install -y git curl nano"],
+  ["Akses penyimpanan HP", "Perintah ini memunculkan izin baca-tulis di Android dan membuat folder `~/storage` agar berkas bisa bertukar dengan penyimpanan internal.", "termux-setup-storage"],
+  ["Navigasi folder dan berkas", "Gunakan `ls` untuk melihat isi folder, `cd` untuk berpindah, `pwd` untuk tahu posisi sekarang, dan `cat` untuk membaca berkas.", "pwd && ls -la"],
+  ["Menjalankan skrip shell", "Simpan perintah ke berkas `halo.sh`, beri izin eksekusi dengan `chmod +x`, lalu jalankan dengan `./halo.sh`.", 'printf \'#!/data/data/com.termux/files/usr/bin/sh\necho "Halo Termux"\n\' > halo.sh && chmod +x halo.sh && ./halo.sh'],
+  ["Mengambil repo GitHub", "Gunakan `git clone` untuk menyalin proyek ke folder baru, lalu `cd` masuk ke dalamnya sebelum membaca README atau memasang dependensi.", "git clone --depth 1 [https://github.com/octocat/Hello-World.git](https://github.com/octocat/Hello-World.git) && cd Hello-World"]
 ];
 
 function loadDone() {
-  try { return JSON.parse(localStorage.getItem(KEYS.LESSONS)) || []; }
-  catch { return []; }
+  try { return JSON.parse(localStorage.getItem(KEYS.LESSONS)) || []; } catch { return []; }
 }
-function saveDone(list) {
-  localStorage.setItem(KEYS.LESSONS, JSON.stringify(list));
+function saveDone(d) {
+  localStorage.setItem(KEYS.LESSONS, JSON.stringify(d));
 }
 
 function renderLessons() {
   const done = loadDone();
-  $("#lesson-list").innerHTML = LESSONS.map(([title, body], i) => {
-    const isDone = done.includes(i);
-    return `<article class="box lesson ${isDone ? "done" : ""}">
-      <div class="lesson-head"><span class="num">0${i + 1}</span><h3>${esc(title)}</h3></div>
-      <p>${noteHtml(body)}</p>
-      <button class="ghost-btn small" data-lesson="${i}">${isDone ? "Selesai" : "Tandai selesai"}</button>
-    </article>`;
-  }).join("");
-  const pct = Math.round(done.length / LESSONS.length * 100);
+  const pct = Math.round((done.length / LESSONS.length) * 100);
   $("#lesson-bar").style.width = pct + "%";
   $("#lesson-pct").textContent = pct + "%";
   if ($("#drawer-lesson-pct")) $("#drawer-lesson-pct").textContent = pct + "%";
+
+  $("#lesson-list").innerHTML = LESSONS.map(([title, body, cmd], i) => {
+    const isDone = done.includes(i);
+    return `
+      <article class="box lesson ${isDone ? "done" : ""}">
+        <div class="lesson-head"><span class="num">0${i + 1}</span><h3>${esc(title)}</h3></div>
+        <p>${noteHtml(body)}</p>
+        <div class="cmd"><div class="cmd-head"><span>Perintah</span><button class="ghost-btn small" type="button" data-copy="${esc(cmd)}">Salin</button></div><pre class="code">${esc(cmd)}</pre></div>
+        <button class="ghost-btn" type="button" data-done="${i}">${isDone ? "Selesai ✓" : "Tandai selesai"}</button>
+      </article>`;
+  }).join("");
 }
 
-$("#lesson-list").addEventListener("click", e => {
-  const b = e.target.closest("button[data-lesson]");
-  if (!b) return;
-  const idx = Number(b.dataset.lesson);
+$("#lesson-list").addEventListener("click", async e => {
+  const c = e.target.closest("[data-copy]");
+  if (c) {
+    const ok = await copyText(c.dataset.copy);
+    showToast(ok ? "Tersalin." : "Gagal menyalin.");
+    return;
+  }
+  const d = e.target.closest("[data-done]");
+  if (!d) return;
+  const i = Number(d.dataset.done);
   const done = loadDone();
-  const pos = done.indexOf(idx);
-  if (pos >= 0) done.splice(pos, 1);
-  else done.push(idx);
+  const pos = done.indexOf(i);
+  if (pos >= 0) done.splice(pos, 1); else done.push(i);
   saveDone(done);
   renderLessons();
 });
@@ -5475,40 +5322,37 @@ $("#lesson-list").addEventListener("click", e => {
    15. CATATAN LOKAL
    ========================================================= */
 function loadNotes() {
-  try { return JSON.parse(localStorage.getItem(KEYS.NOTES)) || []; }
-  catch { return []; }
+  try { return JSON.parse(localStorage.getItem(KEYS.NOTES)) || []; } catch { return []; }
 }
-function saveNotes(list) {
-  localStorage.setItem(KEYS.NOTES, JSON.stringify(list));
+function saveNotes(n) {
+  localStorage.setItem(KEYS.NOTES, JSON.stringify(n));
 }
-const fmtTime = iso => new Date(iso).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" });
 
 function renderNotes() {
-  const list = loadNotes();
-  $("#note-list").innerHTML = list.length ? list.map(n => `
+  const notes = loadNotes();
+  $("#note-list").innerHTML = notes.length ? notes.map(n => `
     <article class="box note">
       <p>${esc(n.text)}</p>
       <div class="note-foot">
-        <small>${esc(fmtTime(n.at))}</small>
-        <button class="ghost-btn small" data-del="${esc(n.id)}">Hapus</button>
+        <small>${esc(new Date(n.at).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" }))}</small>
+        <button class="ghost-btn small" type="button" data-del="${esc(n.id)}">Hapus</button>
       </div>
     </article>`).join("") : `<p class="sub">Belum ada catatan.</p>`;
 }
 
 $("#note-add").addEventListener("click", () => {
-  const ta = $("#note-text");
-  const text = ta.value.trim();
+  const text = $("#note-text").value.trim();
   if (!text) return;
-  const list = loadNotes();
-  list.unshift({ id: Date.now().toString(36), text, at: new Date().toISOString() });
-  saveNotes(list);
-  ta.value = "";
+  const notes = loadNotes();
+  notes.unshift({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), text, at: new Date().toISOString() });
+  saveNotes(notes);
+  $("#note-text").value = "";
   renderNotes();
-  showToast("Catatan tersimpan.");
+  showToast("Catatan disimpan.");
 });
 
 $("#note-list").addEventListener("click", e => {
-  const b = e.target.closest("button[data-del]");
+  const b = e.target.closest("[data-del]");
   if (!b) return;
   saveNotes(loadNotes().filter(n => n.id !== b.dataset.del));
   renderNotes();
@@ -5518,54 +5362,67 @@ $("#note-list").addEventListener("click", e => {
    16. GUDANG APLIKASI
    ========================================================= */
 const DEFAULT_APKS = [
-  { name: "Termux", pub: "Termux / F-Droid", cat: "Terminal", ver: "0.118+", date: "Resmi", url: "https://f-droid.org/packages/com.termux/" },
-  { name: "F-Droid", pub: "F-Droid", cat: "Store", ver: "Klien resmi", date: "Resmi", url: "https://f-droid.org/" },
-  { name: "Acode", pub: "Foxdebug", cat: "Editor", ver: "Rilis web", date: "Resmi", url: "https://acode.app/" },
-  { name: "AnLinux", pub: "EXALAB", cat: "Utility", ver: "GitHub", date: "Resmi", url: "https://github.com/EXALAB/AnLinux-App" },
-  { name: "Termux:API", pub: "Termux", cat: "Utility", ver: "Pendamping Termux", date: "Resmi", url: "https://f-droid.org/packages/com.termux.api/" }
+  { name: "Termux", pub: "Termux · GitHub", cat: "Terminal", ver: "0.118+", url: "[https://github.com/termux/termux-app/releases](https://github.com/termux/termux-app/releases)" },
+  { name: "Termux:API", pub: "Termux · GitHub", cat: "Utility", ver: "0.51+", url: "[https://github.com/termux/termux-api/releases](https://github.com/termux/termux-api/releases)" },
+  { name: "F-Droid", pub: "F-Droid.org", cat: "Store", ver: "Stabil", url: "[https://f-droid.org/](https://f-droid.org/)" },
+  { name: "Acode", pub: "Foxdebug", cat: "Editor", ver: "Web/GitHub", url: "[https://acode.app/](https://acode.app/)" },
+  { name: "Git", pub: "Proyek Git", cat: "Utility", ver: "Resmi", url: "[https://git-scm.com/](https://git-scm.com/)" }
 ];
 
-function getApkList() {
+function loadApks() {
   try {
     const custom = JSON.parse(localStorage.getItem(KEYS.APKS)) || [];
     return [...custom, ...DEFAULT_APKS];
-  } catch {
-    return DEFAULT_APKS;
-  }
+  } catch { return DEFAULT_APKS; }
 }
 
 let apkCat = "all";
-
 function renderApk() {
   const q = $("#apk-q").value.trim().toLowerCase();
-  const list = getApkList().filter(a =>
+  const list = loadApks().filter(a =>
     (apkCat === "all" || a.cat === apkCat) &&
-    (!q || (a.name + " " + a.pub + " " + a.cat).toLowerCase().includes(q)));
+    (!q || (a.name + " " + a.pub + " " + a.cat).toLowerCase().includes(q))
+  );
   $("#apk-list").innerHTML = list.length ? list.map(a => `
     <a class="row" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">
-      <span class="row-main"><b>${esc(a.name)}</b><small>${esc(a.pub)} · ${esc(a.ver)}</small></span>
+      <div class="row-main"><b>${esc(a.name)}</b><small>${esc(a.pub)} · ${esc(a.ver)}</small></div>
       <span class="tag">${esc(a.cat)}</span>
     </a>`).join("") : `<p class="sub">Tidak ada yang cocok.</p>`;
 }
 
 $("#apk-q").addEventListener("input", renderApk);
 $("#apk-chips").addEventListener("click", e => {
-  const c = e.target.closest("button.chip");
+  const c = e.target.closest(".chip");
   if (!c) return;
   apkCat = c.dataset.cat;
   $$("#apk-chips .chip").forEach(x => x.classList.toggle("on", x === c));
   renderApk();
 });
 
-/* =========================================================
-   INISIALISASI APLIKASI SAAT DIMUAT
-   ========================================================= */
-(async function bootAxioma() {
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch {}
+    ta.remove();
+    return ok;
+  }
+}
+
+(async function boot() {
   initRealtimeSync();
   await initDefaultData();
   runIntro();
 })();
-
 </script>
 </body>
 </html>
